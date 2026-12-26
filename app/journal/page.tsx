@@ -212,7 +212,7 @@ export default function JournalPage() {
               </p>
               <div className="journal-cta-actions">
                 <Link href="/collections/shop-all" className="btn btn-primary btn-lg">
-                  Shop all spices
+                  See full range
                   <ArrowRight className="btn-icon arrow-icon" />
                 </Link>
                 <Link href="/rituals" className="btn btn-ghost-light btn-lg">

@@ -310,7 +310,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                   ))}
                 </div>
                 <Link href="/collections/shop-all" className="side-link">
-                  Shop all spices
+                  See full range
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
               </div>
@@ -437,7 +437,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
               </p>
               <div className="journal-cta-actions">
                 <Link href="/collections/shop-all" className="btn btn-primary btn-lg">
-                  Shop all spices
+                  See full range
                   <ArrowRight className="btn-icon arrow-icon" />
                 </Link>
                 <Link href="/contact" className="btn btn-ghost-light btn-lg">

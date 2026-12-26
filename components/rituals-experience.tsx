@@ -245,7 +245,7 @@ export function RitualsExperience() {
               </p>
 
               <div className="ritual-shop">
-                <h5>Shop this ritual</h5>
+                <h5>View this ritual</h5>
                 <div className="ritual-shop-list">
                   {shopProducts.map((product) => (
                     <div className="ritual-prod" key={product.id}>

@@ -281,7 +281,7 @@ export default function RitualsPage() {
                   href="/products/golden-haldi-blend"
                   className="btn btn-primary btn-lg"
                 >
-                  Shop Golden Haldi Blend
+                  View Golden Haldi Blend
                   <ArrowRight className="btn-icon arrow-icon" />
                 </Link>
                 <Link

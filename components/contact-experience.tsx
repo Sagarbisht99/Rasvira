@@ -159,12 +159,12 @@ export function ContactExperience() {
                 Write to us
               </p>
               <h2 id="contact-form-heading" className="section-title">
-                Tell us what&apos;s on <em>your mind.</em>
+                Tell us your <em>bulk requirement.</em>
               </h2>
               <p className="contact-form-lede">
-                Fill this in and your note lands with the right desk in our
-                Jaipur kitchen. We read every message and reply within two
-                working days.
+                Share the products, pack sizes and monthly quantity you need.
+                Your note lands with our wholesale desk in Jaipur, and we reply
+                within one working day.
               </p>
             </div>
 
@@ -177,8 +177,8 @@ export function ContactExperience() {
                 <h3>Thank you, {sentSummary.firstName}.</h3>
                 <p className="contact-success-text">
                   Your note about <strong>{sentSummary.topic}</strong> is with
-                  our team. We&apos;ll reply to the email you shared within two
-                  working days — usually sooner.
+                  our wholesale desk. We&apos;ll reply with bulk rates and next
+                  steps within one working day — usually sooner.
                 </p>
                 <div className="contact-success-card">
                   <span>
@@ -202,7 +202,7 @@ export function ContactExperience() {
                     <ArrowRight className="btn-icon arrow-icon" />
                   </button>
                   <Link href="/collections/shop-all" className="btn btn-outline">
-                    Browse the spice rack
+                    Browse full range
                   </Link>
                 </div>
               </div>
@@ -223,7 +223,7 @@ export function ContactExperience() {
                       name="name"
                       type="text"
                       autoComplete="name"
-                      placeholder="Meera Kapoor"
+                      placeholder="Rakesh Sharma"
                       value={values.name}
                       onChange={(event) => setField("name", event.target.value)}
                       className={inputClass("name")}
@@ -246,7 +246,7 @@ export function ContactExperience() {
                       name="email"
                       type="email"
                       autoComplete="email"
-                      placeholder="you@email.com"
+                      placeholder="you@business.com"
                       value={values.email}
                       onChange={(event) => setField("email", event.target.value)}
                       className={inputClass("email")}
@@ -272,7 +272,7 @@ export function ContactExperience() {
                       type="tel"
                       inputMode="tel"
                       autoComplete="tel"
-                      placeholder="+91 98765 43210"
+                      placeholder="+91 88502 69277"
                       value={values.phone}
                       onChange={(event) => setField("phone", event.target.value)}
                       className={inputClass("phone")}
@@ -375,7 +375,7 @@ export function ContactExperience() {
                     <ArrowRight className="btn-icon arrow-icon" />
                   </button>
                   <p className="contact-form-note">
-                    We&apos;ll only use your details to reply to this note. No
+                    We&apos;ll only use your details to reply to this enquiry. No
                     newsletters unless you ask.
                   </p>
                 </div>
@@ -399,7 +399,7 @@ export function ContactExperience() {
                     </span>
                     <span>
                       <strong>WhatsApp us</strong>
-                      <small>{SITE.phoneDisplay} · fastest for order help</small>
+                      <small>{SITE.phoneDisplay} · fastest for bulk enquiries</small>
                     </span>
                     <ArrowUpRight aria-hidden="true" />
                   </a>
@@ -422,7 +422,7 @@ export function ContactExperience() {
                       <PhoneIcon />
                     </span>
                     <span>
-                      <strong>Call customer care</strong>
+                      <strong>Call wholesale desk</strong>
                       <small>{SITE.careHours}</small>
                     </span>
                     <ArrowUpRight aria-hidden="true" />
@@ -442,7 +442,7 @@ export function ContactExperience() {
                 />
                 <span className="contact-visit-badge">
                   <MapPinIcon aria-hidden="true" />
-                  14 Heritage Lane, Jaipur
+                  CTS No 149, House No 2, Dhariwali Village, Madh, Mumbai
                 </span>
               </div>
               <div className="contact-visit-body">

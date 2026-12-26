@@ -3,11 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  discountPercent,
-  formatPrice,
-  getProductById,
-} from "@/lib/catalog-data";
+import { getProductById } from "@/lib/catalog-data";
 import { AddToBagButton } from "./add-to-bag-button";
 import {
   ArrowRight,
@@ -29,68 +25,54 @@ type Slide = {
   lede: string;
   primary: { label: string; href: string };
   secondary: { label: string; href: string };
-  image: string;
-  imageAlt: string;
   productId: string;
   badge: string;
 };
 
 const SLIDES: Slide[] = [
   {
-    id: "real-spice",
-    eyebrow: "Essence of Indian Flavour · Since 1998",
-    title: "Real spice.",
-    titleEm: "Timeless flavour.",
-    lede: "Whole spices, stone-ground masalas and heirloom blends — roasted slowly, ground in small batches and packed fresh in our Jaipur kitchen.",
-    primary: { label: "Shop all spices", href: "/collections/shop-all" },
-    secondary: { label: "Explore our shelves", href: "/collections/whole-spices" },
-    image: "/images/hero-thali.jpg",
-    imageAlt:
-      "A traditional Indian thali with curries, dal, rice and fresh roti served on a brass plate",
+    id: "bulk-supply",
+    eyebrow: "Wholesale masala supplier · Jaipur · Since 1998",
+    title: "Masala in bulk.",
+    titleEm: "Made to sell.",
+    lede: "We supply fresh stone-ground masalas to shopkeepers, restaurants, caterers and distributors across India. One fixed recipe, a fair bulk price and stock that reaches you on time.",
+    primary: { label: "Get a bulk quote", href: "/contact#write" },
+    secondary: { label: "See all products", href: "/collections/shop-all" },
     productId: "garam-masala",
-    badge: "Nani's 13-spice blend",
+    badge: "Wholesale only · Since 1998",
   },
   {
-    id: "slow-grind",
-    eyebrow: "Stone-ground · Small batch",
-    title: "Ground slow.",
-    titleEm: "Never scorched.",
-    lede: "Our stone chakki turns whole spices at low temperature, so the essential oils stay in the powder — not in the air. That is where the aroma lives.",
-    primary: { label: "Shop stone-ground", href: "/collections/stone-ground" },
-    secondary: { label: "Why we grind cold", href: "/about#method" },
-    image: "/images/spice-whole.jpg",
-    imageAlt:
-      "Whole Indian spices, green chillies, ginger and garlic arranged on a whitewashed wooden table",
+    id: "buy-kilo",
+    eyebrow: "For shops, restaurants & distributors",
+    title: "Buy by the kilo.",
+    titleEm: "Sell with confidence.",
+    lede: "Whole spices, masalas, blends and seasonings — all made in our Jaipur kitchen and packed for your business. No retail counter. Only wholesale.",
+    primary: { label: "Request bulk price", href: "/contact#write" },
+    secondary: { label: "See the shelves", href: "/collections/whole-spices" },
     productId: "kashmiri-chilli-powder",
-    badge: "Deep ruby colour",
+    badge: "Bulk packs for business",
   },
   {
-    id: "five-minute",
-    eyebrow: "Ready in five minutes",
-    title: "Weeknight dinner,",
-    titleEm: "slow-cooked soul.",
-    lede: "The gravies our dining room is known for, cooked down into honest mixes. Add paneer, add cream, take the credit.",
-    primary: { label: "Shop ready-to-cook", href: "/collections/ready-to-cook" },
-    secondary: { label: "See the marinades", href: "/products/tandoori-marinade-mix" },
-    image: "/images/dish-paneer.jpg",
-    imageAlt:
-      "Paneer simmered in a rich golden tomato-cashew gravy with fresh coriander",
+    id: "same-taste",
+    eyebrow: "Restaurants, cloud kitchens & caterers",
+    title: "One spoon.",
+    titleEm: "Same taste every time.",
+    lede: "Your customers come back for the same taste. Our fixed recipes and weekly grinding keep every batch consistent — so your dal, biryani and curries never change.",
+    primary: { label: "Talk to bulk desk", href: "/contact#write" },
+    secondary: { label: "See ready-to-cook", href: "/collections/ready-to-cook" },
     productId: "paneer-shahi-korma-mix",
-    badge: "5-minute gravy",
+    badge: "Fixed recipe · Batch tested",
   },
   {
-    id: "sunday-biryani",
-    eyebrow: "Today's pick · 25% off",
-    title: "Saffron rice.",
-    titleEm: "Every grain separate.",
-    lede: "Our dining-room biryani masala carries saffron, rose petals and thirteen whole spices. Layer it with aged basmati and seal the handi on dum.",
-    primary: { label: "Shop the deal", href: "/products/shahi-biryani-masala" },
-    secondary: { label: "Shop signature blends", href: "/collections/signature-blends" },
-    image: "/images/dish-biryani.jpg",
-    imageAlt:
-      "A steaming bowl of dum biryani with saffron rice, fried onions and whole spices",
+    id: "good-margin",
+    eyebrow: "Kirana stores & distributors",
+    title: "Good margin.",
+    titleEm: "Fast-moving stock.",
+    lede: "Stock the masalas your customers already buy every week. Clear bulk pricing, GST invoice and regular supply from Jaipur — so your shelves stay full.",
+    primary: { label: "Become a distributor", href: "/contact#write" },
+    secondary: { label: "See signature blends", href: "/collections/signature-blends" },
     productId: "shahi-biryani-masala",
-    badge: "Deal of the day",
+    badge: "GST invoice · Pan-India supply",
   },
 ];
 
@@ -102,7 +84,6 @@ export function HomeHero() {
   const [reduceMotion, setReduceMotion] = useState(false);
   const slide = SLIDES[active];
   const product = getProductById(slide.productId);
-  const discount = product ? discountPercent(product) : 0;
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -168,7 +149,7 @@ export function HomeHero() {
 
           <div className="hero-proof home-hero-proof">
             <div className="avatar-stack" aria-hidden="true">
-              {["MK", "AS", "RD"].map((initials) => (
+              {["RS", "AV", "SY"].map((initials) => (
                 <span className="avatar" key={initials}>
                   {initials}
                 </span>
@@ -181,8 +162,8 @@ export function HomeHero() {
                 ))}
               </span>
               <p>
-                <strong>4.9 from 12,000+ kitchens</strong> across 140+ Indian
-                cities
+                <strong>Trusted by 500+ stores, kitchens</strong> and
+                distributors across India
               </p>
             </div>
           </div>
@@ -193,17 +174,16 @@ export function HomeHero() {
           <LeafSprig className="home-hero-sprig" />
 
           <div className="home-hero-arch-wrap">
-            <div className="home-hero-arch">
+            <div className="home-hero-showcase">
               <Image
-                key={slide.image}
-                src={slide.image}
-                alt={slide.imageAlt}
-                fill
-                priority={active === 0}
-                sizes="(max-width: 1023px) 92vw, 46vw"
-                className="home-hero-img object-cover"
+                src="/images/hero-product-range.png"
+                alt="The Rasvira range — whole cumin, turmeric powder, poha, shahi biryani masala, paneer tikka mix and marinade packs"
+                width={1219}
+                height={718}
+                priority
+                sizes="(max-width: 1023px) 94vw, 54vw"
+                className="home-hero-showcase-img"
               />
-              <div className="home-hero-arch-shade" aria-hidden="true" />
               <span className="home-hero-badge">
                 <SparkleIcon aria-hidden="true" />
                 {slide.badge}
@@ -227,7 +207,7 @@ export function HomeHero() {
                 </Link>
                 <div className="home-hero-spot-copy">
                   <span className="home-hero-spot-kicker">
-                    {discount > 0 ? `Save ${discount}% today` : "Featured this week"}
+                    Ready for bulk supply
                   </span>
                   <Link
                     href={`/products/${product.slug}`}
@@ -236,9 +216,8 @@ export function HomeHero() {
                     {product.name}
                   </Link>
                   <span className="home-hero-spot-price">
-                    <strong>{formatPrice(product.price)}</strong>
-                    {product.mrp ? <s>{formatPrice(product.mrp)}</s> : null}
-                    <small>{product.weight}</small>
+                    <strong>Bulk rate</strong>
+                    <small>on enquiry · {product.weight}</small>
                   </span>
                 </div>
                 <AddToBagButton

@@ -20,20 +20,25 @@ import {
 } from "./ui";
 
 const FOOTER_EXPLORE = [
-  { label: "Our Story", href: "/about" },
-  { label: "Rasvira Rituals", href: "/rituals" },
-  { label: "The Journal", href: "/journal" },
+  { label: "About", href: "/about" },
+  { label: "Blogs", href: "/journal" },
   { label: "Catering & Events", href: "/contact#desks" },
   { label: "Contact Us", href: "/contact" },
 ];
 
 const FOOTER_HELP = [
-  { label: "Track your order", href: "/contact#faq" },
-  { label: "Shipping & delivery", href: "/contact#faq" },
-  { label: "Returns & replacements", href: "/contact#faq" },
+  { label: "Bulk pricing & MOQ", href: "/contact#faq" },
+  { label: "GST & delivery", href: "/contact#faq" },
+  { label: "Distributor enquiry", href: "/contact#write" },
   { label: "Bulk & HORECA", href: "/contact#desks" },
   { label: "Stock Rasvira", href: "/contact#desks" },
   { label: "FAQs", href: "/contact#faq" },
+];
+
+const FOOTER_LEGAL = [
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Disclaimer", href: "/disclaimer" },
 ];
 
 const SOCIALS = [
@@ -80,26 +85,26 @@ export function SiteFooter() {
           <div className="footer-intro" data-reveal>
             <Logo tone="light" className="footer-logo" />
             <h2 className="footer-big">
-              Real spices.
+              Masala in bulk.
               <br />
-              <em>Timeless flavour.</em>
+              <em>Made to sell.</em>
             </h2>
             <p className="footer-intro-text">
-              Whole spices, stone-ground masalas and heirloom blends, made
-              slowly in our Jaipur kitchen since 1998 — and delivered from our
-              spice room to your table.
+              We supply whole spices, stone-ground masalas, blends and
+              seasonings in bulk to shops, restaurants, caterers and
+              distributors across India — from our Jaipur kitchen since 1998.
             </p>
           </div>
 
           <div className="footer-news" data-reveal>
             <p className="eyebrow eyebrow-on-dark">
               <SparkleIcon className="eyebrow-icon" />
-              The Sunday Masala Note
+              Wholesale updates
             </p>
-            <h3>One recipe. One spice tip. Every Sunday.</h3>
+            <h3>Bulk rates. Fresh stock. No spam.</h3>
             <p className="footer-news-text">
-              A little note from our kitchen — seasonal recipes, spice swaps
-              and stories from the grinding room. No spam, no hard feelings.
+              Share your email and we&apos;ll send our latest bulk price list,
+              new stock and pack sizes for your business. No spam, ever.
             </p>
 
             <div aria-live="polite">
@@ -110,7 +115,7 @@ export function SiteFooter() {
                   </span>
                   <span>
                     <strong>You&apos;re on the list!</strong>
-                    <small>Your first note lands this Sunday.</small>
+                    <small>Our bulk price list is on its way.</small>
                   </span>
                 </div>
               ) : (
@@ -123,7 +128,7 @@ export function SiteFooter() {
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="you@email.com"
+                    placeholder="you@business.com"
                     value={email}
                     onChange={(event) => {
                       setEmail(event.target.value);
@@ -138,7 +143,7 @@ export function SiteFooter() {
                     }
                   />
                   <button type="submit" className="btn btn-primary newsletter-btn">
-                    Sign me up
+                    Send price list
                     <ArrowRight className="btn-icon arrow-icon" />
                   </button>
                 </form>
@@ -155,10 +160,10 @@ export function SiteFooter() {
 
         <div className="footer-links-grid">
           <div className="footer-col">
-            <h4>Shop</h4>
+            <h4>Range</h4>
             <ul>
               <li>
-                <Link href="/collections/shop-all">Shop all spices</Link>
+                <Link href="/collections/shop-all">Full product range</Link>
               </li>
               {collections.map((collection) => (
                 <li key={collection.slug}>
@@ -185,6 +190,17 @@ export function SiteFooter() {
             <h4>Help</h4>
             <ul>
               {FOOTER_HELP.map((link) => (
+                <li key={link.label}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              {FOOTER_LEGAL.map((link) => (
                 <li key={link.label}>
                   <Link href={link.href}>{link.label}</Link>
                 </li>
@@ -239,11 +255,11 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <p>
-            © 2026 Rasvira Foods. Crafted with love and a lot of haldi.
+            © 2026 Rasvira Foods. Wholesale spice supplier, Jaipur.
           </p>
           <p className="footer-bottom-right">
             <span className="footer-bottom-dot" aria-hidden="true" />
-            Made in India, shared with the world
+            Made in Jaipur · Supplied across India
           </p>
         </div>
       </div>

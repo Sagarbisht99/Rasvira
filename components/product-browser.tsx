@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   collections,
+  products as catalogueProducts,
   type CollectionSlug,
   type Product,
 } from "@/lib/catalog-data";
@@ -130,7 +131,7 @@ export function ProductBrowser({
               aria-pressed={collectionFilter === "all"}
               onClick={() => handleCollectionFilter("all")}
             >
-              All spices
+              Everything
               <span className="chip-count">{products.length}</span>
             </button>
             {collections.map((collection) => {
@@ -155,10 +156,14 @@ export function ProductBrowser({
         ) : (
           <div className="chips" role="group" aria-label="Browse other shelves">
             <Link href="/collections/shop-all" className="chip">
-              All spices
+              Everything
+              <span className="chip-count">{catalogueProducts.length}</span>
             </Link>
             {collections.map((collection) => {
               const isActive = collection.slug === activeCollection;
+              const count = catalogueProducts.filter(
+                (product) => product.collection === collection.slug,
+              ).length;
               return (
                 <Link
                   key={collection.slug}
@@ -167,6 +172,7 @@ export function ProductBrowser({
                   aria-current={isActive ? "page" : undefined}
                 >
                   {collection.shortTitle}
+                  <span className="chip-count">{count}</span>
                 </Link>
               );
             })}
@@ -286,7 +292,7 @@ export function ProductBrowser({
             </button>
             {!isShopAll ? (
               <Link href="/collections/shop-all" className="btn btn-outline">
-                Shop all spices
+                See full range
                 <ArrowUpRight className="btn-icon arrow-icon" />
               </Link>
             ) : null}

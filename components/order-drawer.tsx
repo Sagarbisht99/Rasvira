@@ -114,9 +114,9 @@ export function OrderDrawer() {
       >
         <header className="drawer-head">
           <div>
-            <span className="drawer-kicker">Rasvira spice room</span>
+            <span className="drawer-kicker">Rasvira wholesale desk</span>
             <h2 id="bag-title">
-              {placed ? "Order received" : "Your bag"}
+              {placed ? "Enquiry received" : "Your bulk list"}
               {!placed && itemCount > 0 ? (
                 <span className="drawer-count">({itemCount})</span>
               ) : null}
@@ -127,7 +127,7 @@ export function OrderDrawer() {
             type="button"
             className="icon-button"
             onClick={handleClose}
-            aria-label="Close your bag"
+            aria-label="Close your bulk list"
           >
             <CloseIcon />
           </button>
@@ -138,10 +138,10 @@ export function OrderDrawer() {
             <span className="drawer-success-icon" aria-hidden="true">
               <CheckIcon />
             </span>
-            <h3>Your order is headed to the kitchen.</h3>
+            <h3>Your bulk enquiry is with our team.</h3>
             <p>
-              We&apos;ve saved your bag. Our team will call you on the number
-              on file to confirm your address and delivery slot.
+              We&apos;ve saved your list. Our wholesale desk will call you to
+              confirm quantity, bulk rate, GST and delivery.
             </p>
 
             <div className="drawer-success-card">
@@ -149,15 +149,15 @@ export function OrderDrawer() {
                 <TruckIcon />
               </span>
               <span>
-                <strong>Packed fresh, dispatched in 24 hours</strong>
+                <strong>Bulk rates confirmed on call</strong>
                 <small>
-                  Every pouch is weighed, sealed and batch-coded in Jaipur.
+                  Every order is packed, batch-coded and dispatched from Jaipur.
                 </small>
               </span>
             </div>
 
             <div className="drawer-total drawer-success-total">
-              <span>Order total</span>
+              <span>Indicative total</span>
               <strong>{formatPrice(orderTotal)}</strong>
             </div>
 
@@ -170,7 +170,7 @@ export function OrderDrawer() {
               <ArrowRight className="btn-icon arrow-icon" />
             </button>
             <p className="drawer-note drawer-note-center">
-              Pay on delivery · No online payment needed right now.
+              No online payment now · We confirm bulk rates and freight on call.
             </p>
           </div>
         ) : items.length === 0 ? (
@@ -178,17 +178,17 @@ export function OrderDrawer() {
             <span className="drawer-empty-icon" aria-hidden="true">
               <BagIcon />
             </span>
-            <h3>Your bag is waiting.</h3>
+            <h3>Your bulk list is empty.</h3>
             <p>
-              Something fragrant is only a click away. Start with our
-              guest-favourite blends and stone-ground masalas.
+              Add the products you need a bulk price for. Our team will confirm
+              rates, pack sizes and delivery for your business.
             </p>
             <Link
               href="/collections/shop-all"
               className="btn btn-primary"
               onClick={closeDrawer}
             >
-              Explore the spice rack
+              Browse full range
               <ArrowRight className="btn-icon arrow-icon" />
             </Link>
           </div>
@@ -198,13 +198,13 @@ export function OrderDrawer() {
               <p>
                 {remainingForFree === 0 ? (
                   <>
-                    <strong>You&apos;ve unlocked free delivery!</strong> We&apos;ll
-                    send your spices on us.
+                    <strong>You&apos;ve unlocked free freight!</strong> We&apos;ll
+                    cover the delivery on this order.
                   </>
                 ) : (
                   <>
                     Add <strong>{formatPrice(remainingForFree)}</strong> more for
-                    free delivery.
+                    free freight.
                   </>
                 )}
               </p>
@@ -214,7 +214,7 @@ export function OrderDrawer() {
                 aria-valuemin={0}
                 aria-valuemax={FREE_DELIVERY_THRESHOLD}
                 aria-valuenow={Math.min(subtotal, FREE_DELIVERY_THRESHOLD)}
-                aria-label="Progress towards free delivery"
+                aria-label="Progress towards free freight"
               >
                 <span
                   className="drawer-progress-fill"
@@ -243,7 +243,7 @@ export function OrderDrawer() {
                         type="button"
                         className="bag-item-remove"
                         onClick={() => removeItem(product.id)}
-                        aria-label={`Remove ${product.name} from your bag`}
+                        aria-label={`Remove ${product.name} from your bulk list`}
                       >
                         Remove
                       </button>
@@ -260,7 +260,7 @@ export function OrderDrawer() {
                           aria-label={
                             quantity > 1
                               ? `Decrease ${product.name} quantity`
-                              : `Remove ${product.name} from your bag`
+                              : `Remove ${product.name} from your bulk list`
                           }
                         >
                           <MinusIcon />
@@ -286,15 +286,15 @@ export function OrderDrawer() {
             <footer className="drawer-foot">
               <div className="drawer-totals">
                 <div>
-                  <span>Subtotal</span>
+                  <span>Indicative subtotal</span>
                   <span>{formatPrice(subtotal)}</span>
                 </div>
                 <div>
-                  <span>Delivery</span>
+                  <span>Freight (est.)</span>
                   <span>{delivery === 0 ? "Free" : formatPrice(delivery)}</span>
                 </div>
                 <div className="drawer-total">
-                  <span>Total</span>
+                  <span>Indicative total</span>
                   <strong>{formatPrice(total)}</strong>
                 </div>
               </div>
@@ -304,12 +304,11 @@ export function OrderDrawer() {
                 className="btn btn-primary btn-lg w-full"
                 onClick={handlePlaceOrder}
               >
-                Place order
+                Send bulk enquiry
                 <ArrowRight className="btn-icon arrow-icon" />
               </button>
               <p className="drawer-note drawer-note-center">
-                <ClockIcon aria-hidden="true" /> Pay on delivery · No online
-                payment needed right now.
+                <ClockIcon aria-hidden="true" /> Freight is indicative · Final bulk rate confirmed by our team.
               </p>
             </footer>
           </>

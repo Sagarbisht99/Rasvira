@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
-import { GrindFeature } from "@/components/grind-feature";
+import { HomeCtaBand, HomeFaq, WhyChooseUs } from "@/components/home-extras";
 import { HomeHero } from "@/components/home-hero";
 import {
   Bestsellers,
   CollectionsGrid,
   CookToday,
-  DealBanner,
-  HomeRecipes,
-  HomeStory,
-  HumansSection,
   JournalGuides,
-  PromoCards,
   ReviewsMarquee,
-  RitualsBand,
 } from "@/components/home-sections";
 
 export const metadata: Metadata = {
-  title: "Rasvira — Whole Spices, Stone-ground Masalas & Indian Flavours",
+  title: "Rasvira — Wholesale Masala Supplier in Jaipur | Bulk Spices & Blends",
   description:
-    "Shop Rasvira's small-batch whole spices, stone-ground masalas, heirloom blends, five-minute gravies and everyday staples — made slowly in our Jaipur kitchen since 1998.",
+    "Rasvira supplies stone-ground masalas, whole spices, blends and seasonings in bulk to kirana stores, restaurants, caterers and distributors across India. Get wholesale rates from our Jaipur kitchen.",
   alternates: { canonical: "/" },
 };
 
@@ -28,16 +22,39 @@ export default function HomePage() {
       <HomeHero />
       <CollectionsGrid />
       <Bestsellers />
-      <DealBanner />
-      <HumansSection />
-      <GrindFeature />
-      <CookToday />
-      <PromoCards />
-      <HomeRecipes />
-      <RitualsBand />
-      <ReviewsMarquee />
-      <HomeStory />
       <JournalGuides />
+      <HomeCtaBand
+        id="home-cta-shop"
+        variant="paper"
+        eyebrow="Wholesale pricing"
+        title="Buy by the kilo."
+        titleEm="Not by the packet."
+        text="Tell us your monthly volume and city. We'll share bulk rates, pack sizes and delivery time for your shop, restaurant or distribution business."
+        primary={{ label: "Get a bulk quote", href: "/contact#write" }}
+        secondary={{
+          label: "See all products",
+          href: "/collections/shop-all",
+        }}
+        note="GST invoice · Pan-India dispatch from Jaipur"
+      />
+      <WhyChooseUs />
+      <ReviewsMarquee />
+      <HomeCtaBand
+        id="home-cta-fresh"
+        variant="warm"
+        eyebrow="Built for repeat supply"
+        title="One supplier."
+        titleEm="Zero quality surprises."
+        text="Fixed recipes, batch-tested spices and fresh stock that arrives when you need it. Start with a small trial order, then scale to your monthly requirement."
+        primary={{
+          label: "Start a bulk order",
+          href: "/contact#write",
+        }}
+        secondary={{ label: "Talk to bulk desk", href: "/contact#desks" }}
+        note="For shops, restaurants, caterers and distributors"
+      />
+      <HomeFaq />
+      <CookToday />
     </>
   );
 }

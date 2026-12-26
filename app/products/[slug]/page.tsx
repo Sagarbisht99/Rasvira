@@ -80,7 +80,7 @@ export default async function ProductPage({ params }: ProductRouteProps) {
           <Breadcrumbs
             items={[
               { label: "Home", href: "/" },
-              { label: "Shop", href: "/collections/shop-all" },
+              { label: "Range", href: "/collections/shop-all" },
               {
                 label: collectionTitle,
                 href: `/collections/${product.collection}`,

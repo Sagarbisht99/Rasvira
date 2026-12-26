@@ -15,14 +15,14 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Contact & Stockists",
+  title: "Bulk Enquiry & Wholesale Desk",
   description:
-    "Write to the Rasvira kitchen in Jaipur — orders and returns, bulk and HORECA, retail and distribution, or press. Plus stockists, store hours and quick answers to common questions.",
+    "Talk to Rasvira's wholesale desk in Jaipur — bulk pricing, HORECA supply, distributors, retail stockists, GST invoices and monthly orders.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact Rasvira · We actually write back",
     description:
-      "Orders, bulk enquiries, stockists and the kitchen at 14 Heritage Lane, Jaipur.",
+      "Bulk pricing, distributor enquiries and our Jaipur wholesale desk.",
     images: [
       {
         url: "/images/story-kitchen.jpg",
@@ -44,20 +44,20 @@ export default function ContactPage() {
           <div className="contact-hero-copy" data-reveal>
             <p className="eyebrow eyebrow-on-dark">
               <SparkleIcon className="eyebrow-icon" />
-              Contact Rasvira · Jaipur kitchen
+              Wholesale desk · Jaipur kitchen
             </p>
             <h1 id="contact-heading" className="contact-hero-title">
-              Say hello. <em>We write back.</em>
+              Let&apos;s talk bulk. <em>We write back.</em>
             </h1>
             <p className="contact-hero-lede">
-              A question about your order, a feast to plan, or simply a recipe
-              that worked — there&apos;s a real person at the other end of every
-              note, right here in our Jaipur kitchen.
+              Need bulk rates for your shop, restaurant or distribution
+              business? Tell us your products, monthly quantity and city — our
+              wholesale desk replies within one working day.
             </p>
 
             <div className="contact-hero-actions">
               <Link href="#write" className="btn btn-primary btn-lg">
-                Write to us
+                Get a bulk quote
                 <ArrowRight className="btn-icon arrow-icon" />
               </Link>
               <Link href="#desks" className="btn btn-ghost-light btn-lg">
@@ -68,7 +68,7 @@ export default function ContactPage() {
 
             <p className="contact-hero-note">
               <ClockIcon aria-hidden="true" />
-              We reply to every message within two working days.
+              We reply to every wholesale enquiry within one working day.
             </p>
           </div>
 
@@ -110,7 +110,7 @@ export default function ContactPage() {
                       <PhoneIcon />
                     </span>
                     <span>
-                      <small>Customer care</small>
+                      <small>Wholesale desk</small>
                       <strong>{SITE.phoneDisplay}</strong>
                       <em>{SITE.careHours}</em>
                     </span>
@@ -128,8 +128,8 @@ export default function ContactPage() {
                     </span>
                     <span>
                       <small>Visit the kitchen</small>
-                      <strong>14 Heritage Lane, Civil Lines</strong>
-                      <em>Jaipur, Rajasthan 302006</em>
+                      <strong>CTS No 149, House No 2, Dhariwali Village, Madh, Mumbai</strong>
+                      <em>Mumbai, Maharashtra 400061</em>
                     </span>
                     <ArrowRight aria-hidden="true" />
                   </a>

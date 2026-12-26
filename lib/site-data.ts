@@ -2,74 +2,77 @@ export const SITE = {
   name: "Rasvira",
   tagline: "Essence of Indian Flavour",
   since: 1998,
-  phoneDisplay: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
+  phoneDisplay: "+91 88502 69277",
+  phoneHref: "tel:+918850269277",
   whatsappHref:
-    "https://wa.me/919876543210?text=Hello%20Rasvira%2C%20I%20have%20a%20question",
-  email: "hello@rasvira.in",
-  addressLines: ["14 Heritage Lane, Civil Lines", "Jaipur, Rajasthan 302006"],
+    "https://wa.me/918850269277?text=Hello%20Rasvira%2C%20I%20have%20a%20question",
+  email: "condimentalfoodsllp@gmail.com",
+  addressLines: [
+    "CTS No 149, House No 2, Dhariwali Village, Madh",
+    "Mumbai, Maharashtra 400061",
+  ],
   kitchenHours: "Daily · 11:00 AM – 11:00 PM",
   careHours: "Mon–Sat · 10:00 AM – 7:00 PM IST",
   mapsHref:
-    "https://www.google.com/maps/search/?api=1&query=Civil+Lines+Jaipur+Rajasthan",
+    "https://www.google.com/maps/search/?api=1&query=CTS%20No%20149%2C%20House%20No%202%2C%20Dhariwali%20Village%2C%20Madh%2C%20Mumbai%2C%20Maharashtra%2C%20140061",
 };
 
 export type Review = {
   quote: string;
   name: string;
   meta: string;
-  initials: string;
+  image: string;
 };
 
 export const REVIEWS: Review[] = [
   {
     quote:
-      "The dal makhani tasted like my nani's Sunday kitchen — slow, smoky and generous with ghee. I've ordered it three weekends in a row.",
-    name: "Meera Kapoor",
-    meta: "Verified diner · Gurugram",
-    initials: "MK",
+      "We have been buying Rasvira garam masala for three years. The taste never changes, and our shops never run out because delivery comes on time.",
+    name: "Rajesh Sharma",
+    meta: "Kirana distributor · Jaipur",
+    image: "/images/testimonials/wholesale-buyer-1.jpg",
   },
   {
     quote:
-      "Rasvira catered our haldi for 180 guests. The live chaat counter emptied in an hour, and the garam masala was the only thing anyone asked for the recipe of.",
-    name: "Aditya & Sana",
-    meta: "Wedding hosts · Jaipur",
-    initials: "AS",
+      "My dal makhani and paneer curries taste the same every day. My chef doesn't have to adjust anything — the masala is always fresh and balanced.",
+    name: "Amit Verma",
+    meta: "Restaurant owner · Gurugram",
+    image: "/images/testimonials/wholesale-buyer-2.jpg",
   },
   {
     quote:
-      "The biryani arrived steaming, sealed on dum, with every grain separate. My family argued over the last spoonful — that's the best review I can give.",
-    name: "Rohan Deshpande",
-    meta: "Food writer · Pune",
-    initials: "RD",
+      "I started with one trial pack. Now I order 25 kg every month because customers come back asking for the same masala.",
+    name: "Suresh Yadav",
+    meta: "Kirana store owner · Noida",
+    image: "/images/testimonials/wholesale-buyer-3.jpg",
   },
   {
     quote:
-      "As someone who cooks every day, I'm fussy about spice blends. Rasvira's garam masala is the first I've bought twice — fresh, aromatic and never dusty.",
-    name: "Ananya Iyer",
-    meta: "Home chef · Bengaluru",
-    initials: "AI",
+      "For wedding catering, we need exact quantity and the same taste every time. Rasvira has never missed a delivery or changed the flavour.",
+    name: "Mahesh Patel",
+    meta: "Caterer · Ahmedabad",
+    image: "/images/testimonials/wholesale-buyer-4.jpg",
   },
   {
     quote:
-      "I've tried a lot of garam masalas over the years. This is the first one that smells like it was ground this week — because it probably was.",
-    name: "Kavya Menon",
-    meta: "Home cook · Kochi",
-    initials: "KM",
+      "The ready-to-cook gravies save my team hours. Our paneer korma tastes the same at both outlets, and the bulk price keeps my margin healthy.",
+    name: "Imran Qureshi",
+    meta: "Cloud kitchen owner · Pune",
+    image: "/images/testimonials/wholesale-buyer-5.jpg",
   },
   {
     quote:
-      "The Shahi Biryani Masala turned my Sunday pot into a restaurant handi. My father asked which hotel I had ordered it from.",
-    name: "Devika Rao",
-    meta: "Biryani believer · Hyderabad",
-    initials: "DR",
+      "I supply 80+ stores. Rasvira gives me clear rates, proper GST invoices and stock that moves fast. That is all a distributor needs.",
+    name: "Vikram Singh",
+    meta: "Distributor · Chandigarh",
+    image: "/images/testimonials/wholesale-buyer-6.jpg",
   },
   {
     quote:
-      "Our weekly team lunch has become a Rasvira tradition. The paneer korma and laccha parathas vanish before the meeting even starts.",
-    name: "Vikram Sethi",
-    meta: "Office manager · Noida",
-    initials: "VS",
+      "The team understands bulk orders. One WhatsApp message and my monthly stock is confirmed. Simple, fast and reliable.",
+    name: "Deepak Kumar",
+    meta: "Wholesale buyer · Lucknow",
+    image: "/images/testimonials/wholesale-buyer-7.jpg",
   },
 ];
 
@@ -155,7 +158,7 @@ export const TRANSPARENCY_CARDS = [
   },
   {
     title: "Who's behind it?",
-    text: "Look for a maker, an address and a way to reach them. Ours: the Rasvira kitchen at 14 Heritage Lane, Civil Lines, Jaipur — come say hi.",
+    text: "Look for a maker, an address and a way to reach them. Ours: the Rasvira kitchen at CTS No 149, House No 2, Dhariwali Village, Madh, Mumbai, Jaipur — come say hi.",
   },
   {
     title: "What can I check?",
@@ -211,7 +214,7 @@ export const ABOUT_FAQS = [
   {
     question: "Where are Rasvira spices made?",
     answer:
-      "Cleaning, roasting, stone-grinding, quality checks and packing all happen under one roof at our kitchen in Civil Lines, Jaipur, Rajasthan.",
+      "Cleaning, roasting, stone-grinding, quality checks and packing all happen under one roof at our kitchen in Madh, Mumbai.",
   },
   {
     question: "Do you make more than spices?",
@@ -240,7 +243,7 @@ export const CONTACT_DESKS = [
     id: "orders",
     title: "Orders & returns",
     text: "Late, missing, leaking, or not what you ordered. Send your order number and a photo of the pack and we'll sort it.",
-    email: "hello@rasvira.in",
+    email: "condimentalfoodsllp@gmail.com",
     subject: "Order%20help",
     action: "Email the orders desk",
   },
@@ -248,7 +251,7 @@ export const CONTACT_DESKS = [
     id: "bulk",
     title: "Bulk & HORECA",
     text: "Restaurants, caterers, cloud kitchens and big-sack orders. Tell us your monthly volume and city for a quote.",
-    email: "hello@rasvira.in",
+    email: "condimentalfoodsllp@gmail.com",
     subject: "Bulk%20%26%20HORECA%20enquiry",
     action: "Email the bulk desk",
   },
@@ -256,7 +259,7 @@ export const CONTACT_DESKS = [
     id: "retail",
     title: "Retail & distribution",
     text: "Stock Rasvira on your shelves or distribute our spices in your city. Share your store name and location.",
-    email: "hello@rasvira.in",
+    email: "condimentalfoodsllp@gmail.com",
     subject: "Retail%20%26%20distribution",
     action: "Email the trade desk",
   },
@@ -264,7 +267,7 @@ export const CONTACT_DESKS = [
     id: "press",
     title: "Press & partnerships",
     text: "Interviews, collaborations and brand partnerships. We read every note and reply within two working days.",
-    email: "hello@rasvira.in",
+    email: "condimentalfoodsllp@gmail.com",
     subject: "Press%20%26%20partnerships",
     action: "Email the partnerships desk",
   },
@@ -321,7 +324,7 @@ export const STOCKIST_GROUPS: StockistGroup[] = [
     items: [
       {
         name: "rasvira.in",
-        meta: "Freshest stock · free delivery above ₹999",
+        meta: "Wholesale stock · Bulk rates on enquiry",
         href: "/collections/shop-all",
         badge: "RV",
       },
@@ -415,34 +418,89 @@ export const CONTACT_FAQS = [
 
 /* -------------------------------- Home page ------------------------------- */
 
-export const COOK_TODAY = [
+export const HOME_FAQS = [
   {
-    label: "Rajma",
-    tagline: "Hearty & comforting",
-    href: "/products/rajma",
-    image: "/images/cat-curries.jpg",
-    imageAlt: "A comforting bowl of rajma curry with naan",
+    question: "What is the minimum bulk order?",
+    answer:
+      "We start with a small trial order so you can check quality first. Regular wholesale supply usually starts at 10 kg per order, and you can mix different products in the same order.",
   },
   {
-    label: "Tandoori",
-    tagline: "Smoky & charred",
-    href: "/products/tandoori-marinade-mix",
-    image: "/images/cat-tandoor.jpg",
-    imageAlt: "Charred tandoori paneer tikka with peppers and onions",
+    question: "How do I get wholesale prices?",
+    answer:
+      "Bulk rates depend on the product, pack size and your monthly volume. Share your requirement, city and business type on the contact page, and our bulk desk will send a price list within one working day.",
   },
   {
-    label: "Chaat",
-    tagline: "Tangy & irresistible",
+    question: "Who do you supply?",
+    answer:
+      "We supply kirana stores, restaurants, cloud kitchens, caterers and distributors across India. We also pack custom sizes for regular bulk buyers.",
+  },
+  {
+    question: "How fresh is the stock you send?",
+    answer:
+      "We grind in small lots through the week and dispatch fresh stock, not old goods from a warehouse. Every pack carries its batch code, grinding week and best-before date.",
+  },
+  {
+    question: "Do you give a GST invoice and arrange delivery?",
+    answer:
+      "Yes. Every wholesale order comes with a proper GST invoice. We dispatch from Jaipur within 1–2 working days, and freight is calculated on order weight and your city.",
+  },
+  {
+    question: "Can I get custom pack sizes or my own label?",
+    answer:
+      "For regular monthly buyers, we can discuss custom pack sizes and private-label packing. Tell us your quantity and label requirement on the contact page and we will confirm what is possible.",
+  },
+];
+
+export type DinnerPick = {
+  title: string;
+  tags: string[];
+  href: string;
+  image: string;
+  imageAlt: string;
+};
+
+export const COOK_TODAY: DinnerPick[] = [
+  {
+    title: "Chaat & snacks",
+    tags: ["Chaat masala", "Peanuts", "Sabudana"],
     href: "/products/chaat-masala",
     image: "/images/dish-samosa.jpg",
     imageAlt: "Crisp samosa chaat with yoghurt, sev and pomegranate",
   },
   {
-    label: "Biryani",
-    tagline: "Layered & celebratory",
+    title: "Five-minute dinners",
+    tags: ["Ready-to-cook gravy and marinade mixes"],
+    href: "/collections/ready-to-cook",
+    image: "/images/dish-paneer.jpg",
+    imageAlt: "Paneer simmered in a golden cashew-khoya gravy",
+  },
+  {
+    title: "Everyday dal & sabzi",
+    tags: ["Turmeric", "Red chilli", "Coriander"],
+    href: "/collections/stone-ground",
+    image: "/images/hero-thali.jpg",
+    imageAlt: "A thali of dal, sabzi, rice and rotis",
+  },
+  {
+    title: "Biryani nights",
+    tags: ["Biryani masala", "Saffron", "Whole spices"],
     href: "/products/shahi-biryani-masala",
     image: "/images/dish-biryani.jpg",
     imageAlt: "A steaming bowl of dum biryani with saffron rice",
+  },
+  {
+    title: "Tandoori & grills",
+    tags: ["Tandoori masala", "Kashmiri chilli", "Ajwain"],
+    href: "/products/tandoori-marinade-mix",
+    image: "/images/cat-tandoor.jpg",
+    imageAlt: "Charred tandoori paneer tikka with peppers and onions",
+  },
+  {
+    title: "Rajma & rice",
+    tags: ["Rajma masala", "Cumin", "Garam masala"],
+    href: "/products/rajma",
+    image: "/images/cat-curries.jpg",
+    imageAlt: "A comforting bowl of rajma curry with naan",
   },
 ];
 

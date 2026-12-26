@@ -7,7 +7,6 @@ import {
   collectionSlugLabel,
   discountPercent,
   formatPrice,
-  FREE_DELIVERY_THRESHOLD,
   HEAT_LABELS,
   type CollectionSlug,
   type Product,
@@ -48,6 +47,10 @@ const SERVING_IDEAS: Record<CollectionSlug, { image: string; alt: string }> = {
   "ready-to-cook": {
     image: "/images/dish-paneer.jpg",
     alt: "Paneer in a golden shahi korma gravy with fresh coriander",
+  },
+  pastes: {
+    image: "/images/cat-tandoor.jpg",
+    alt: "Tandoori-spiced skewers and fresh marinades arranged on a dark platter",
   },
   "kitchen-staples": {
     image: "/images/dish-biryani.jpg",
@@ -138,19 +141,20 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
     },
     {
       id: "pdp-shipping",
-      title: "Shipping & returns",
-      meta: "Doorstep care",
+      title: "Bulk supply & delivery",
+      meta: "Wholesale orders",
       icon: <TruckIcon />,
       content: (
         <>
           <p>
-            Orders placed before 4 PM are packed the same day and dispatched
-            within 24 hours. Delivery takes 2–5 working days across India — free
-            on orders above ₹999, otherwise a flat ₹49.
+            Bulk orders are packed and dispatched within 1–2 working days from
+            our Jaipur kitchen. Freight is calculated on order weight and your
+            city, and confirmed with your bulk quote. Every order comes with a
+            GST invoice.
           </p>
           <p className="pdp-small">
             If a pack arrives damaged or leaking, send us a photo on WhatsApp
-            within 48 hours and we&apos;ll send a replacement on priority.
+            within 48 hours and we&apos;ll replace it on priority.
           </p>
         </>
       ),
@@ -174,9 +178,11 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
                 fill
                 priority
                 sizes="(max-width: 899px) 92vw, 48vw"
-                className={`pdp-main-img object-cover ${
-                  view.zoom ? "is-zoom" : ""
-                }`}
+                className={`pdp-main-img ${
+                  view.id === "serve"
+                    ? "object-cover"
+                    : "pdp-pack-img object-contain"
+                } ${view.zoom ? "is-zoom" : ""}`}
               />
               {product.tag ? (
                 <span className="pdp-flag">{product.tag}</span>
@@ -208,7 +214,11 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
                       alt=""
                       fill
                       sizes="96px"
-                      className={`object-cover ${item.zoom ? "is-zoom" : ""}`}
+                      className={`${
+                        item.id === "serve"
+                          ? "object-cover"
+                          : "pdp-pack-img object-contain"
+                      } ${item.zoom ? "is-zoom" : ""}`}
                     />
                   </span>
                   <span className="pdp-thumb-label">{item.label}</span>
@@ -328,7 +338,7 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
                   ) : (
                     <BagIcon className="btn-icon" aria-hidden="true" />
                   )}
-                  {isAdded ? "Added to bag" : "Add to bag"}
+                  {isAdded ? "Added to list" : "Add to bulk list"}
                 </button>
 
                 <button
@@ -336,7 +346,7 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
                   className="btn btn-outline btn-lg pdp-buy-now"
                   onClick={handleBuyNow}
                 >
-                  Buy now
+                  Request bulk quote
                   <ArrowRight className="btn-icon arrow-icon" aria-hidden="true" />
                 </button>
               </div>
@@ -346,14 +356,10 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
                   <TruckIcon />
                 </span>
                 <p>
-                  <strong>
-                    {product.price >= FREE_DELIVERY_THRESHOLD
-                      ? "Free delivery on this pack"
-                      : `Free delivery above ${formatPrice(FREE_DELIVERY_THRESHOLD)}`}
-                  </strong>
+                  <strong>Bulk rates &amp; GST invoice on every order</strong>
                   <span>
-                    Dispatched within 24 hours from Jaipur · Pay on delivery
-                    available
+                    Dispatched within 1–2 working days from Jaipur · Freight
+                    confirmed on call
                   </span>
                 </p>
               </div>
@@ -362,8 +368,8 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
                 <li>
                   <LeafIcon aria-hidden="true" />
                   <span>
-                    <strong>Small-batch</strong>
-                    <small>Ground fresh every week</small>
+                    <strong>Batch tested</strong>
+                    <small>Same taste every batch</small>
                   </span>
                 </li>
                 <li>
@@ -376,8 +382,8 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
                 <li>
                   <RepeatIcon aria-hidden="true" />
                   <span>
-                    <strong>Easy replacements</strong>
-                    <small>Damaged pack? We sort it fast</small>
+                    <strong>Regular supply</strong>
+                    <small>Monthly stock, on time</small>
                   </span>
                 </li>
               </ul>
@@ -401,12 +407,12 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
                 Goes well with
               </p>
               <h2 id="pdp-related-heading" className="section-title">
-                Complete the <em>masala dabba.</em>
+                Stock these <em>together.</em>
               </h2>
             </div>
             <div className="sec-aside">
               <p className="sec-sub">
-                Pairs beautifully with these from the Rasvira spice rack.
+                Fast-moving picks that pair well with this product for your customers.
               </p>
               <Link
                 href={`/collections/${product.collection}`}

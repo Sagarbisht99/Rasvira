@@ -40,7 +40,7 @@ export default function NotFound() {
               <ArrowRight className="btn-icon arrow-icon" />
             </Link>
             <Link href="/collections/shop-all" className="btn btn-outline btn-lg">
-              Shop all spices
+              See full range
               <BagIcon className="btn-icon" />
             </Link>
           </div>
@@ -51,7 +51,7 @@ export default function NotFound() {
                 <BagIcon />
               </span>
               <span>
-                <strong>The full spice rack</strong>
+                <strong>The full wholesale range</strong>
                 <small>Whole spices, masalas, blends &amp; more</small>
               </span>
               <ArrowRight aria-hidden="true" />

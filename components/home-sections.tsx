@@ -8,14 +8,13 @@ import {
   getBestsellers,
   getDealProduct,
   getProduct,
-  products,
 } from "@/lib/catalog-data";
 import { getArticle, getFeaturedArticles } from "@/lib/journal-data";
 import { getRitual } from "@/lib/rituals-data";
 import { ABOUT_PROCESS, ABOUT_STATS, COOK_TODAY, JOURNEY, REVIEWS } from "@/lib/site-data";
 import { Accordion } from "./accordion";
 import { AddToBagButton } from "./add-to-bag-button";
-import { ProductCard } from "./product-card";
+import { DinnerCarousel } from "./dinner-carousel";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,7 +22,6 @@ import {
   FlameIcon,
   LeafIcon,
   MandalaCorner,
-  PlayIcon,
   SearchIcon,
   ShieldCheckIcon,
   SparkleIcon,
@@ -33,67 +31,120 @@ import {
 
 /* ---------------------------- Collections grid ---------------------------- */
 
+const SHELF_THEMES: Record<
+  string,
+  { bg: string; band: string; border: string; shadow: string; label: string }
+> = {
+  "whole-spices": {
+    bg: "#6fc7f2",
+    band: "#d4ebfb",
+    border: "#174b74",
+    shadow: "#174b74",
+    label: "Whole Spices",
+  },
+  "stone-ground": {
+    bg: "#b475df",
+    band: "#ecdaf8",
+    border: "#4d2b6b",
+    shadow: "#4d2b6b",
+    label: "Powdered Spices",
+  },
+  "signature-blends": {
+    bg: "#ff6a1a",
+    band: "#ffd9bd",
+    border: "#8a2d05",
+    shadow: "#8a2d05",
+    label: "Blended Masalas",
+  },
+  "ready-to-cook": {
+    bg: "#6fd6a8",
+    band: "#d4f2e2",
+    border: "#1c5c45",
+    shadow: "#1c5c45",
+    label: "Ready to Cook",
+  },
+  pastes: {
+    bg: "#ff5a5f",
+    band: "#ffd6d7",
+    border: "#7d1d21",
+    shadow: "#7d1d21",
+    label: "Fresh Pastes",
+  },
+  "kitchen-staples": {
+    bg: "#7dbbf0",
+    band: "#dbeafb",
+    border: "#204c74",
+    shadow: "#204c74",
+    label: "Kitchen Staples",
+  },
+  seasonings: {
+    bg: "#f7d34e",
+    band: "#fff1bd",
+    border: "#73520a",
+    shadow: "#73520a",
+    label: "Seasonings",
+  },
+};
+
 export function CollectionsGrid() {
   return (
-    <section className="home-colls" aria-labelledby="home-colls-heading">
+    <section className="home-colls shelf-section" aria-labelledby="home-colls-heading">
       <div className="container-r">
-        <div className="sec-head" data-reveal>
-          <div>
-            <p className="eyebrow">
-              <SparkleIcon className="eyebrow-icon" />
-              Explore the shelves
-            </p>
-            <h2 id="home-colls-heading" className="section-title">
-              Six shelves, <em>one fragrant kitchen.</em>
-            </h2>
-          </div>
-          <p className="sec-sub">
-            From whole pods and seeds to five-minute gravies and everyday
-            staples — every shelf is ground, blended and packed in small batches
-            in Jaipur.
-          </p>
+        <div className="shelf-head" data-reveal>
+          <h2 id="home-colls-heading" className="shelf-title">
+            Jump to a shelf
+          </h2>
+          <Link href="/collections/shop-all" className="shelf-see-all">
+            See all products
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="coll-grid">
+        <div className="shelf-grid">
           {collections.map((collection, index) => {
-            const count = products.filter(
-              (product) => product.collection === collection.slug,
-            ).length;
+            const theme = SHELF_THEMES[collection.slug];
             return (
               <Link
                 key={collection.slug}
                 href={`/collections/${collection.slug}`}
-                className="coll-card"
+                className="shelf-card"
                 data-reveal
                 style={
                   {
-                    "--coll-tone": collection.tone,
-                    "--reveal-delay": `${index * 70}ms`,
+                    "--shelf-bg": theme?.bg ?? "#f0a02a",
+                    "--shelf-band": theme?.band ?? "#f6e5c5",
+                    "--shelf-border": theme?.border ?? "#143d2e",
+                    "--shelf-shadow": theme?.shadow ?? "#143d2e",
+                    "--reveal-delay": `${index * 55}ms`,
                   } as CSSProperties
                 }
               >
-                <div className="coll-media">
+                <span className="shelf-media">
+                  <span className="shelf-sun" aria-hidden="true" />
                   <Image
-                    src={collection.image}
-                    alt={collection.imageAlt}
-                    fill
-                    sizes="(max-width: 639px) 88vw, (max-width: 1023px) 44vw, 30vw"
-                    className="object-cover"
+                    src="/images/rasvira-product-pack.png"
+                    alt=""
+                    width={521}
+                    height={794}
+                    sizes="(max-width: 519px) 30vw, (max-width: 1119px) 15vw, 10vw"
+                    className="shelf-pack"
                   />
-                  <span className="coll-num">{collection.index}</span>
-                </div>
-                <div className="coll-body">
-                  <div className="coll-copy">
-                    <h3>{collection.title}</h3>
-                    <p>{collection.tagline}</p>
-                  </div>
-                  <span className="coll-meta">
-                    {count} picks
-                    <span className="coll-arrow" aria-hidden="true">
-                      <ArrowUpRight />
-                    </span>
+                  <span className="shelf-dish">
+                    <Image
+                      src={collection.image}
+                      alt={collection.imageAlt}
+                      fill
+                      sizes="(max-width: 519px) 16vw, (max-width: 1119px) 7vw, 5vw"
+                      className="object-cover"
+                    />
                   </span>
-                </div>
+                </span>
+                <span className="shelf-band">
+                  <span className="shelf-label">
+                    {theme?.label ?? collection.title}
+                  </span>
+                  <ArrowRight className="shelf-arrow" aria-hidden="true" />
+                </span>
               </Link>
             );
           })}
@@ -107,37 +158,64 @@ export function CollectionsGrid() {
 
 export function Bestsellers() {
   const bestsellers = getBestsellers(8);
+  const firstBatch = bestsellers.slice(0, 5);
+  const secondBatch = bestsellers.slice(5);
+
+  const renderShelfCard = (product: (typeof bestsellers)[number]) => (
+    <Link
+      key={product.id}
+      href={`/products/${product.slug}`}
+      className="shelf-card"
+      data-reveal
+    >
+      <span className="shelf-media">
+        <span className="shelf-sun" aria-hidden="true" />
+        <Image
+          src="/images/rasvira-product-pack.png"
+          alt=""
+          width={521}
+          height={794}
+          sizes="(max-width: 519px) 30vw, (max-width: 1119px) 15vw, 10vw"
+          className="shelf-pack"
+        />
+        <span className="shelf-dish">
+          <Image
+            src={product.image}
+            alt={product.imageAlt}
+            fill
+            sizes="(max-width: 519px) 16vw, (max-width: 1119px) 7vw, 5vw"
+            className="object-cover"
+          />
+        </span>
+      </span>
+      <span className="shelf-band">
+        <span className="shelf-label">{product.name}</span>
+        <ArrowRight className="shelf-arrow" aria-hidden="true" />
+      </span>
+    </Link>
+  );
 
   return (
-    <section className="home-bests" aria-labelledby="home-bests-heading">
+    <section className="home-bests shelf-section" aria-labelledby="home-bests-heading">
       <div className="container-r">
-        <div className="sec-head" data-reveal>
-          <div>
-            <p className="eyebrow">
-              <StarIcon className="eyebrow-icon" />
-              Most reordered
-            </p>
-            <h2 id="home-bests-heading" className="section-title">
-              The ones that <em>empty first.</em>
-            </h2>
-          </div>
-          <div className="sec-aside">
-            <p className="sec-sub">
-              Tried once, then kept on the shelf. Start with the blends our
-              regulars refuse to run out of.
-            </p>
-            <Link href="/collections/shop-all" className="section-link">
-              Shop all spices
-              <ArrowUpRight className="arrow-icon" />
-            </Link>
-          </div>
+        <div className="shelf-head" data-reveal>
+          <h2 id="home-bests-heading" className="shelf-title">
+            The ones that sell out first.
+          </h2>
+          <Link href="/collections/shop-all" className="shelf-see-all">
+            See all products
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="prod-grid prod-grid-4">
-          {bestsellers.map((product, index) => (
-            <ProductCard key={product.id} product={product} index={index} />
-          ))}
+        <div className="shelf-grid">
+          {firstBatch.map(renderShelfCard)}
         </div>
+        {secondBatch.length > 0 && (
+          <div className="shelf-grid">
+            {secondBatch.map(renderShelfCard)}
+          </div>
+        )}
       </div>
     </section>
   );
@@ -162,7 +240,7 @@ export function DealBanner() {
                 alt={deal.imageAlt}
                 fill
                 sizes="(max-width: 899px) 86vw, 36vw"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
             <span className="deal-chip">
@@ -177,7 +255,7 @@ export function DealBanner() {
           </div>
 
           <div className="deal-copy">
-            <p className="eyebrow eyebrow-on-dark">
+            <p className="eyebrow">
               <SparkleIcon className="eyebrow-icon" />
               Today&apos;s pick from the spice room
             </p>
@@ -201,13 +279,13 @@ export function DealBanner() {
             <div className="deal-actions">
               <AddToBagButton
                 productId={deal.id}
-                label="Add to bag"
-                addedLabel="Added to bag"
+                label="Add to bulk list"
+                addedLabel="Added to list"
                 className="btn btn-primary btn-lg"
               />
               <Link
                 href={`/products/${deal.slug}`}
-                className="btn btn-ghost-light btn-lg"
+                className="btn btn-outline btn-lg"
               >
                 See the blend
                 <ArrowRight className="btn-icon arrow-icon" />
@@ -215,8 +293,7 @@ export function DealBanner() {
             </div>
 
             <p className="deal-note">
-              Fresh from this week&apos;s grind · Free delivery on orders above
-              ₹999
+              Fresh from this week&apos;s grind · Bulk rates on enquiry
             </p>
           </div>
         </div>
@@ -251,7 +328,7 @@ export function HumansSection() {
           </div>
           <div className="humans-since">
             <strong>Since 1998</strong>
-            <span>14 Heritage Lane, Jaipur</span>
+            <span>CTS No 149, House No 2, Dhariwali Village, Madh, Mumbai</span>
           </div>
           <figure className="humans-quote">
             <blockquote>
@@ -306,56 +383,7 @@ export function HumansSection() {
 /* ------------------------------ Cook today -------------------------------- */
 
 export function CookToday() {
-  return (
-    <section className="cook-band" aria-labelledby="cook-heading">
-      <div className="container-r">
-        <div className="sec-head sec-head-center" data-reveal>
-          <div>
-            <p className="eyebrow">
-              <FlameIcon className="eyebrow-icon" />
-              Cook by craving
-            </p>
-            <h2 id="cook-heading" className="section-title">
-              What&apos;s simmering <em>tonight?</em>
-            </h2>
-            <p className="sec-sub sec-sub-center">
-              Pick the dish you are dreaming about and we will point you to the
-              spice that makes it sing.
-            </p>
-          </div>
-        </div>
-
-        <div className="cook-grid">
-          {COOK_TODAY.map((item, index) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="cook-card"
-              data-reveal
-              style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
-            >
-              <Image
-                src={item.image}
-                alt={item.imageAlt}
-                fill
-                sizes="(max-width: 639px) 46vw, 23vw"
-                className="object-cover"
-              />
-              <span className="cook-shade" aria-hidden="true" />
-              <span className="cook-num">0{index + 1}</span>
-              <span className="cook-copy">
-                <strong>{item.label}</strong>
-                <small>{item.tagline}</small>
-              </span>
-              <span className="cook-arrow" aria-hidden="true">
-                <ArrowUpRight />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <DinnerCarousel items={COOK_TODAY} />;
 }
 
 /* ----------------------------- Ready-to-cook ------------------------------ */
@@ -403,7 +431,7 @@ export function PromoCards() {
               <div className="promo-actions">
                 <AddToBagButton
                   productId={korma.id}
-                  label="Add to bag"
+                  label="Add to bulk list"
                   addedLabel="Added"
                   className="btn btn-primary"
                 />
@@ -419,7 +447,7 @@ export function PromoCards() {
           </div>
         </article>
 
-        <article className="promo-card promo-card-dark" data-reveal>
+        <article className="promo-card promo-card-light" data-reveal>
           <div className="promo-art">
             <Image
               src="/images/cat-tandoor.jpg"
@@ -434,7 +462,7 @@ export function PromoCards() {
             </span>
           </div>
           <div className="promo-copy">
-            <p className="eyebrow eyebrow-on-dark">
+            <p className="eyebrow">
               <SparkleIcon className="eyebrow-icon" />
               Fire up the grill
             </p>
@@ -454,13 +482,13 @@ export function PromoCards() {
               <div className="promo-actions">
                 <AddToBagButton
                   productId={tandoori.id}
-                  label="Add to bag"
+                  label="Add to bulk list"
                   addedLabel="Added"
                   className="btn btn-primary"
                 />
                 <Link
                   href={`/products/${tandoori.slug}`}
-                  className="btn btn-ghost-light"
+                  className="btn btn-outline"
                 >
                   Details
                   <ArrowRight className="btn-icon arrow-icon" />
@@ -577,7 +605,7 @@ export function RitualsBand() {
       <div className="container-r relative z-10">
         <div className="rituals-band-head" data-reveal>
           <div>
-            <p className="eyebrow eyebrow-on-dark">
+            <p className="eyebrow">
               <SparkleIcon className="eyebrow-icon" />
               Rasvira Rituals
             </p>
@@ -646,10 +674,10 @@ export function ReviewsMarquee() {
           <div>
             <p className="eyebrow">
               <SparkleIcon className="eyebrow-icon" />
-              Notes from our diners
+              Notes from our wholesale buyers
             </p>
             <h2 id="reviews-heading" className="section-title">
-              Straight from <em>your tables.</em>
+              Straight from <em>the shop floor.</em>
             </h2>
           </div>
 
@@ -661,7 +689,7 @@ export function ReviewsMarquee() {
                   <StarIcon key={star} />
                 ))}
               </span>
-              <small>from 2,400+ verified reviews</small>
+              <small>from 500+ stores, kitchens &amp; distributors</small>
             </span>
           </div>
         </div>
@@ -688,7 +716,13 @@ export function ReviewsMarquee() {
                   <p className="review-text">&ldquo;{review.quote}&rdquo;</p>
                   <footer className="review-footer">
                     <span className="review-avatar" aria-hidden="true">
-                      {review.initials}
+                      <Image
+                        src={review.image}
+                        alt=""
+                        fill
+                        sizes="48px"
+                        className="object-cover"
+                      />
                     </span>
                     <span className="review-meta">
                       <strong>{review.name}</strong>
@@ -732,7 +766,7 @@ export function HomeStory() {
             </div>
             <div className="story-band-caption">
               <span className="story-band-caption-dot" aria-hidden="true" />
-              Sunday lunch at 14 Heritage Lane, Jaipur
+              Sunday lunch at CTS No 149, House No 2, Dhariwali Village, Madh, Mumbai
             </div>
           </div>
 
@@ -795,71 +829,54 @@ export function HomeStory() {
 export function JournalGuides() {
   const lessons = getFeaturedArticles(4);
 
-  return (
-    <section className="guides-band" aria-labelledby="guides-heading">
-      <div className="container-r">
-        <div className="sec-head" data-reveal>
-          <div>
-            <p className="eyebrow">
-              <SparkleIcon className="eyebrow-icon" />
-              Spice school
-            </p>
-            <h2 id="guides-heading" className="section-title">
-              A little know-how goes <em>a long way.</em>
-            </h2>
-          </div>
-          <div className="sec-aside">
-            <p className="sec-sub">
-              Short, practical lessons on the spices you cook with every day —
-              what they are, how they behave and when to reach for them.
-            </p>
-            <Link href="/journal" className="section-link">
-              Visit the journal
-              <ArrowUpRight className="arrow-icon" />
-            </Link>
-          </div>
-        </div>
+  const renderShelfCard = (article: (typeof lessons)[number]) => (
+    <Link
+      key={article.slug}
+      href={`/journal/${article.slug}`}
+      className="shelf-card"
+      data-reveal
+    >
+      <span className="shelf-media">
+        <span className="shelf-sun" aria-hidden="true" />
+        <Image
+          src="/images/rasvira-product-pack.png"
+          alt=""
+          width={521}
+          height={794}
+          sizes="(max-width: 519px) 30vw, (max-width: 1119px) 15vw, 10vw"
+          className="shelf-pack"
+        />
+        <span className="shelf-dish">
+          <Image
+            src={article.image}
+            alt={article.imageAlt}
+            fill
+            sizes="(max-width: 519px) 16vw, (max-width: 1119px) 7vw, 5vw"
+            className="object-cover"
+          />
+        </span>
+      </span>
+      <span className="shelf-band">
+        <span className="shelf-label">{article.title}</span>
+        <ArrowRight className="shelf-arrow" aria-hidden="true" />
+      </span>
+    </Link>
+  );
 
-        <div className="guide-grid">
-          {lessons.map((article, index) => (
-            <article
-              key={article.slug}
-              className="guide-card"
-              data-reveal
-              style={{ "--reveal-delay": `${index * 70}ms` } as CSSProperties}
-            >
-              <Link
-                href={`/journal/${article.slug}`}
-                className="guide-media"
-                aria-label={`Read ${article.title}`}
-              >
-                <Image
-                  src={article.image}
-                  alt={article.imageAlt}
-                  fill
-                  sizes="(max-width: 599px) 88vw, (max-width: 1023px) 44vw, 23vw"
-                  className="object-cover"
-                />
-                {article.lesson ? (
-                  <span className="guide-lesson">{article.lesson}</span>
-                ) : null}
-              </Link>
-              <div className="guide-body">
-                <p className="guide-meta">
-                  {article.category}
-                  <span aria-hidden="true">·</span>
-                  {article.readTime} min read
-                </p>
-                <h3>
-                  <Link href={`/journal/${article.slug}`}>{article.title}</Link>
-                </h3>
-                <span className="guide-more">
-                  Start the lesson
-                  <PlayIcon aria-hidden="true" />
-                </span>
-              </div>
-            </article>
-          ))}
+  return (
+    <section className="home-journal shelf-section" aria-labelledby="guides-heading">
+      <div className="container-r">
+        <div className="shelf-head" data-reveal>
+          <h2 id="guides-heading" className="shelf-title">
+            From the journal
+          </h2>
+          <Link href="/journal" className="shelf-see-all">
+            See all lessons
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="shelf-grid">
+          {lessons.map(renderShelfCard)}
         </div>
       </div>
     </section>

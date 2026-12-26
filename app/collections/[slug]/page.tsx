@@ -80,10 +80,10 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
             className="coll-hero-crumbs"
             items={
               isShopAll
-                ? [{ label: "Home", href: "/" }, { label: "Shop all spices" }]
+                ? [{ label: "Home", href: "/" }, { label: "Full range" }]
                 : [
                     { label: "Home", href: "/" },
-                    { label: "Shop", href: "/collections/shop-all" },
+                    { label: "Range", href: "/collections/shop-all" },
                     { label: page.title },
                   ]
             }
@@ -93,7 +93,7 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
             <div className="coll-hero-copy" data-reveal>
               <p className="eyebrow">
                 <SparkleIcon className="eyebrow-icon" />
-                {isShopAll ? "The full spice rack" : `Shelf ${page.index} · Rasvira spice room`}
+                {isShopAll ? "The full wholesale range" : `Wholesale range · Shelf ${page.index}`}
               </p>
               <h1 id="coll-heading" className="coll-hero-title">
                 {firstWord} {restTitle ? <em>{restTitle}</em> : null}
@@ -104,15 +104,15 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
               <ul className="coll-hero-perks">
                 <li>
                   <CheckIcon aria-hidden="true" />
-                  {pageProducts.length} small-batch picks
+                  {pageProducts.length} products for bulk supply
                 </li>
                 <li>
                   <CheckIcon aria-hidden="true" />
-                  Free delivery above ₹999
+                  Bulk rates on enquiry
                 </li>
                 <li>
                   <CheckIcon aria-hidden="true" />
-                  Dispatched within 24 hours
+                  GST invoice · Pan-India dispatch
                 </li>
               </ul>
             </div>
@@ -133,7 +133,7 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
               </span>
               <span className="coll-hero-stamp">
                 <LeafIcon aria-hidden="true" />
-                Stone-ground · Small batch
+                Wholesale supply · Jaipur
               </span>
             </div>
           </div>
@@ -160,11 +160,11 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
                 A little guidance
               </p>
               <h2 id="shelf-help-heading">
-                Not sure where to start? <em>We&apos;ve got you.</em>
+                Need help choosing stock? <em>Talk to our bulk desk.</em>
               </h2>
               <p>
-                Learn what each spice actually does, find a recipe for tonight,
-                or let our three-question quiz point you to a comforting ritual.
+                Learn what each spice does, see dish ideas for your menu, or
+                talk to our bulk desk for rates, MOQ and monthly supply.
               </p>
             </div>
             <div className="shelf-help-links">
@@ -193,8 +193,8 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
                   <TruckIcon />
                 </span>
                 <span>
-                  <strong>Orders &amp; delivery</strong>
-                  <small>Tracking, returns and bulk queries</small>
+                  <strong>Bulk pricing &amp; quotes</strong>
+                  <small>MOQ, GST and monthly supply</small>
                 </span>
                 <ArrowUpRight aria-hidden="true" />
               </Link>

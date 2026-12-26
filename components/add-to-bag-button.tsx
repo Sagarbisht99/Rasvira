@@ -15,8 +15,8 @@ type AddToBagButtonProps = {
 
 export function AddToBagButton({
   productId,
-  label = "Add to bag",
-  addedLabel = "Added to bag",
+  label = "Add to bulk list",
+  addedLabel = "Added to list",
   className = "btn btn-primary",
   icon = "bag",
   quantity = 1,

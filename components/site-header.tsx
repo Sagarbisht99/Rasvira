@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { collections, formatPrice, getDealProduct } from "@/lib/catalog-data";
+import { collections, getDealProduct } from "@/lib/catalog-data";
 import { Logo } from "./rasvira-logo";
 import { useStore } from "./store-context";
 import {
@@ -17,19 +17,18 @@ import {
 } from "./ui";
 
 const NAV_LINKS = [
-  { id: "story", label: "Our Story", href: "/about" },
-  { id: "rituals", label: "Rituals", href: "/rituals" },
-  { id: "journal", label: "Journal", href: "/journal" },
+  { id: "about", label: "About", href: "/about" },
+  { id: "blog", label: "Blogs", href: "/journal" },
   { id: "contact", label: "Contact", href: "/contact" },
 ];
 
 const TICKER_ITEMS = [
-  "Free delivery on orders above ₹999",
-  "Stone-ground in small batches",
-  "Farm-sourced Indian spices",
-  "Crafted with tradition since 1998",
-  "New: 5-minute gravies & marinades",
-  "Now shipping across India",
+  "Wholesale masala supplier · Jaipur",
+  "Bulk packs for shops, restaurants & distributors",
+  "GST invoice on every order",
+  "Fixed recipes · Same taste every batch",
+  "Pan-India dispatch from our Jaipur kitchen",
+  "Private label & custom pack sizes on request",
 ];
 
 export function AnnouncementTicker() {
@@ -161,14 +160,14 @@ export function SiteHeader() {
                 aria-haspopup="true"
                 onClick={() => setShopOpen((open) => !open)}
               >
-                Shop
+                Catalogue
                 <ChevronDownIcon className="nav-shop-chevron" aria-hidden="true" />
               </button>
 
               <div id="shop-menu" className="nav-shop-panel">
                 <div className="nav-shop-card">
                   <div className="nav-shop-list">
-                    <p className="nav-shop-kicker">Shop by shelf</p>
+                    <p className="nav-shop-kicker">Jump to a shelf</p>
                     {collections.map((collection) => (
                       <Link
                         key={collection.slug}
@@ -187,18 +186,17 @@ export function SiteHeader() {
                   </div>
 
                   <div className="nav-shop-aside">
-                    <p className="nav-shop-kicker">Today&apos;s pick</p>
+                    <p className="nav-shop-kicker">Fast-moving this week</p>
                     <Link
                       href={`/products/${deal.slug}`}
                       className="nav-shop-feature"
                       onClick={() => setShopOpen(false)}
                     >
-                      <span className="nav-shop-feature-tag">25% off today</span>
+                      <span className="nav-shop-feature-tag">Ready for bulk supply</span>
                       <strong>{deal.name}</strong>
                       <small>{deal.short}</small>
                       <span className="nav-shop-feature-price">
-                        {formatPrice(deal.price)}
-                        {deal.mrp ? <s>{formatPrice(deal.mrp)}</s> : null}
+                        Bulk rates on enquiry
                       </span>
                     </Link>
                     <Link
@@ -206,7 +204,7 @@ export function SiteHeader() {
                       className="nav-shop-all"
                       onClick={() => setShopOpen(false)}
                     >
-                      Shop all spices
+                      See full range
                       <ArrowUpRight aria-hidden="true" />
                     </Link>
                   </div>
@@ -235,19 +233,19 @@ export function SiteHeader() {
               type="button"
               className="bag-button"
               onClick={openDrawer}
-              aria-label={`Open your bag, ${bagCount} ${
+              aria-label={`Open your bulk list, ${bagCount} ${
                 bagCount === 1 ? "item" : "items"
               }`}
             >
               <BagIcon className="bag-button-icon" />
-              <span className="bag-button-label">Bag</span>
+              <span className="bag-button-label">List</span>
               <span className="bag-count" aria-hidden="true">
                 {bagCount}
               </span>
             </button>
 
-            <Link href="/collections/shop-all" className="btn btn-primary btn-sm header-cta">
-              Shop All
+            <Link href="/contact#write" className="btn btn-primary btn-sm header-cta">
+              Bulk Enquiry
               <ArrowUpRight className="btn-icon arrow-icon" />
             </Link>
 
@@ -291,7 +289,7 @@ export function SiteHeader() {
             <nav className="mobile-nav" aria-label="Mobile navigation">
               {[
                 { id: "home", label: "Home", href: "/" },
-                { id: "shop", label: "Shop All Spices", href: "/collections/shop-all" },
+                { id: "shop", label: "Full Catalogue", href: "/collections/shop-all" },
                 ...NAV_LINKS,
               ].map((link, index) => (
                 <Link
@@ -310,7 +308,7 @@ export function SiteHeader() {
             </nav>
 
             <div className="mobile-collections">
-              <p className="mobile-panel-kicker">Shop by shelf</p>
+              <p className="mobile-panel-kicker">Jump to a shelf</p>
               <div className="mobile-collection-grid">
                 {collections.map((collection) => (
                   <Link
@@ -327,19 +325,19 @@ export function SiteHeader() {
 
             <div className="mobile-panel-cta">
               <Link
-                href="/collections/shop-all"
+                href="/contact#write"
                 className="btn btn-primary btn-lg w-full"
                 onClick={closeMenu}
               >
-                Shop all spices
-                <BagIcon className="btn-icon" />
+                Get bulk quote
+                <ArrowUpRight className="btn-icon" />
               </Link>
-              <a href="tel:+919876543210" className="mobile-phone">
+              <a href="tel:+918850269277" className="mobile-phone">
                 <PhoneIcon />
-                +91 98765 43210
+                +91 88502 69277
               </a>
               <p className="mobile-panel-note">
-                Customer care · Mon–Sat, 10:00 AM – 7:00 PM IST
+                Wholesale desk · Mon–Sat, 10:00 AM – 7:00 PM IST
               </p>
             </div>
           </div>

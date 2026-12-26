@@ -23,9 +23,9 @@ const TABS: GrindTab[] = [
     kicker: "01 · Low-temperature chakki",
     title: "No heat. No hurry.",
     text: "A fast mill gets hot enough to cook off the oils that carry aroma. Our stone chakki turns slowly and stays cool, so the essential oils stay in the powder — and every spoon is as fragrant as the day it was ground.",
-    image: "/images/spice-ground.jpg",
+    image: "/images/rasvira-method-spices.jpg",
     imageAlt:
-      "Spoons of colourful stone-ground Indian spices alongside whole coriander seeds",
+      "Spoons of colourful Indian spices with cinnamon, chilli, garlic and herbs on a dark stone surface",
     stat: "≤ 40°C",
     statLabel: "grinding temperature",
   },
@@ -35,9 +35,9 @@ const TABS: GrindTab[] = [
     kicker: "02 · Rested overnight",
     title: "A night to settle.",
     text: "After grinding, our signature blends rest overnight. The flavours settle, the raw edges soften and the masala tastes round and deep from the very first pinch — never sharp or dusty.",
-    image: "/images/spice-market.jpg",
+    image: "/images/rasvira-method-spices.jpg",
     imageAlt:
-      "Metal bowls of ground masalas and whole spices arranged at an Indian spice stall",
+      "Spoons of colourful Indian spices with cinnamon, chilli, garlic and herbs on a dark stone surface",
     stat: "12 hrs",
     statLabel: "rest for every signature blend",
   },
@@ -47,8 +47,9 @@ const TABS: GrindTab[] = [
     kicker: "03 · Tasted before packing",
     title: "One spoon decides.",
     text: "No batch gets a label until one of us has tasted it against Nani's ledger. If it isn't fragrant enough, it goes back to the kadhai — not out the door.",
-    image: "/images/story-kitchen.jpg",
-    imageAlt: "The Rasvira kitchen in Jaipur with copper pots and spice bowls",
+    image: "/images/rasvira-method-spices.jpg",
+    imageAlt:
+      "Spoons of colourful Indian spices with cinnamon, chilli, garlic and herbs on a dark stone surface",
     stat: "100%",
     statLabel: "of batches tasted before sealing",
   },
@@ -70,7 +71,7 @@ export function GrindFeature() {
     >
       <div className="container-r grind-grid">
         <div className="grind-copy" data-reveal>
-          <p className="eyebrow eyebrow-on-dark">The Rasvira method</p>
+          <p className="eyebrow">The Rasvira method</p>
           <h2 id="grind-heading" className="section-title">
             Slow is the <em>secret.</em>
           </h2>

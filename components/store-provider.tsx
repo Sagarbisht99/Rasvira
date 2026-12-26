@@ -132,7 +132,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (options?.silent) return;
 
       setToastMessage(
-        `${product.name}${quantity > 1 ? ` × ${quantity}` : ""} added to your bag`,
+        `${product.name}${quantity > 1 ? ` × ${quantity}` : ""} added to your bulk list`,
       );
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
       toastTimerRef.current = window.setTimeout(
@@ -227,7 +227,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           </span>
           <span className="toast-message">{toastMessage}</span>
           <button type="button" className="toast-action" onClick={openDrawer}>
-            View bag
+            View list
           </button>
         </div>
       ) : null}

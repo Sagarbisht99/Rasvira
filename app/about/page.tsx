@@ -93,7 +93,7 @@ export default function AboutPage() {
 
             <div className="about-hero-actions">
               <Link href="/collections/shop-all" className="btn btn-primary btn-lg">
-                Shop the spice rack
+                See full range
                 <ArrowUpRight className="btn-icon arrow-icon" />
               </Link>
               <Link href="#journey" className="btn btn-outline btn-lg">
@@ -470,7 +470,7 @@ export default function AboutPage() {
                 <ArrowRight className="btn-icon arrow-icon" />
               </Link>
               <Link href="/collections/shop-all" className="btn btn-ghost-light btn-lg">
-                Shop the rack
+                See full range
                 <ArrowUpRight className="btn-icon arrow-icon" />
               </Link>
             </div>
