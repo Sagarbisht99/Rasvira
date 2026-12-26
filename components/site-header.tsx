@@ -3,18 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { collections, getDealProduct } from "@/lib/catalog-data";
 import { Logo } from "./rasvira-logo";
-import { useStore } from "./store-context";
+import { useEnquiry } from "./enquiry-context";
+import { useSite } from "./site-provider";
 import {
   ArrowUpRight,
-  BagIcon,
   ChevronDownIcon,
   CloseIcon,
+  MailIcon,
+  MapPinIcon,
   MenuIcon,
   PhoneIcon,
   SparkleIcon,
 } from "./ui";
+
+const HOME_LINK = { id: "home", label: "Home", href: "/" };
 
 const NAV_LINKS = [
   { id: "about", label: "About", href: "/about" },
@@ -61,13 +64,13 @@ function isActivePath(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { bagCount, openDrawer } = useStore();
+  const { openEnquiry } = useEnquiry();
+  const { site, collections, deal } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const shopRef = useRef<HTMLDivElement>(null);
-  const deal = getDealProduct();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -132,6 +135,39 @@ export function SiteHeader() {
 
   return (
     <>
+      <div className="top-contact-strip">
+        <div className="container-r top-contact-inner">
+          <div className="top-contact-group">
+            <a href={site.phoneHref} className="top-contact-item">
+              <PhoneIcon aria-hidden="true" />
+              <span>{site.phoneDisplay}</span>
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              className="top-contact-item top-contact-email"
+            >
+              <MailIcon aria-hidden="true" />
+              <span>{site.email}</span>
+            </a>
+          </div>
+          <a
+            href={site.mapsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="top-contact-item top-contact-address"
+            aria-label={`Visit Rasvira — ${site.addressLines.join(", ")}`}
+          >
+            <MapPinIcon aria-hidden="true" />
+            <span className="top-contact-address-full">
+              {site.addressLines.join(", ")}
+            </span>
+            <span className="top-contact-address-short">
+              Madh, Mumbai 400061
+            </span>
+          </a>
+        </div>
+      </div>
+
       <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
         <div className="container-r header-inner">
           <Link
@@ -140,10 +176,22 @@ export function SiteHeader() {
             aria-label="Rasvira — home"
             onClick={closeMenu}
           >
-            <Logo tone="light" />
+            <Logo tone="light" priority />
           </Link>
 
           <nav className="primary-nav" aria-label="Primary navigation">
+            <Link
+              href={HOME_LINK.href}
+              className={`nav-link ${
+                isActivePath(pathname, HOME_LINK.href) ? "is-active" : ""
+              }`}
+              aria-current={
+                isActivePath(pathname, HOME_LINK.href) ? "page" : undefined
+              }
+            >
+              {HOME_LINK.label}
+            </Link>
+
             <div
               ref={shopRef}
               className={`nav-shop ${shopOpen ? "is-open" : ""}`}
@@ -187,18 +235,20 @@ export function SiteHeader() {
 
                   <div className="nav-shop-aside">
                     <p className="nav-shop-kicker">Fast-moving this week</p>
-                    <Link
-                      href={`/products/${deal.slug}`}
-                      className="nav-shop-feature"
-                      onClick={() => setShopOpen(false)}
-                    >
-                      <span className="nav-shop-feature-tag">Ready for bulk supply</span>
-                      <strong>{deal.name}</strong>
-                      <small>{deal.short}</small>
-                      <span className="nav-shop-feature-price">
-                        Bulk rates on enquiry
-                      </span>
-                    </Link>
+                    {deal ? (
+                      <Link
+                        href={`/products/${deal.slug}`}
+                        className="nav-shop-feature"
+                        onClick={() => setShopOpen(false)}
+                      >
+                        <span className="nav-shop-feature-tag">Ready for bulk supply</span>
+                        <strong>{deal.name}</strong>
+                        <small>{deal.short}</small>
+                        <span className="nav-shop-feature-price">
+                          Bulk rates on enquiry
+                        </span>
+                      </Link>
+                    ) : null}
                     <Link
                       href="/collections/shop-all"
                       className="nav-shop-all"
@@ -231,23 +281,12 @@ export function SiteHeader() {
           <div className="header-actions">
             <button
               type="button"
-              className="bag-button"
-              onClick={openDrawer}
-              aria-label={`Open your bulk list, ${bagCount} ${
-                bagCount === 1 ? "item" : "items"
-              }`}
+              className="btn btn-primary btn-sm header-cta"
+              onClick={() => openEnquiry()}
             >
-              <BagIcon className="bag-button-icon" />
-              <span className="bag-button-label">List</span>
-              <span className="bag-count" aria-hidden="true">
-                {bagCount}
-              </span>
-            </button>
-
-            <Link href="/contact#write" className="btn btn-primary btn-sm header-cta">
-              Bulk Enquiry
+              Get a Quote
               <ArrowUpRight className="btn-icon arrow-icon" />
-            </Link>
+            </button>
 
             <button
               type="button"
@@ -288,7 +327,7 @@ export function SiteHeader() {
             <p className="mobile-panel-kicker">Explore Rasvira</p>
             <nav className="mobile-nav" aria-label="Mobile navigation">
               {[
-                { id: "home", label: "Home", href: "/" },
+                HOME_LINK,
                 { id: "shop", label: "Full Catalogue", href: "/collections/shop-all" },
                 ...NAV_LINKS,
               ].map((link, index) => (
@@ -324,20 +363,23 @@ export function SiteHeader() {
             </div>
 
             <div className="mobile-panel-cta">
-              <Link
-                href="/contact#write"
+              <button
+                type="button"
                 className="btn btn-primary btn-lg w-full"
-                onClick={closeMenu}
+                onClick={() => {
+                  closeMenu();
+                  openEnquiry();
+                }}
               >
                 Get bulk quote
                 <ArrowUpRight className="btn-icon" />
-              </Link>
-              <a href="tel:+918850269277" className="mobile-phone">
+              </button>
+              <a href={site.phoneHref} className="mobile-phone">
                 <PhoneIcon />
-                +91 88502 69277
+                {site.phoneDisplay}
               </a>
               <p className="mobile-panel-note">
-                Wholesale desk · Mon–Sat, 10:00 AM – 7:00 PM IST
+                Wholesale desk · {site.careHours}
               </p>
             </div>
           </div>

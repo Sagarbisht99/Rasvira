@@ -1,13 +1,6 @@
-export type CollectionSlug =
-  | "whole-spices"
-  | "stone-ground"
-  | "signature-blends"
-  | "ready-to-cook"
-  | "pastes"
-  | "kitchen-staples"
-  | "seasonings";
+export type CollectionSlug = string;
 
-export type CollectionRouteSlug = CollectionSlug | "shop-all";
+export type CollectionRouteSlug = CollectionSlug;
 
 export type Collection = {
   slug: CollectionSlug;
@@ -16,6 +9,7 @@ export type Collection = {
   shortTitle: string;
   tagline: string;
   description: string;
+  descriptionHtml?: string;
   image: string;
   imageAlt: string;
   tone: string;
@@ -26,17 +20,18 @@ export type Product = {
   slug: string;
   name: string;
   collection: CollectionSlug;
-  price: number;
+  price?: number;
   mrp?: number;
   weight: string;
   meta?: string;
   tag?: string;
-  rating: number;
-  reviews: number;
+  rating?: number;
+  reviews?: number;
   image: string;
   imageAlt: string;
   short: string;
   description: string;
+  descriptionHtml?: string;
   notes: string[];
   heat: 0 | 1 | 2 | 3;
   usage: string;
@@ -46,6 +41,12 @@ export type Product = {
 };
 
 export const FREE_DELIVERY_THRESHOLD = 999;
+export const HERO_PRODUCT_IDS = [
+  "garam-masala",
+  "kashmiri-chilli-powder",
+  "paneer-shahi-korma-mix",
+  "shahi-biryani-masala",
+] as const;
 export const DELIVERY_FEE = 49;
 
 export function formatPrice(value: number) {
@@ -53,7 +54,7 @@ export function formatPrice(value: number) {
 }
 
 export function discountPercent(product: Pick<Product, "price" | "mrp">) {
-  if (!product.mrp || product.mrp <= product.price) return 0;
+  if (!product.mrp || product.price === undefined || product.mrp <= product.price) return 0;
   return Math.round(((product.mrp - product.price) / product.mrp) * 100);
 }
 
@@ -169,6 +170,7 @@ export const SHOP_ALL = {
   image: "/images/spice-market.jpg",
   imageAlt: "An abundant display of Indian spices and masalas",
   tone: "#EFE7D4",
+  descriptionHtml: undefined as string | undefined,
 };
 
 export const products: Product[] = [

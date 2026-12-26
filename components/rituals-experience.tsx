@@ -3,14 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice, getProduct } from "@/lib/catalog-data";
+import type { Product } from "@/lib/catalog-data";
 import {
   RITUAL_CATEGORIES,
   quizQuestions,
   rituals,
   type RitualCategory,
 } from "@/lib/rituals-data";
-import { AddToBagButton } from "./add-to-bag-button";
+import { EnquiryButton } from "./enquiry-button";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,7 +23,7 @@ import {
 
 type CategoryFilter = RitualCategory | "all";
 
-export function RitualsExperience() {
+export function RitualsExperience({ products }: { products: Product[] }) {
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [activeId, setActiveId] = useState(rituals[0].id);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -99,8 +99,8 @@ export function RitualsExperience() {
   };
 
   const shopProducts = active.productSlugs
-    .map((slug) => getProduct(slug))
-    .filter((product): product is NonNullable<typeof product> => Boolean(product));
+    .map((slug) => products.find((product) => product.slug === slug))
+    .filter((product): product is Product => Boolean(product));
 
   return (
     <section
@@ -267,14 +267,12 @@ export function RitualsExperience() {
                           {product.name}
                         </Link>
                         <small>
-                          {formatPrice(product.price)} · {product.weight}
+                          Bulk rate on enquiry · {product.weight}
                         </small>
                       </span>
-                      <AddToBagButton
-                        productId={product.id}
-                        label="Add"
-                        addedLabel="Added"
-                        icon="plus"
+                      <EnquiryButton
+                        productName={product.name}
+                        label="Enquiry"
                         className="ritual-prod-add"
                       />
                     </div>

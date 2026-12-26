@@ -2,21 +2,17 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { collections } from "@/lib/catalog-data";
-import { SITE } from "@/lib/site-data";
 import { Logo } from "./rasvira-logo";
+import { useSite } from "./site-provider";
 import {
   ArrowRight,
   CheckIcon,
   ClockIcon,
-  FacebookIcon,
-  InstagramIcon,
   MailIcon,
   MandalaCorner,
   MapPinIcon,
   PhoneIcon,
   SparkleIcon,
-  YoutubeIcon,
 } from "./ui";
 
 const FOOTER_EXPLORE = [
@@ -36,30 +32,14 @@ const FOOTER_HELP = [
 ];
 
 const FOOTER_LEGAL = [
-  { label: "Terms & Conditions", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms" },
   { label: "Disclaimer", href: "/disclaimer" },
-];
-
-const SOCIALS = [
-  {
-    label: "Rasvira on Instagram",
-    href: "https://www.instagram.com/",
-    Icon: InstagramIcon,
-  },
-  {
-    label: "Rasvira on Facebook",
-    href: "https://www.facebook.com/",
-    Icon: FacebookIcon,
-  },
-  {
-    label: "Rasvira on YouTube",
-    href: "https://www.youtube.com/",
-    Icon: YoutubeIcon,
-  },
+  { label: "Sitemap", href: "/sitemap" },
 ];
 
 export function SiteFooter() {
+  const { site, collections } = useSite();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
 
@@ -214,44 +194,37 @@ export function SiteFooter() {
               <li>
                 <MapPinIcon aria-hidden="true" />
                 <span>
-                  {SITE.addressLines[0]}
+                  {site.addressLines[0]}
                   <br />
-                  {SITE.addressLines[1]}
+                  {site.addressLines[1]}
                 </span>
               </li>
               <li>
                 <ClockIcon aria-hidden="true" />
                 <span>
-                  {SITE.kitchenHours}
+                  {site.kitchenHours}
                   <br />
-                  Care: {SITE.careHours}
+                  Care: {site.careHours}
                 </span>
               </li>
               <li>
                 <PhoneIcon aria-hidden="true" />
-                <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+                <a href={site.phoneHref}>{site.phoneDisplay}</a>
               </li>
               <li>
                 <MailIcon aria-hidden="true" />
-                <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
               </li>
             </ul>
-            <div className="footer-socials">
-              {SOCIALS.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="footer-social"
-                >
-                  <Icon />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
+
+        <p className="footer-disclaimer">
+          <strong>Disclaimer:</strong> Product images and packaging are for
+          representation only. Wholesale pricing, pack sizes and availability
+          are confirmed on enquiry. Information on this website is general and
+          is not medical or nutritional advice.
+        </p>
 
         <div className="footer-bottom">
           <p>

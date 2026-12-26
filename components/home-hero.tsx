@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { getProductById } from "@/lib/catalog-data";
-import { AddToBagButton } from "./add-to-bag-button";
+import type { Product } from "@/lib/catalog-data";
+import { EnquiryButton } from "./enquiry-button";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,7 +14,6 @@ import {
   MandalaCorner,
   RotatingSeal,
   SparkleIcon,
-  StarIcon,
 } from "./ui";
 
 type Slide = {
@@ -78,12 +77,12 @@ const SLIDES: Slide[] = [
 
 const AUTO_ADVANCE_MS = 6500;
 
-export function HomeHero() {
+export function HomeHero({ products }: { products: Product[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
   const slide = SLIDES[active];
-  const product = getProductById(slide.productId);
+  const product = products.find((item) => item.id === slide.productId);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -147,26 +146,7 @@ export function HomeHero() {
             </Link>
           </div>
 
-          <div className="hero-proof home-hero-proof">
-            <div className="avatar-stack" aria-hidden="true">
-              {["RS", "AV", "SY"].map((initials) => (
-                <span className="avatar" key={initials}>
-                  {initials}
-                </span>
-              ))}
-            </div>
-            <div className="hero-proof-copy">
-              <span className="hero-stars" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((star) => (
-                  <StarIcon key={star} />
-                ))}
-              </span>
-              <p>
-                <strong>Trusted by 500+ stores, kitchens</strong> and
-                distributors across India
-              </p>
-            </div>
-          </div>
+
         </div>
 
         <div className="home-hero-art">
@@ -220,11 +200,9 @@ export function HomeHero() {
                     <small>on enquiry · {product.weight}</small>
                   </span>
                 </div>
-                <AddToBagButton
-                  productId={product.id}
-                  label="Add"
-                  addedLabel="Added"
-                  icon="plus"
+                <EnquiryButton
+                  productName={product.name}
+                  label="Enquiry"
                   className="home-hero-spot-add"
                 />
               </div>
@@ -236,6 +214,23 @@ export function HomeHero() {
           </div>
         </div>
       </div>
+
+      <button
+        type="button"
+        className="home-hero-side-nav prev icon-button"
+        onClick={() => goTo(active - 1)}
+        aria-label="Previous slide"
+      >
+        <ChevronLeftIcon />
+      </button>
+      <button
+        type="button"
+        className="home-hero-side-nav next icon-button"
+        onClick={() => goTo(active + 1)}
+        aria-label="Next slide"
+      >
+        <ChevronRightIcon />
+      </button>
 
       <div className="container-r home-hero-controls">
         <div className="home-hero-dots" role="tablist" aria-label="Choose a slide">
@@ -267,22 +262,6 @@ export function HomeHero() {
             {String(active + 1).padStart(2, "0")}
             <small>/ {String(SLIDES.length).padStart(2, "0")}</small>
           </span>
-          <button
-            type="button"
-            className="icon-button"
-            onClick={() => goTo(active - 1)}
-            aria-label="Previous slide"
-          >
-            <ChevronLeftIcon />
-          </button>
-          <button
-            type="button"
-            className="icon-button"
-            onClick={() => goTo(active + 1)}
-            aria-label="Next slide"
-          >
-            <ChevronRightIcon />
-          </button>
         </div>
       </div>
     </section>

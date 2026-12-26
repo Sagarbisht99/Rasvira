@@ -2,18 +2,17 @@
 
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  collections,
-  products as catalogueProducts,
-  type CollectionSlug,
-  type Product,
+import type {
+  Collection,
+  CollectionSlug,
+  Product,
 } from "@/lib/catalog-data";
 import { ProductCard } from "./product-card";
+import { Pagination } from "./pagination";
 import {
   ArrowUpRight,
   ChevronDownIcon,
   CloseIcon,
-  PlusIcon,
   SearchIcon,
 } from "./ui";
 
@@ -31,11 +30,13 @@ const PAGE_SIZE = 12;
 
 type ProductBrowserProps = {
   products: Product[];
+  collections: Collection[];
   activeCollection: CollectionSlug | "shop-all";
 };
 
 export function ProductBrowser({
   products,
+  collections,
   activeCollection,
 }: ProductBrowserProps) {
   const isShopAll = activeCollection === "shop-all";
@@ -44,32 +45,41 @@ export function ProductBrowser({
   const [collectionFilter, setCollectionFilter] = useState<
     CollectionSlug | "all"
   >("all");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [page, setPage] = useState(1);
   const searchRef = useRef<HTMLInputElement>(null);
+  const catalogueRef = useRef<HTMLDivElement>(null);
 
   const handleQueryChange = (value: string) => {
     setQuery(value);
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
   };
   const handleSortChange = (value: SortKey) => {
     setSort(value);
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
   };
   const handleCollectionFilter = (value: CollectionSlug | "all") => {
     setCollectionFilter(value);
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
   };
 
   const collectionLabel = useMemo(() => {
     if (collectionFilter === "all") return null;
     return collections.find((c) => c.slug === collectionFilter)?.title ?? null;
-  }, [collectionFilter]);
+  }, [collectionFilter, collections]);
+
+  const baseProducts = useMemo(
+    () =>
+      isShopAll
+        ? products
+        : products.filter((product) => product.collection === activeCollection),
+    [isShopAll, products, activeCollection],
+  );
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
 
-    const result = products.filter((product) => {
-      if (isShopAll && collectionFilter !== "all" && product.collection !== collectionFilter) {
+    const result = baseProducts.filter((product) => {
+      if (collectionFilter !== "all" && product.collection !== collectionFilter) {
         return false;
       }
       if (!needle) return true;
@@ -89,13 +99,13 @@ export function ProductBrowser({
     const sorted = [...result];
     switch (sort) {
       case "price-asc":
-        sorted.sort((a, b) => a.price - b.price);
+        sorted.sort((a, b) => (a.price ?? 0) - (b.price ?? 0));
         break;
       case "price-desc":
-        sorted.sort((a, b) => b.price - a.price);
+        sorted.sort((a, b) => (b.price ?? 0) - (a.price ?? 0));
         break;
       case "rating":
-        sorted.sort((a, b) => b.rating - a.rating || b.reviews - a.reviews);
+        sorted.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || (b.reviews ?? 0) - (a.reviews ?? 0));
         break;
       case "az":
         sorted.sort((a, b) => a.name.localeCompare(b.name, "en"));
@@ -104,10 +114,12 @@ export function ProductBrowser({
         break;
     }
     return sorted;
-  }, [products, query, sort, collectionFilter, isShopAll]);
+  }, [baseProducts, query, sort, collectionFilter]);
 
-  const visible = filtered.slice(0, visibleCount);
-  const remaining = filtered.length - visible.length;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const visible = filtered.slice(startIndex, startIndex + PAGE_SIZE);
   const hasActiveFilters =
     query.trim().length > 0 ||
     sort !== "featured" ||
@@ -117,11 +129,22 @@ export function ProductBrowser({
     setQuery("");
     setSort("featured");
     setCollectionFilter("all");
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
+  };
+
+  const goToPage = (nextPage: number) => {
+    setPage(nextPage);
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    catalogueRef.current?.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
-    <div className="browser" id="catalogue">
+    <div ref={catalogueRef} className="browser" id="catalogue">
       <div className="browser-bar">
         {isShopAll ? (
           <div className="chips" role="group" aria-label="Filter by shelf">
@@ -157,11 +180,11 @@ export function ProductBrowser({
           <div className="chips" role="group" aria-label="Browse other shelves">
             <Link href="/collections/shop-all" className="chip">
               Everything
-              <span className="chip-count">{catalogueProducts.length}</span>
+              <span className="chip-count">{products.length}</span>
             </Link>
             {collections.map((collection) => {
               const isActive = collection.slug === activeCollection;
-              const count = catalogueProducts.filter(
+              const count = products.filter(
                 (product) => product.collection === collection.slug,
               ).length;
               return (
@@ -227,9 +250,18 @@ export function ProductBrowser({
 
       <div className="browser-meta" aria-live="polite">
         <p>
-          Showing <strong>{visible.length}</strong> of{" "}
-          <strong>{filtered.length}</strong>{" "}
-          {filtered.length === 1 ? "product" : "products"}
+          {filtered.length === 0 ? (
+            <>No products to show</>
+          ) : (
+            <>
+              Showing{" "}
+              <strong>
+                {startIndex + 1}–{startIndex + visible.length}
+              </strong>{" "}
+              of <strong>{filtered.length}</strong>{" "}
+              {filtered.length === 1 ? "product" : "products"}
+            </>
+          )}
           {isShopAll && collectionLabel ? (
             <>
               {" "}
@@ -259,37 +291,34 @@ export function ProductBrowser({
             ))}
           </div>
 
-          {remaining > 0 ? (
-            <div className="browser-more">
-              <button
-                type="button"
-                className="btn btn-outline btn-lg"
-                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
-              >
-                Show {Math.min(remaining, PAGE_SIZE)} more
-                <PlusIcon className="btn-icon" aria-hidden="true" />
-              </button>
-              <span>
-                {remaining} more {remaining === 1 ? "product" : "products"} on
-                this shelf
-              </span>
-            </div>
-          ) : null}
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={goToPage}
+            label="Product pages"
+          />
         </>
       ) : (
         <div className="browser-empty" role="status">
           <span className="browser-empty-icon" aria-hidden="true">
             <SearchIcon />
           </span>
-          <h3>Nothing on this shelf matches &ldquo;{query.trim()}&rdquo;.</h3>
+          <h3>
+            {query.trim()
+              ? `Nothing on this shelf matches “${query.trim()}”.`
+              : "Nothing on this shelf yet."}
+          </h3>
           <p>
-            Try a shorter word — like &ldquo;jeera&rdquo;, &ldquo;chai&rdquo; or
-            &ldquo;chilli&rdquo; — or browse the full rack.
+            {query.trim()
+              ? "Try a shorter word — like “jeera”, “chai” or “chilli” — or browse the full rack."
+              : "New packs are being added to this shelf. Browse the full range for everything we grind and blend."}
           </p>
           <div className="browser-empty-actions">
-            <button type="button" className="btn btn-primary" onClick={resetAll}>
-              Clear filters
-            </button>
+            {hasActiveFilters ? (
+              <button type="button" className="btn btn-primary" onClick={resetAll}>
+                Clear filters
+              </button>
+            ) : null}
             {!isShopAll ? (
               <Link href="/collections/shop-all" className="btn btn-outline">
                 See full range

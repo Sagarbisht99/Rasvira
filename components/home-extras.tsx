@@ -1,6 +1,7 @@
 import type { CSSProperties, ComponentType, SVGProps } from "react";
 import Link from "next/link";
-import { HOME_FAQS, SITE } from "@/lib/site-data";
+import { getSiteIdentity } from "@/lib/content";
+import { HOME_FAQS } from "@/lib/site-data";
 import { Accordion } from "./accordion";
 import {
   ArrowRight,
@@ -164,7 +165,9 @@ export function HomeCtaBand({
   );
 }
 
-export function HomeFaq() {
+export async function HomeFaq() {
+  const site = await getSiteIdentity();
+
   return (
     <section className="home-faq" id="home-faq" aria-labelledby="home-faq-heading">
       <div className="container-r home-faq-grid">
@@ -187,8 +190,8 @@ export function HomeFaq() {
             </span>
             <p>
               <strong>Need a bulk price?</strong> Message our wholesale desk on{" "}
-              <a href={SITE.whatsappHref} target="_blank" rel="noreferrer">
-                WhatsApp {SITE.phoneDisplay}
+              <a href={site.whatsappHref} target="_blank" rel="noreferrer">
+                WhatsApp {site.phoneDisplay}
               </a>{" "}
               with your products and monthly quantity.
             </p>

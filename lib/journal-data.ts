@@ -1,11 +1,4 @@
-export type ArticleCategory =
-  | "Know your spice"
-  | "Heat guide"
-  | "Masala 101"
-  | "Kitchen basics"
-  | "From our kitchen"
-  | "Spice guides"
-  | "Rituals";
+export type ArticleCategory = string;
 
 export type ArticleSection = {
   heading?: string;
@@ -30,11 +23,15 @@ export type Article = {
   lesson?: string;
   date: string;
   dateLabel: string;
+  publishAt?: string;
   readTime: number;
   image: string;
   imageAlt: string;
   tags: string[];
   sections: ArticleSection[];
+  contentHtml?: string;
+  visitUrl?: string;
+  videoUrl?: string;
   recipe?: ArticleRecipe;
   relatedProducts: string[];
 };
@@ -60,9 +57,9 @@ export const articles: Article[] = [
     date: "2026-12-07",
     dateLabel: "7 Dec 2026",
     readTime: 4,
-    image: "/images/spice-ground.jpg",
+    image: "/images/journal-spices.jpg",
     imageAlt:
-      "Golden turmeric powder in a spoon beside whole spices and coriander seeds",
+      "Bowls of golden turmeric, red chilli, coriander and whole Indian spices with wooden scoops",
     tags: ["turmeric", "haldi", "spices 101"],
     sections: [
       {

@@ -4,25 +4,17 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  collectionSlugLabel,
-  discountPercent,
   formatPrice,
   HEAT_LABELS,
-  type CollectionSlug,
   type Product,
 } from "@/lib/catalog-data";
 import { Accordion } from "./accordion";
+import { EnquiryButton } from "./enquiry-button";
 import { ProductCard } from "./product-card";
-import { useStore } from "./store-context";
 import {
-  ArrowRight,
   ArrowUpRight,
-  BagIcon,
   BookOpenIcon,
-  CheckIcon,
   LeafIcon,
-  MinusIcon,
-  PlusIcon,
   PotIcon,
   RepeatIcon,
   ShieldCheckIcon,
@@ -31,7 +23,12 @@ import {
   TruckIcon,
 } from "./ui";
 
-const SERVING_IDEAS: Record<CollectionSlug, { image: string; alt: string }> = {
+const DEFAULT_SERVING_IDEA = {
+  image: "/images/spice-market.jpg",
+  alt: "Bowls of whole Indian spices arranged at a traditional market stall",
+};
+
+const SERVING_IDEAS: Record<string, { image: string; alt: string }> = {
   "whole-spices": {
     image: "/images/spice-market.jpg",
     alt: "Bowls of whole Indian spices arranged at a traditional market stall",
@@ -65,17 +62,18 @@ const SERVING_IDEAS: Record<CollectionSlug, { image: string; alt: string }> = {
 type ProductDetailProps = {
   product: Product;
   related: Product[];
+  collectionTitle: string;
 };
 
-export function ProductDetail({ product, related }: ProductDetailProps) {
-  const { addItem, addedProductId } = useStore();
-  const [quantity, setQuantity] = useState(1);
+export function ProductDetail({
+  product,
+  related,
+  collectionTitle: collectionTitleProp,
+}: ProductDetailProps) {
   const [activeView, setActiveView] = useState(0);
 
-  const collectionTitle = collectionSlugLabel(product.collection);
-  const discount = discountPercent(product);
-  const idea = SERVING_IDEAS[product.collection];
-  const isAdded = addedProductId === product.id;
+  const collectionTitle = collectionTitleProp.trim() || "Rasvira";
+  const idea = SERVING_IDEAS[product.collection] ?? DEFAULT_SERVING_IDEA;
 
   const views = [
     {
@@ -102,20 +100,20 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
   ];
   const view = views[activeView] ?? views[0];
 
-  const decrease = () => setQuantity((value) => Math.max(1, value - 1));
-  const increase = () => setQuantity((value) => Math.min(10, value + 1));
-
-  const handleAdd = () => addItem(product.id, { quantity });
-  const handleBuyNow = () =>
-    addItem(product.id, { quantity, openDrawer: true });
-
   const accordionItems = [
     {
       id: "pdp-about",
       title: `About ${product.name}`,
       meta: product.meta,
       icon: <BookOpenIcon />,
-      content: <p>{product.description}</p>,
+      content: product.descriptionHtml ? (
+        <div
+          className="article-content-html"
+          dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
+        />
+      ) : (
+        <p>{product.description}</p>
+      ),
     },
     {
       id: "pdp-ingredients",
@@ -187,9 +185,6 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
               {product.tag ? (
                 <span className="pdp-flag">{product.tag}</span>
               ) : null}
-              {discount > 0 ? (
-                <span className="pdp-off">{discount}% off</span>
-              ) : null}
               <span className="pdp-main-note">
                 <LeafIcon aria-hidden="true" />
                 Ground &amp; packed in Jaipur
@@ -240,15 +235,7 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
               {product.name}
             </h1>
 
-            <div className="pdp-rating">
-              <span className="pdp-stars" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((star) => (
-                  <StarIcon key={star} />
-                ))}
-              </span>
-              <strong>{product.rating.toFixed(1)}</strong>
-              <span className="pdp-reviews">({product.reviews} reviews)</span>
-              <span className="pdp-divider" aria-hidden="true" />
+            <div className="pdp-stock-row">
               <span className="pdp-stock">
                 <span className="pdp-stock-dot" aria-hidden="true" />
                 In stock · packed fresh weekly
@@ -268,14 +255,13 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
 
             <div className="pdp-buybox">
               <div className="pdp-price-row">
-                <span className="pdp-price">{formatPrice(product.price)}</span>
-                {product.mrp && product.mrp > product.price ? (
+                {product.price ? (
+                  <span className="pdp-price">{formatPrice(product.price)}</span>
+                ) : (
+                  <span className="pdp-price pdp-price-enquiry">Bulk rate on enquiry</span>
+                )}
+                {product.mrp && product.price && product.mrp > product.price ? (
                   <s className="pdp-mrp">{formatPrice(product.mrp)}</s>
-                ) : null}
-                {discount > 0 && product.mrp ? (
-                  <span className="pdp-save">
-                    Save {formatPrice(product.mrp - product.price)} ({discount}%)
-                  </span>
                 ) : null}
               </div>
               <p className="pdp-tax">
@@ -304,51 +290,11 @@ export function ProductDetail({ product, related }: ProductDetailProps) {
               </div>
 
               <div className="pdp-buy">
-                <div className="qty-stepper pdp-qty">
-                  <button
-                    type="button"
-                    onClick={decrease}
-                    disabled={quantity <= 1}
-                    aria-label="Decrease quantity"
-                  >
-                    <MinusIcon />
-                  </button>
-                  <span aria-live="polite" aria-label={`Quantity: ${quantity}`}>
-                    {quantity}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={increase}
-                    disabled={quantity >= 10}
-                    aria-label="Increase quantity"
-                  >
-                    <PlusIcon />
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  className={`btn btn-primary btn-lg pdp-add ${
-                    isAdded ? "is-added" : ""
-                  }`}
-                  onClick={handleAdd}
-                >
-                  {isAdded ? (
-                    <CheckIcon className="btn-icon" aria-hidden="true" />
-                  ) : (
-                    <BagIcon className="btn-icon" aria-hidden="true" />
-                  )}
-                  {isAdded ? "Added to list" : "Add to bulk list"}
-                </button>
-
-                <button
-                  type="button"
-                  className="btn btn-outline btn-lg pdp-buy-now"
-                  onClick={handleBuyNow}
-                >
-                  Request bulk quote
-                  <ArrowRight className="btn-icon arrow-icon" aria-hidden="true" />
-                </button>
+                <EnquiryButton
+                  productName={product.name}
+                  label="Enquiry"
+                  className="btn btn-primary btn-lg pdp-add"
+                />
               </div>
 
               <div className="pdp-delivery">

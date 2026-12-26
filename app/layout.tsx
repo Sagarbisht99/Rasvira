@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, IBM_Plex_Mono, Instrument_Serif, Space_Grotesk } from "next/font/google";
-import { SiteFooter } from "@/components/site-footer";
-import { AnnouncementTicker, SiteHeader } from "@/components/site-header";
-import { RevealObserver } from "@/components/reveal-observer";
-import { StoreProvider } from "@/components/store-provider";
-import { BottomContactCta } from "@/components/bottom-contact-cta";
+import {
+  Caveat,
+  IBM_Plex_Mono,
+  Instrument_Serif,
+  Space_Grotesk,
+} from "next/font/google";
+import { getSiteIdentity } from "@/lib/content";
+import { SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -35,40 +37,65 @@ const hand = Caveat({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://rasvira.in"),
-  title: {
-    default: "Rasvira — Wholesale Masalas, Spices & Blends in Bulk | Jaipur",
-    template: "%s · Rasvira",
-  },
-  description:
-    "Rasvira is a wholesale masala supplier in Jaipur. We supply stone-ground masalas, whole spices, blends, pastes and seasonings in bulk to shops, restaurants, caterers and distributors across India.",
-  keywords: [
-    "Rasvira",
-    "wholesale masala supplier",
-    "bulk masala supplier India",
-    "spice wholesaler Jaipur",
-    "bulk spices for restaurants",
-    "masala distributor",
-    "kirana wholesale masala",
-    "HORECA spice supplier",
-    "private label masala",
-  ],
-  openGraph: {
-    title: "Rasvira — Essence of Indian Flavour",
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteIdentity();
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: `${site.name} — Wholesale Masalas, Spices & Blends in Bulk | Jaipur`,
+      template: `%s | ${site.name}`,
+    },
     description:
-      "Whole spices, stone-ground masalas and heirloom blends in bulk for shops, restaurants, caterers and distributors. Wholesale rates from Jaipur.",
-    type: "website",
-    siteName: "Rasvira",
-    locale: "en_IN",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Rasvira — Essence of Indian Flavour",
-    description:
-      "Wholesale supplier of stone-ground masalas, whole spices and blends in bulk for shops, restaurants, caterers and distributors across India.",
-  },
-};
+      `${site.name} is a wholesale masala supplier in Jaipur. We supply stone-ground masalas, whole spices, blends, pastes and seasonings in bulk to shops, restaurants, caterers and distributors across India.`,
+    applicationName: site.name,
+    keywords: [
+      site.name,
+      "Rasvira Masale",
+      "wholesale masala supplier",
+      "bulk masala supplier India",
+      "spice wholesaler Jaipur",
+      "bulk spices for restaurants",
+      "masala distributor",
+      "kirana wholesale masala",
+      "HORECA spice supplier",
+      "private label masala",
+      "buy spices in bulk India",
+    ],
+    alternates: {
+      canonical: "/",
+    },
+    openGraph: {
+      title: `${site.name} — Wholesale Masala Supplier in Jaipur`,
+      description:
+        "Stone-ground masalas, whole spices, blends and seasonings in bulk for shops, restaurants, caterers and distributors across India.",
+      url: SITE_URL,
+      type: "website",
+      siteName: site.name,
+      locale: "en_IN",
+      images: [{ url: "/images/hero-thali.jpg", width: 1200, height: 630, alt: `${site.name} spices and masalas` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${site.name} — Wholesale Masala Supplier in Jaipur`,
+      description:
+        "Bulk masalas, whole spices and blends supplied from Jaipur to businesses across India.",
+      images: ["/images/hero-thali.jpg"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+    category: "food",
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#143D2E",
@@ -81,19 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${display.variable} ${serif.variable} ${mono.variable} ${hand.variable} h-full antialiased`}
     >
-      <body className="min-h-full">
-        <StoreProvider>
-          <a href="#main-content" className="skip-link">
-            Skip to content
-          </a>
-          <AnnouncementTicker />
-          <SiteHeader />
-          <main id="main-content">{children}</main>
-          <SiteFooter />
-          <BottomContactCta />
-          <RevealObserver />
-        </StoreProvider>
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

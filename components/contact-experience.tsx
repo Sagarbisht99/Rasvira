@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -10,6 +9,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { Accordion } from "./accordion";
+import { useSite } from "./site-provider";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -24,17 +24,12 @@ import {
 import {
   CONTACT_DESKS,
   CONTACT_FAQS,
-  CONTACT_TOPICS,
-  SITE,
-  STOCKIST_GROUPS,
 } from "@/lib/site-data";
 
 type FormValues = {
   name: string;
   email: string;
   phone: string;
-  topic: string;
-  orderNumber: string;
   message: string;
 };
 
@@ -44,54 +39,43 @@ const EMPTY_FORM: FormValues = {
   name: "",
   email: "",
   phone: "",
-  topic: "",
-  orderNumber: "",
   message: "",
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_PATTERN = /^[6-9]\d{9}$/;
 
 function validate(values: FormValues): FormErrors {
   const errors: FormErrors = {};
-
   if (values.name.trim().length < 2) {
-    errors.name = "Please tell us your name so we know who we're replying to.";
+    errors.name = "Please enter your name.";
   }
   if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = "That email doesn't look quite right — please double-check it.";
+    errors.email = "Please enter a valid email address.";
   }
-  if (values.phone.trim() && values.phone.replace(/\D/g, "").length < 10) {
-    errors.phone = "Please enter a 10-digit phone number, or leave it blank.";
+  const digits = values.phone.replace(/\D/g, "");
+  const phone = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
+  if (!PHONE_PATTERN.test(phone)) {
+    errors.phone = "Please enter a valid 10-digit mobile number.";
   }
-  if (!values.topic) {
-    errors.topic = "Pick the topic that fits best so your note reaches the right desk.";
+  if (values.message.trim().length < 5) {
+    errors.message = "Please add a short message (at least 5 characters).";
   }
-  if (values.message.trim().length < 10) {
-    errors.message = "Give us a little more detail — at least 10 characters, please.";
-  }
-
   return errors;
 }
 
 export function ContactExperience() {
+  const { site } = useSite();
   const [values, setValues] = useState<FormValues>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [sentSummary, setSentSummary] = useState<{
     firstName: string;
-    topic: string;
     reference: string;
   } | null>(null);
-  const [activeStockist, setActiveStockist] = useState(STOCKIST_GROUPS[0].id);
 
   const formRef = useRef<HTMLFormElement>(null);
-  const sendTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (sendTimerRef.current) window.clearTimeout(sendTimerRef.current);
-    };
-  }, []);
 
   const setField = (field: keyof FormValues, value: string) => {
     setValues((previous) => ({ ...previous, [field]: value }));
@@ -104,12 +88,13 @@ export function ContactExperience() {
     }
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (status === "sending") return;
 
     const nextErrors = validate(values);
     setErrors(nextErrors);
+    setSubmitError("");
 
     const firstError = (Object.keys(nextErrors) as (keyof FormValues)[])[0];
     if (firstError) {
@@ -121,18 +106,53 @@ export function ContactExperience() {
     }
 
     setStatus("sending");
-    const firstName = values.name.trim().split(/\s+/)[0];
-    const topic = values.topic;
-    sendTimerRef.current = window.setTimeout(() => {
-      setSentSummary({
-        firstName,
-        topic,
-        reference: `RV-${String(Date.now()).slice(-6)}`,
+    const firstName = values.name.trim().split(/\s+/)[0] || values.name.trim();
+
+    try {
+      const response = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source: "contact", ...values }),
       });
+      const data = (await response.json().catch(() => null)) as
+        | {
+            ok?: boolean;
+            reference?: string;
+            error?: string;
+            fieldErrors?: Partial<Record<keyof FormValues, string>>;
+          }
+        | null;
+
+      if (!response.ok || !data?.ok || !data.reference) {
+        if (data?.fieldErrors && Object.keys(data.fieldErrors).length > 0) {
+          setErrors(data.fieldErrors);
+          const serverFirst = (
+            Object.keys(data.fieldErrors) as (keyof FormValues)[]
+          )[0];
+          if (serverFirst) {
+            formRef.current
+              ?.querySelector<HTMLElement>(`[name="${serverFirst}"]`)
+              ?.focus();
+          }
+        }
+        setSubmitError(
+          data?.error ||
+            "We couldn't send your message just now. Please try again, or WhatsApp us directly.",
+        );
+        setStatus("idle");
+        return;
+      }
+
+      setSentSummary({ firstName, reference: data.reference });
       setStatus("sent");
       setValues(EMPTY_FORM);
       setErrors({});
-    }, 750);
+    } catch {
+      setSubmitError(
+        "Couldn't reach the server. Check your connection and try again, or WhatsApp us directly.",
+      );
+      setStatus("idle");
+    }
   };
 
   const startOver = () => {
@@ -140,9 +160,6 @@ export function ContactExperience() {
     setSentSummary(null);
   };
 
-  const activeGroup =
-    STOCKIST_GROUPS.find((group) => group.id === activeStockist) ??
-    STOCKIST_GROUPS[0];
 
   const inputClass = (field: keyof FormValues, extra = "") =>
     `contact-input ${extra} ${errors[field] ? "has-error" : ""}`.trim();
@@ -176,9 +193,7 @@ export function ContactExperience() {
                 <p className="contact-success-kicker">Message received</p>
                 <h3>Thank you, {sentSummary.firstName}.</h3>
                 <p className="contact-success-text">
-                  Your note about <strong>{sentSummary.topic}</strong> is with
-                  our wholesale desk. We&apos;ll reply with bulk rates and next
-                  steps within one working day — usually sooner.
+                  Your message is with us. We&apos;ll reply within one working day — usually sooner.
                 </p>
                 <div className="contact-success-card">
                   <span>
@@ -187,8 +202,8 @@ export function ContactExperience() {
                   </span>
                   <span>
                     <small>Need us sooner?</small>
-                    <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer">
-                      WhatsApp {SITE.phoneDisplay}
+                    <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">
+                      WhatsApp {site.phoneDisplay}
                     </a>
                   </span>
                 </div>
@@ -215,169 +230,40 @@ export function ContactExperience() {
               >
                 <div className="contact-form-row">
                   <div className="contact-field">
-                    <label htmlFor="contact-name">
-                      Your name <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="contact-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      placeholder="Rakesh Sharma"
-                      value={values.name}
-                      onChange={(event) => setField("name", event.target.value)}
-                      className={inputClass("name")}
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? "contact-name-error" : undefined}
-                    />
-                    {errors.name ? (
-                      <p id="contact-name-error" className="contact-error">
-                        {errors.name}
-                      </p>
-                    ) : null}
+                    <label htmlFor="contact-name">Name <span aria-hidden="true">*</span></label>
+                    <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="Your full name" value={values.name} onChange={(e) => setField("name", e.target.value)} className={inputClass("name")} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "contact-name-error" : undefined} />
+                    {errors.name ? <p id="contact-name-error" className="contact-error">{errors.name}</p> : null}
                   </div>
 
                   <div className="contact-field">
-                    <label htmlFor="contact-email">
-                      Email address <span aria-hidden="true">*</span>
-                    </label>
-                    <input
-                      id="contact-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      placeholder="you@business.com"
-                      value={values.email}
-                      onChange={(event) => setField("email", event.target.value)}
-                      className={inputClass("email")}
-                      aria-invalid={Boolean(errors.email)}
-                      aria-describedby={errors.email ? "contact-email-error" : undefined}
-                    />
-                    {errors.email ? (
-                      <p id="contact-email-error" className="contact-error">
-                        {errors.email}
-                      </p>
-                    ) : null}
+                    <label htmlFor="contact-email">Email <span aria-hidden="true">*</span></label>
+                    <input id="contact-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" value={values.email} onChange={(e) => setField("email", e.target.value)} className={inputClass("email")} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "contact-email-error" : undefined} />
+                    {errors.email ? <p id="contact-email-error" className="contact-error">{errors.email}</p> : null}
                   </div>
                 </div>
 
                 <div className="contact-form-row">
                   <div className="contact-field">
-                    <label htmlFor="contact-phone">
-                      Phone <small>Optional</small>
-                    </label>
-                    <input
-                      id="contact-phone"
-                      name="phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      placeholder="+91 88502 69277"
-                      value={values.phone}
-                      onChange={(event) => setField("phone", event.target.value)}
-                      className={inputClass("phone")}
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={errors.phone ? "contact-phone-error" : undefined}
-                    />
-                    {errors.phone ? (
-                      <p id="contact-phone-error" className="contact-error">
-                        {errors.phone}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  <div className="contact-field">
-                    <label htmlFor="contact-topic">
-                      What&apos;s it about? <span aria-hidden="true">*</span>
-                    </label>
-                    <div className="contact-select-wrap">
-                      <select
-                        id="contact-topic"
-                        name="topic"
-                        value={values.topic}
-                        onChange={(event) => setField("topic", event.target.value)}
-                        className={inputClass("topic", "contact-select")}
-                        aria-invalid={Boolean(errors.topic)}
-                        aria-describedby={errors.topic ? "contact-topic-error" : undefined}
-                      >
-                        <option value="">Choose a topic</option>
-                        {CONTACT_TOPICS.map((topic) => (
-                          <option key={topic} value={topic}>
-                            {topic}
-                          </option>
-                        ))}
-                      </select>
-                      <svg
-                        className="contact-select-icon"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </div>
-                    {errors.topic ? (
-                      <p id="contact-topic-error" className="contact-error">
-                        {errors.topic}
-                      </p>
-                    ) : null}
+                    <label htmlFor="contact-phone">Phone number <span aria-hidden="true">*</span></label>
+                    <input id="contact-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91 98765 43210" value={values.phone} onChange={(e) => setField("phone", e.target.value)} className={inputClass("phone")} aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "contact-phone-error" : undefined} />
+                    {errors.phone ? <p id="contact-phone-error" className="contact-error">{errors.phone}</p> : null}
                   </div>
                 </div>
 
                 <div className="contact-field">
-                  <label htmlFor="contact-order">
-                    Order number <small>Optional · if it&apos;s about an order</small>
-                  </label>
-                  <input
-                    id="contact-order"
-                    name="orderNumber"
-                    type="text"
-                    autoComplete="off"
-                    placeholder="e.g. RV-20481"
-                    value={values.orderNumber}
-                    onChange={(event) => setField("orderNumber", event.target.value)}
-                    className={inputClass("orderNumber")}
-                  />
+                  <label htmlFor="contact-message">Message <span aria-hidden="true">*</span></label>
+                  <textarea id="contact-message" name="message" rows={5} placeholder="Tell us how we can help..." value={values.message} onChange={(e) => setField("message", e.target.value)} className={inputClass("message", "contact-textarea")} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined} />
+                  {errors.message ? <p id="contact-message-error" className="contact-error">{errors.message}</p> : null}
                 </div>
 
-                <div className="contact-field">
-                  <label htmlFor="contact-message">
-                    Your message <span aria-hidden="true">*</span>
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    rows={5}
-                    placeholder="Tell us what happened, what you're planning, or what you'd like to know…"
-                    value={values.message}
-                    onChange={(event) => setField("message", event.target.value)}
-                    className={inputClass("message", "contact-textarea")}
-                    aria-invalid={Boolean(errors.message)}
-                    aria-describedby={errors.message ? "contact-message-error" : undefined}
-                  />
-                  {errors.message ? (
-                    <p id="contact-message-error" className="contact-error">
-                      {errors.message}
-                    </p>
-                  ) : null}
-                </div>
+                {submitError ? <p className="contact-error contact-submit-error" role="alert">{submitError}</p> : null}
 
                 <div className="contact-form-foot">
-                  <button
-                    type="submit"
-                    className="btn btn-primary btn-lg contact-submit"
-                    disabled={status === "sending"}
-                  >
+                  <button type="submit" className="btn btn-primary btn-lg contact-submit" disabled={status === "sending"}>
                     {status === "sending" ? "Sending…" : "Send message"}
                     <ArrowRight className="btn-icon arrow-icon" />
                   </button>
-                  <p className="contact-form-note">
-                    We&apos;ll only use your details to reply to this enquiry. No
-                    newsletters unless you ask.
-                  </p>
+                  <p className="contact-form-note">We&apos;ll only use your details to reply to this enquiry.</p>
                 </div>
               </form>
             )}
@@ -389,7 +275,7 @@ export function ContactExperience() {
               <ul className="contact-quick-list">
                 <li>
                   <a
-                    href={SITE.whatsappHref}
+                    href={site.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="contact-quick-link"
@@ -399,31 +285,31 @@ export function ContactExperience() {
                     </span>
                     <span>
                       <strong>WhatsApp us</strong>
-                      <small>{SITE.phoneDisplay} · fastest for bulk enquiries</small>
+                      <small>{site.phoneDisplay} · fastest for bulk enquiries</small>
                     </span>
                     <ArrowUpRight aria-hidden="true" />
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${SITE.email}`} className="contact-quick-link">
+                  <a href={`mailto:${site.email}`} className="contact-quick-link">
                     <span className="contact-quick-icon" aria-hidden="true">
                       <MailIcon />
                     </span>
                     <span>
                       <strong>Email the kitchen</strong>
-                      <small>{SITE.email} · replies in 2 working days</small>
+                      <small>{site.email} · replies in 2 working days</small>
                     </span>
                     <ArrowUpRight aria-hidden="true" />
                   </a>
                 </li>
                 <li>
-                  <a href={SITE.phoneHref} className="contact-quick-link">
+                  <a href={site.phoneHref} className="contact-quick-link">
                     <span className="contact-quick-icon" aria-hidden="true">
                       <PhoneIcon />
                     </span>
                     <span>
                       <strong>Call wholesale desk</strong>
-                      <small>{SITE.careHours}</small>
+                      <small>{site.careHours}</small>
                     </span>
                     <ArrowUpRight aria-hidden="true" />
                   </a>
@@ -434,8 +320,8 @@ export function ContactExperience() {
             <div className="contact-visit" id="visit" data-reveal>
               <div className="contact-visit-media">
                 <Image
-                  src="/images/story-kitchen.jpg"
-                  alt="Copper pots, brass spice bowls and a stone chakki in the Rasvira kitchen, Jaipur"
+                  src="https://i.pinimg.com/736x/d7/10/f1/d710f1ac38cbed1dd13ac6cb50a259d6.jpg"
+                  alt="Rasvira spices and wholesale range"
                   fill
                   sizes="(max-width: 899px) 92vw, 30vw"
                   className="object-cover"
@@ -452,22 +338,22 @@ export function ContactExperience() {
                   <li>
                     <MapPinIcon aria-hidden="true" />
                     <span>
-                      {SITE.addressLines[0]}
+                      {site.addressLines[0]}
                       <br />
-                      {SITE.addressLines[1]}
+                      {site.addressLines[1]}
                     </span>
                   </li>
                   <li>
                     <ClockIcon aria-hidden="true" />
                     <span>
-                      Kitchen: {SITE.kitchenHours}
+                      Kitchen: {site.kitchenHours}
                       <br />
-                      Spice room care: {SITE.careHours}
+                      Spice room care: {site.careHours}
                     </span>
                   </li>
                 </ul>
                 <a
-                  href={SITE.mapsHref}
+                  href={site.mapsHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline contact-visit-btn"
@@ -530,100 +416,6 @@ export function ContactExperience() {
         </div>
       </section>
 
-      {/* ------------------------------ Stockists --------------------------- */}
-      <section
-        className="contact-stockists"
-        id="stockists"
-        aria-labelledby="stockists-heading"
-      >
-        <div className="container-r">
-          <div className="sec-head" data-reveal>
-            <div>
-              <p className="eyebrow">
-                <SparkleIcon className="eyebrow-icon" />
-                Find Rasvira near you
-              </p>
-              <h2 id="stockists-heading" className="section-title">
-                On shelves, <em>on apps, on time.</em>
-              </h2>
-            </div>
-            <p className="sec-sub">
-              Order straight from us for the freshest grind, or pick us up from
-              your favourite delivery app, marketplace or neighbourhood store.
-            </p>
-          </div>
-
-          <div className="stockist-tabs" role="tablist" aria-label="Where to buy Rasvira">
-            {STOCKIST_GROUPS.map((group) => {
-              const isActive = group.id === activeStockist;
-              return (
-                <button
-                  key={group.id}
-                  type="button"
-                  role="tab"
-                  id={`stockist-tab-${group.id}`}
-                  aria-selected={isActive}
-                  aria-controls={`stockist-panel-${group.id}`}
-                  className={`stockist-tab ${isActive ? "is-active" : ""}`}
-                  onClick={() => setActiveStockist(group.id)}
-                >
-                  {group.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            className="stockist-panel"
-            role="tabpanel"
-            id={`stockist-panel-${activeGroup.id}`}
-            aria-labelledby={`stockist-tab-${activeGroup.id}`}
-            key={activeGroup.id}
-          >
-            <div className="stockist-panel-head">
-              <h3>{activeGroup.heading}</h3>
-              <p>{activeGroup.description}</p>
-            </div>
-            <div className="stockist-grid">
-              {activeGroup.items.map((item) => {
-                const isExternal = item.href.startsWith("http");
-                const content = (
-                  <>
-                    <span className="stockist-badge" aria-hidden="true">
-                      {item.badge}
-                    </span>
-                    <span className="stockist-copy">
-                      <strong>{item.name}</strong>
-                      <small>{item.meta}</small>
-                    </span>
-                    <ArrowUpRight className="stockist-arrow" aria-hidden="true" />
-                  </>
-                );
-                return isExternal ? (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="stockist-card"
-                  >
-                    {content}
-                  </a>
-                ) : item.href.startsWith("/contact") ? (
-                  <Link key={item.name} href={item.href} className="stockist-card">
-                    {content}
-                  </Link>
-                ) : (
-                  <Link key={item.name} href={item.href} className="stockist-card">
-                    {content}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* -------------------------------- FAQ ------------------------------- */}
       <section className="contact-faq" id="faq" aria-labelledby="contact-faq-heading">
         <div className="container-r contact-faq-grid">
@@ -644,7 +436,7 @@ export function ContactExperience() {
                 <ClockIcon />
               </span>
               <p>
-                <strong>Still stuck?</strong> WhatsApp {SITE.phoneDisplay} and
+                <strong>Still stuck?</strong> WhatsApp {site.phoneDisplay} and
                 we&apos;ll pick it up during care hours.
               </p>
             </div>

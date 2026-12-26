@@ -1,19 +1,20 @@
+import { formatPrice } from "@/lib/catalog-data";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  collections,
-  discountPercent,
-  formatPrice,
-  getBestsellers,
-  getDealProduct,
-  getProduct,
-} from "@/lib/catalog-data";
-import { getArticle, getFeaturedArticles } from "@/lib/journal-data";
+  findProduct,
+  getArticles,
+  getCollections,
+  getProducts,
+  pickBestsellers,
+  pickDealProduct,
+  pickFeaturedArticles,
+} from "@/lib/content";
 import { getRitual } from "@/lib/rituals-data";
 import { ABOUT_PROCESS, ABOUT_STATS, COOK_TODAY, JOURNEY, REVIEWS } from "@/lib/site-data";
 import { Accordion } from "./accordion";
-import { AddToBagButton } from "./add-to-bag-button";
+import { EnquiryButton } from "./enquiry-button";
 import { DinnerCarousel } from "./dinner-carousel";
 import {
   ArrowRight,
@@ -86,7 +87,10 @@ const SHELF_THEMES: Record<
   },
 };
 
-export function CollectionsGrid() {
+export async function CollectionsGrid() {
+  const collections = await getCollections();
+  if (collections.length === 0) return null;
+
   return (
     <section className="home-colls shelf-section" aria-labelledby="home-colls-heading">
       <div className="container-r">
@@ -95,7 +99,7 @@ export function CollectionsGrid() {
             Jump to a shelf
           </h2>
           <Link href="/collections/shop-all" className="shelf-see-all">
-            See all products
+            View products
             <ArrowRight aria-hidden="true" />
           </Link>
         </div>
@@ -107,7 +111,7 @@ export function CollectionsGrid() {
               <Link
                 key={collection.slug}
                 href={`/collections/${collection.slug}`}
-                className="shelf-card"
+                className="shelf-card shelf-card-category"
                 data-reveal
                 style={
                   {
@@ -139,11 +143,14 @@ export function CollectionsGrid() {
                     />
                   </span>
                 </span>
-                <span className="shelf-band">
+                <span className="shelf-band shelf-band-category">
                   <span className="shelf-label">
                     {theme?.label ?? collection.title}
                   </span>
-                  <ArrowRight className="shelf-arrow" aria-hidden="true" />
+                  <span className="shelf-view-cat">
+                    View category
+                    <ArrowUpRight aria-hidden="true" />
+                  </span>
                 </span>
               </Link>
             );
@@ -156,26 +163,25 @@ export function CollectionsGrid() {
 
 /* ------------------------------- Bestsellers ------------------------------ */
 
-export function Bestsellers() {
-  const bestsellers = getBestsellers(8);
-  const firstBatch = bestsellers.slice(0, 5);
-  const secondBatch = bestsellers.slice(5);
+export async function Bestsellers() {
+  const products = await getProducts();
+  const bestsellers = pickBestsellers(products, 10);
+  if (bestsellers.length === 0) return null;
 
   const renderShelfCard = (product: (typeof bestsellers)[number]) => (
-    <Link
-      key={product.id}
-      href={`/products/${product.slug}`}
-      className="shelf-card"
-      data-reveal
-    >
-      <span className="shelf-media">
+    <article key={product.id} className="shelf-card" data-reveal>
+      <Link
+        href={`/products/${product.slug}`}
+        className="shelf-media"
+        aria-label={`View ${product.name}`}
+      >
         <span className="shelf-sun" aria-hidden="true" />
         <Image
           src="/images/rasvira-product-pack.png"
           alt=""
           width={521}
           height={794}
-          sizes="(max-width: 519px) 30vw, (max-width: 1119px) 15vw, 10vw"
+          sizes="(max-width: 519px) 44vw, (max-width: 1119px) 22vw, 19vw"
           className="shelf-pack"
         />
         <span className="shelf-dish">
@@ -183,16 +189,23 @@ export function Bestsellers() {
             src={product.image}
             alt={product.imageAlt}
             fill
-            sizes="(max-width: 519px) 16vw, (max-width: 1119px) 7vw, 5vw"
+            sizes="(max-width: 519px) 20vw, (max-width: 1119px) 10vw, 8vw"
             className="object-cover"
           />
         </span>
-      </span>
-      <span className="shelf-band">
-        <span className="shelf-label">{product.name}</span>
+      </Link>
+      <div className="shelf-band">
+        <Link href={`/products/${product.slug}`} className="shelf-label">
+          {product.name}
+        </Link>
         <ArrowRight className="shelf-arrow" aria-hidden="true" />
-      </span>
-    </Link>
+      </div>
+      <EnquiryButton
+        productName={product.name}
+        label="Enquiry"
+        className="shelf-enquiry-btn"
+      />
+    </article>
   );
 
   return (
@@ -202,20 +215,17 @@ export function Bestsellers() {
           <h2 id="home-bests-heading" className="shelf-title">
             The ones that sell out first.
           </h2>
-          <Link href="/collections/shop-all" className="shelf-see-all">
-            See all products
-            <ArrowRight aria-hidden="true" />
-          </Link>
         </div>
 
         <div className="shelf-grid">
-          {firstBatch.map(renderShelfCard)}
+          {bestsellers.map(renderShelfCard)}
         </div>
-        {secondBatch.length > 0 && (
-          <div className="shelf-grid">
-            {secondBatch.map(renderShelfCard)}
-          </div>
-        )}
+        <div className="shelf-foot" data-reveal>
+          <Link href="/collections/shop-all" className="btn btn-outline">
+            View products
+            <ArrowRight className="btn-icon arrow-icon" />
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -223,9 +233,9 @@ export function Bestsellers() {
 
 /* ------------------------------ Deal of the day --------------------------- */
 
-export function DealBanner() {
-  const deal = getDealProduct();
-  const discount = discountPercent(deal);
+export async function DealBanner() {
+  const deal = pickDealProduct(await getProducts());
+  if (!deal) return null;
 
   return (
     <section className="deal-band" aria-labelledby="deal-heading">
@@ -247,11 +257,6 @@ export function DealBanner() {
               <FlameIcon aria-hidden="true" />
               Deal of the day
             </span>
-            {discount > 0 ? (
-              <span className="deal-off" aria-label={`${discount} percent off`}>
-                {discount}%<small>off</small>
-              </span>
-            ) : null}
           </div>
 
           <div className="deal-copy">
@@ -260,27 +265,22 @@ export function DealBanner() {
               Today&apos;s pick from the spice room
             </p>
             <h2 id="deal-heading">
-              {deal.name}, <em>{discount}% off.</em>
+              {deal.name}, <em>made to sell.</em>
             </h2>
             <p className="deal-text">{deal.short}</p>
 
             <div className="deal-meta">
               <span className="deal-price">
-                <strong>{formatPrice(deal.price)}</strong>
-                {deal.mrp ? <s>{formatPrice(deal.mrp)}</s> : null}
+                <strong>{deal.price ? formatPrice(deal.price) : "Bulk rate on enquiry"}</strong>
               </span>
               <span className="deal-weight">{deal.weight}</span>
-              <span className="deal-rating">
-                <StarIcon aria-hidden="true" />
-                {deal.rating.toFixed(1)} ({deal.reviews} reviews)
-              </span>
+
             </div>
 
             <div className="deal-actions">
-              <AddToBagButton
-                productId={deal.id}
-                label="Add to bulk list"
-                addedLabel="Added to list"
+              <EnquiryButton
+                productName={deal.name}
+                label="Enquiry"
                 className="btn btn-primary btn-lg"
               />
               <Link
@@ -388,9 +388,10 @@ export function CookToday() {
 
 /* ----------------------------- Ready-to-cook ------------------------------ */
 
-export function PromoCards() {
-  const korma = getProduct("paneer-shahi-korma-mix");
-  const tandoori = getProduct("tandoori-marinade-mix");
+export async function PromoCards() {
+  const products = await getProducts();
+  const korma = findProduct(products, "paneer-shahi-korma-mix");
+  const tandoori = findProduct(products, "tandoori-marinade-mix");
   if (!korma || !tandoori) return null;
 
   return (
@@ -425,14 +426,13 @@ export function PromoCards() {
             </p>
             <div className="promo-foot">
               <span className="promo-price">
-                <strong>{formatPrice(korma.price)}</strong>
+                <strong>{korma.price ? formatPrice(korma.price) : "Bulk rate on enquiry"}</strong>
                 <small>{korma.weight}</small>
               </span>
               <div className="promo-actions">
-                <AddToBagButton
-                  productId={korma.id}
-                  label="Add to bulk list"
-                  addedLabel="Added"
+                <EnquiryButton
+                  productName={korma.name}
+                  label="Enquiry"
                   className="btn btn-primary"
                 />
                 <Link
@@ -476,14 +476,13 @@ export function PromoCards() {
             </p>
             <div className="promo-foot">
               <span className="promo-price">
-                <strong>{formatPrice(tandoori.price)}</strong>
+                <strong>{tandoori.price ? formatPrice(tandoori.price) : "Bulk rate on enquiry"}</strong>
                 <small>{tandoori.weight}</small>
               </span>
               <div className="promo-actions">
-                <AddToBagButton
-                  productId={tandoori.id}
-                  label="Add to bulk list"
-                  addedLabel="Added"
+                <EnquiryButton
+                  productName={tandoori.name}
+                  label="Enquiry"
                   className="btn btn-primary"
                 />
                 <Link
@@ -510,10 +509,12 @@ const RECIPE_SLUGS = [
   "samosa-chaat-for-a-crowd",
 ];
 
-export function HomeRecipes() {
-  const recipes = RECIPE_SLUGS.map((slug) => getArticle(slug)).filter(
-    (article): article is NonNullable<typeof article> => Boolean(article),
-  );
+export async function HomeRecipes() {
+  const articles = await getArticles();
+  const recipes = RECIPE_SLUGS.map((slug) =>
+    articles.find((article) => article.slug === slug),
+  ).filter((article): article is NonNullable<typeof article> => Boolean(article));
+  if (recipes.length === 0) return null;
 
   return (
     <section className="recipes-band" aria-labelledby="home-recipes-heading">
@@ -620,8 +621,8 @@ export function RitualsBand() {
               steep before bed. No claims, no pressure. Just a reason to slow
               down.
             </p>
-            <Link href="/rituals" className="btn btn-primary">
-              Explore all rituals
+            <Link href="/contact" className="btn btn-primary">
+              Talk to us
               <ArrowRight className="btn-icon arrow-icon" />
             </Link>
           </div>
@@ -631,7 +632,7 @@ export function RitualsBand() {
           {bandRituals.map((ritual, index) => (
             <Link
               key={ritual.id}
-              href={`/rituals#${ritual.id}`}
+              href={`/contact`}
               className="ritual-mini"
               data-reveal
               style={
@@ -826,57 +827,89 @@ export function HomeStory() {
 
 /* ------------------------------ Journal guides ---------------------------- */
 
-export function JournalGuides() {
-  const lessons = getFeaturedArticles(4);
-
-  const renderShelfCard = (article: (typeof lessons)[number]) => (
-    <Link
-      key={article.slug}
-      href={`/journal/${article.slug}`}
-      className="shelf-card"
-      data-reveal
-    >
-      <span className="shelf-media">
-        <span className="shelf-sun" aria-hidden="true" />
-        <Image
-          src="/images/rasvira-product-pack.png"
-          alt=""
-          width={521}
-          height={794}
-          sizes="(max-width: 519px) 30vw, (max-width: 1119px) 15vw, 10vw"
-          className="shelf-pack"
-        />
-        <span className="shelf-dish">
-          <Image
-            src={article.image}
-            alt={article.imageAlt}
-            fill
-            sizes="(max-width: 519px) 16vw, (max-width: 1119px) 7vw, 5vw"
-            className="object-cover"
-          />
-        </span>
-      </span>
-      <span className="shelf-band">
-        <span className="shelf-label">{article.title}</span>
-        <ArrowRight className="shelf-arrow" aria-hidden="true" />
-      </span>
-    </Link>
-  );
+export async function JournalGuides() {
+  const stories = pickFeaturedArticles(await getArticles(), 5);
+  if (stories.length === 0) return null;
 
   return (
-    <section className="home-journal shelf-section" aria-labelledby="guides-heading">
+    <section
+      className="home-journal journal-teasers-section"
+      aria-labelledby="guides-heading"
+    >
       <div className="container-r">
-        <div className="shelf-head" data-reveal>
-          <h2 id="guides-heading" className="shelf-title">
-            From the journal
-          </h2>
-          <Link href="/journal" className="shelf-see-all">
-            See all lessons
-            <ArrowRight aria-hidden="true" />
-          </Link>
+        <div className="journal-teasers-head" data-reveal>
+          <div>
+            <p className="eyebrow">
+              <SparkleIcon className="eyebrow-icon" />
+              The Rasvira Journal
+            </p>
+            <h2 id="guides-heading" className="journal-teasers-title">
+              From the <em>journal.</em>
+            </h2>
+          </div>
+          <div className="journal-teasers-aside">
+            <p>
+              Spice guides, honest recipes and small kitchen wisdom from the
+              people who grind, roast and taste every batch.
+            </p>
+            <Link href="/journal" className="section-link">
+              See all lessons
+              <ArrowUpRight className="arrow-icon" />
+            </Link>
+          </div>
         </div>
-        <div className="shelf-grid">
-          {lessons.map(renderShelfCard)}
+
+        <div className="journal-teaser-grid">
+          {stories.map((article, index) => (
+            <article
+              key={article.slug}
+              className="journal-teaser"
+              data-reveal
+              style={{ "--reveal-delay": `${index * 65}ms` } as CSSProperties}
+            >
+              <Link
+                href={`/journal/${article.slug}`}
+                className="journal-teaser-media"
+                aria-label={`Read ${article.title}`}
+              >
+                <Image
+                  src={article.image}
+                  alt={article.imageAlt}
+                  fill
+                  sizes="(max-width: 639px) 46vw, (max-width: 1119px) 30vw, 19vw"
+                  className="object-cover"
+                />
+                {article.lesson ? (
+                  <span className="journal-teaser-lesson">
+                    {article.lesson}
+                  </span>
+                ) : null}
+                <span className="journal-teaser-chip">{article.category}</span>
+              </Link>
+
+              <div className="journal-teaser-body">
+                <p className="journal-teaser-meta">
+                  <span>{article.dateLabel}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="journal-read">
+                    <ClockIcon aria-hidden="true" />
+                    {article.readTime} min read
+                  </span>
+                </p>
+                <h3>
+                  <Link href={`/journal/${article.slug}`}>{article.title}</Link>
+                </h3>
+                <p className="journal-teaser-excerpt">{article.excerpt}</p>
+                <Link
+                  href={`/journal/${article.slug}`}
+                  className="journal-teaser-link"
+                >
+                  Read story
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

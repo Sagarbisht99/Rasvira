@@ -1,21 +1,30 @@
-import { SITE } from "@/lib/site-data";
+"use client";
+
+import { useSite } from "./site-provider";
 import { PhoneIcon, WhatsappIcon } from "./ui";
 
 export function BottomContactCta() {
+  const { site } = useSite();
+
   return (
     <div className="bottom-contact-cta" aria-label="Contact options">
       <a
-        href={SITE.whatsappHref}
+        href={site.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn btn-primary btn-sm"
+        className="float-contact-btn float-contact-whatsapp"
+        aria-label="Chat with us on WhatsApp"
+        title="WhatsApp"
       >
-        <WhatsappIcon className="btn-icon" aria-hidden="true" />
-        WhatsApp
+        <WhatsappIcon aria-hidden="true" />
       </a>
-      <a href={SITE.phoneHref} className="btn btn-outline btn-sm">
-        <PhoneIcon className="btn-icon" aria-hidden="true" />
-        Call
+      <a
+        href={site.phoneHref}
+        className="float-contact-btn float-contact-call"
+        aria-label="Call us"
+        title="Call"
+      >
+        <PhoneIcon aria-hidden="true" />
       </a>
     </div>
   );

@@ -3,16 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Article, ArticleCategory } from "@/lib/journal-data";
+import { Pagination } from "./pagination";
 import {
   ArrowUpRight,
   BookmarkIcon,
   ClockIcon,
   CloseIcon,
-  PlusIcon,
   SearchIcon,
 } from "./ui";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 const SAVED_KEY = "rasvira-journal-saved-v1";
 const SAVED_EVENT = "rasvira:journal-saved";
@@ -56,7 +56,8 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
   const [category, setCategory] = useState<ArticleCategory | "all">("all");
   const [query, setQuery] = useState("");
   const [savedOnly, setSavedOnly] = useState(false);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [page, setPage] = useState(1);
+  const archiveRef = useRef<HTMLDivElement>(null);
 
   const savedRaw = useSyncExternalStore(
     subscribeSaved,
@@ -101,8 +102,10 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
     });
   }, [articles, category, query, savedOnly, saved]);
 
-  const visible = filtered.slice(0, visibleCount);
-  const remaining = filtered.length - visible.length;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const startIndex = (currentPage - 1) * PAGE_SIZE;
+  const visible = filtered.slice(startIndex, startIndex + PAGE_SIZE);
   const hasFilters =
     category !== "all" || query.trim().length > 0 || savedOnly;
 
@@ -110,11 +113,22 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
     setCategory("all");
     setQuery("");
     setSavedOnly(false);
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
+  };
+
+  const goToPage = (nextPage: number) => {
+    setPage(nextPage);
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    archiveRef.current?.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
-    <div className="journal-archive" id="archive">
+    <div ref={archiveRef} className="journal-archive" id="archive">
       <div className="journal-toolbar">
         <div className="chips" role="group" aria-label="Filter stories by category">
           <button
@@ -123,7 +137,7 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
             aria-pressed={category === "all"}
             onClick={() => {
               setCategory("all");
-              setVisibleCount(PAGE_SIZE);
+              setPage(1);
             }}
           >
             All stories
@@ -142,7 +156,7 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
                 aria-pressed={isActive}
                 onClick={() => {
                   setCategory(item);
-                  setVisibleCount(PAGE_SIZE);
+                  setPage(1);
                 }}
               >
                 {item}
@@ -161,7 +175,7 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
-                setVisibleCount(PAGE_SIZE);
+                setPage(1);
               }}
               placeholder="Search stories, recipes, spices…"
               autoComplete="off"
@@ -172,7 +186,7 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
                 className="search-clear"
                 onClick={() => {
                   setQuery("");
-                  setVisibleCount(PAGE_SIZE);
+                  setPage(1);
                 }}
                 aria-label="Clear search"
               >
@@ -187,7 +201,7 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
             aria-pressed={savedOnly}
             onClick={() => {
               setSavedOnly((value) => !value);
-              setVisibleCount(PAGE_SIZE);
+              setPage(1);
             }}
           >
             <BookmarkIcon aria-hidden="true" />
@@ -199,9 +213,18 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
 
       <div className="browser-meta" aria-live="polite">
         <p>
-          Showing <strong>{visible.length}</strong> of{" "}
-          <strong>{filtered.length}</strong>{" "}
-          {filtered.length === 1 ? "story" : "stories"}
+          {filtered.length === 0 ? (
+            <>No stories to show</>
+          ) : (
+            <>
+              Showing{" "}
+              <strong>
+                {startIndex + 1}–{startIndex + visible.length}
+              </strong>{" "}
+              of <strong>{filtered.length}</strong>{" "}
+              {filtered.length === 1 ? "story" : "stories"}
+            </>
+          )}
           {category !== "all" ? (
             <>
               {" "}
@@ -287,24 +310,12 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
             })}
           </div>
 
-          {remaining > 0 ? (
-            <div className="browser-more">
-              <button
-                type="button"
-                className="btn btn-outline btn-lg"
-                onClick={() =>
-                  setVisibleCount((count) => count + PAGE_SIZE)
-                }
-              >
-                Show {Math.min(remaining, PAGE_SIZE)} more
-                <PlusIcon className="btn-icon" aria-hidden="true" />
-              </button>
-              <span>
-                {remaining} more {remaining === 1 ? "story" : "stories"} to
-                browse
-              </span>
-            </div>
-          ) : null}
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={goToPage}
+            label="Journal pages"
+          />
         </>
       ) : (
         <div className="browser-empty" role="status">

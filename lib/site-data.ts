@@ -1,4 +1,19 @@
-export const SITE = {
+export type SiteIdentity = {
+  name: string;
+  tagline: string;
+  since: number;
+  phoneDisplay: string;
+  phoneHref: string;
+  whatsappHref: string;
+  email: string;
+  enquiryEmail: string;
+  addressLines: string[];
+  kitchenHours: string;
+  careHours: string;
+  mapsHref: string;
+};
+
+export const SITE: SiteIdentity = {
   name: "Rasvira",
   tagline: "Essence of Indian Flavour",
   since: 1998,
@@ -7,6 +22,7 @@ export const SITE = {
   whatsappHref:
     "https://wa.me/918850269277?text=Hello%20Rasvira%2C%20I%20have%20a%20question",
   email: "condimentalfoodsllp@gmail.com",
+  enquiryEmail: "condimentalfoodsllp@gmail.com",
   addressLines: [
     "CTS No 149, House No 2, Dhariwali Village, Madh",
     "Mumbai, Maharashtra 400061",
@@ -323,7 +339,7 @@ export const STOCKIST_GROUPS: StockistGroup[] = [
       "Order directly from us for the freshest grind, or find our full range on online marketplaces.",
     items: [
       {
-        name: "rasvira.in",
+        name: "rasviramasale.in",
         meta: "Wholesale stock · Bulk rates on enquiry",
         href: "/collections/shop-all",
         badge: "RV",
@@ -461,46 +477,53 @@ export type DinnerPick = {
 
 export const COOK_TODAY: DinnerPick[] = [
   {
-    title: "Chaat & snacks",
-    tags: ["Chaat masala", "Peanuts", "Sabudana"],
-    href: "/products/chaat-masala",
-    image: "/images/dish-samosa.jpg",
-    imageAlt: "Crisp samosa chaat with yoghurt, sev and pomegranate",
+    title: "Dal Makhni",
+    tags: ["Rich", "Creamy", "Slow cooked"],
+    href: "/collections/shop-all",
+    image: "https://negicaterer.in/_next/image?url=%2Fimages%2Fcurry.jpg&w=256&q=75",
+    imageAlt: "Dal Makhni",
   },
   {
-    title: "Five-minute dinners",
-    tags: ["Ready-to-cook gravy and marinade mixes"],
-    href: "/collections/ready-to-cook",
-    image: "/images/dish-paneer.jpg",
-    imageAlt: "Paneer simmered in a golden cashew-khoya gravy",
+    title: "Matar Paneer",
+    tags: ["Paneer", "Peas", "Classic curry"],
+    href: "/collections/shop-all",
+    image: "https://negicaterer.in/_next/image?url=%2Fimages%2Fmatar-paneer.png&w=256&q=75",
+    imageAlt: "Matar Paneer",
   },
   {
-    title: "Everyday dal & sabzi",
-    tags: ["Turmeric", "Red chilli", "Coriander"],
-    href: "/collections/stone-ground",
-    image: "/images/hero-thali.jpg",
-    imageAlt: "A thali of dal, sabzi, rice and rotis",
+    title: "Mix Veg",
+    tags: ["Seasonal vegetables", "Everyday favourite"],
+    href: "/collections/shop-all",
+    image: "https://negicaterer.in/_next/image?url=%2Fimages%2Fmix-veg.png&w=256&q=75",
+    imageAlt: "Mix Veg",
   },
   {
-    title: "Biryani nights",
-    tags: ["Biryani masala", "Saffron", "Whole spices"],
-    href: "/products/shahi-biryani-masala",
-    image: "/images/dish-biryani.jpg",
-    imageAlt: "A steaming bowl of dum biryani with saffron rice",
+    title: "Shahi Paneer",
+    tags: ["Royal gravy", "Paneer special"],
+    href: "/collections/shop-all",
+    image: "https://negicaterer.in/_next/image?url=%2Fimages%2Fshahi-paneer.png&w=256&q=75",
+    imageAlt: "Shahi Paneer",
   },
   {
-    title: "Tandoori & grills",
-    tags: ["Tandoori masala", "Kashmiri chilli", "Ajwain"],
-    href: "/products/tandoori-marinade-mix",
-    image: "/images/cat-tandoor.jpg",
-    imageAlt: "Charred tandoori paneer tikka with peppers and onions",
+    title: "Aloo Gobhi",
+    tags: ["Aloo", "Gobhi", "Homestyle"],
+    href: "/collections/shop-all",
+    image: "https://negicaterer.in/_next/image?url=%2Fimages%2Faloo-gobi.png&w=256&q=75",
+    imageAlt: "Aloo Gobhi",
   },
   {
-    title: "Rajma & rice",
-    tags: ["Rajma masala", "Cumin", "Garam masala"],
-    href: "/products/rajma",
-    image: "/images/cat-curries.jpg",
-    imageAlt: "A comforting bowl of rajma curry with naan",
+    title: "Jeera Rice",
+    tags: ["Fragrant", "Cumin tempered"],
+    href: "/collections/shop-all",
+    image: "https://negicaterer.in/_next/image?url=%2Fimages%2Fjeera-rice.png&w=256&q=75",
+    imageAlt: "Jeera Rice",
+  },
+  {
+    title: "Boondi Raita",
+    tags: ["Cool", "Yoghurt", "Side dish"],
+    href: "/collections/shop-all",
+    image: "https://negicaterer.in/_next/image?url=%2Fimages%2Fboondi-raita.png&w=256&q=75",
+    imageAlt: "Boondi Raita",
   },
 ];
 
