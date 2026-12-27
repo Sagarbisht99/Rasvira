@@ -8236,8 +8236,7 @@
     background:
       radial-gradient(circle at 92% 16%, rgba(240, 160, 42, 0.18), transparent 36%),
       radial-gradient(circle at 0% 96%, rgba(30, 77, 57, 0.09), transparent 36%),
-      linear-gradient(180deg, var(--cream) 0%, #f7eedf 100%);
-    border-bottom: 1px solid rgba(20, 61, 46, 0.08);
+      var(--cream);
   }
 
   .about-hero-mandala {

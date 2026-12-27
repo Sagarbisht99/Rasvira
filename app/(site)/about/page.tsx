@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Accordion } from "@/components/accordion";
 import { ContactDirectory } from "@/components/contact-directory";
 import { getSiteIdentity } from "@/lib/content";
+import { SITE_URL } from "@/lib/seo";
 import {
   ABOUT_FAQS,
   ABOUT_PROCESS,
@@ -31,15 +32,54 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Our Story",
+  title: "About Us — Wholesale Masala & Spice Supplier in Mumbai",
   description:
-    "Rasvira began in 1998 with one stone chakki on Heritage Lane, Mumbai. Meet the family, see how we source, roast and grind every small batch, and read our promise to your kitchen.",
+    "Meet Rasvira, a Mumbai-based wholesale masala supplier since 1998. Stone-ground spices, whole spices and signature blends in bulk for shops, restaurants, caterers and distributors across India.",
+  keywords: [
+    "about Rasvira",
+    "Rasvira masale Mumbai",
+    "wholesale masala supplier Mumbai",
+    "bulk spice supplier India",
+    "stone-ground masala manufacturer",
+    "spice wholesaler for restaurants",
+    "masala distributor Mumbai",
+    "HORECA spice supplier",
+  ],
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "Our Story · Rasvira",
+    title: "About Rasvira — Wholesale Masala & Spice Supplier in Mumbai",
     description:
-      "One stone chakki, a thirteen-spice ledger and twenty-five years of slow grinding in Mumbai.",
-    images: [{ url: "/images/about-hero.jpg", alt: "Rasvira Premium Classic Series spice range" }],
+      "Since 1998, Rasvira has stone-ground masalas, whole spices and signature blends in bulk for shops, restaurants, caterers and distributors across India.",
+    url: "/about",
+    siteName: "Rasvira",
+    locale: "en_IN",
+    type: "website",
+    images: [
+      {
+        url: "/images/about-hero.jpg",
+        width: 1279,
+        height: 853,
+        alt: "Rasvira Premium Classic Series spice range",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Rasvira — Wholesale Masala & Spice Supplier in Mumbai",
+    description:
+      "Stone-ground masalas, whole spices and signature blends in bulk from our Mumbai kitchen since 1998.",
+    images: ["/images/about-hero.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -67,8 +107,71 @@ const PROMISE_ICONS = [LeafIcon, HeartIcon, ShieldCheckIcon];
 export default async function AboutPage() {
   const site = await getSiteIdentity();
 
+  const aboutJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${SITE_URL}/about#page`,
+        url: `${SITE_URL}/about`,
+        name: "About Rasvira — Wholesale Masala & Spice Supplier in Mumbai",
+        description:
+          "Rasvira is a Mumbai-based wholesale masala supplier since 1998, delivering stone-ground spices, whole spices and signature blends in bulk to shops, restaurants, caterers and distributors across India.",
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          url: SITE_URL,
+          name: site.name,
+        },
+        about: {
+          "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
+          name: site.name,
+          url: SITE_URL,
+          logo: `${SITE_URL}/images/rasvira-mark.png`,
+          email: site.email,
+          telephone: site.phoneDisplay,
+        },
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/images/about-hero.jpg`,
+          width: 1279,
+          height: 853,
+          caption: "Rasvira Premium Classic Series spice range",
+        },
+        breadcrumb: { "@id": `${SITE_URL}/about#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${SITE_URL}/about#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "About",
+            item: `${SITE_URL}/about`,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/about#faq`,
+        mainEntity: ABOUT_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
+      />
       {/* ------------------------------- Hero ------------------------------- */}
       <section className="about-hero" aria-labelledby="about-heading">
         <MandalaCorner className="about-hero-mandala" />
