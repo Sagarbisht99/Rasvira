@@ -20,6 +20,21 @@ const EMPTY: Values = { name:"", slug:"", collection:"", price:"", weight:"", me
 function fromProduct(p: AdminProduct): Values { return { name:p.name, slug:p.slug, collection:p.collection, price:p.price ? String(p.price) : "", weight:p.weight, meta:p.meta??"", tag:p.tag??"", image:p.image, imageAlt:p.imageAlt, short:p.short, description:p.description, notes:(p.notes||[]).join("\n"), heat:String(p.heat), usage:p.usage, ingredients:p.ingredients, bestseller:Boolean(p.bestseller), deal:Boolean(p.deal) }; }
 const initial: ActionState = { ok: false };
 
+function plainDescriptionToHtml(value: string) {
+  const text = value.trim();
+  if (!text) return "";
+  const escape = (input: string) =>
+    input
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  return text
+    .split(/\n{2,}/)
+    .map((block) => `<p>${escape(block).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
+
 function slugify(value: string) {
   return value
     .toLowerCase()
@@ -56,7 +71,7 @@ export function ProductsManager({ products, categories }: { products: AdminProdu
   const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   function openCreate() { setEditing(null); setValues(EMPTY); setState(initial); setSlugTouched(false); setDescriptionHtml(""); setOpen(true); }
-  function openEdit(p: AdminProduct) { setEditing(p); setValues(fromProduct(p)); setState(initial); setSlugTouched(true); setDescriptionHtml(p.descriptionHtml || ""); setOpen(true); }
+  function openEdit(p: AdminProduct) { setEditing(p); setValues(fromProduct(p)); setState(initial); setSlugTouched(true); setDescriptionHtml(p.descriptionHtml || plainDescriptionToHtml(p.description)); setOpen(true); }
   function set<K extends keyof Values>(k: K, v: Values[K]) {
     setValues(prev => {
       const next = { ...prev, [k]: v };
