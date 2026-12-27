@@ -123,25 +123,14 @@ export async function CollectionsGrid() {
                   } as CSSProperties
                 }
               >
-                <span className="shelf-media">
-                  <span className="shelf-sun" aria-hidden="true" />
+                <span className="shelf-media shelf-media-category">
                   <Image
-                    src="/images/rasvira-product-pack.png"
-                    alt=""
-                    width={521}
-                    height={794}
-                    sizes="(max-width: 519px) 30vw, (max-width: 1119px) 15vw, 10vw"
-                    className="shelf-pack"
+                    src={collection.image}
+                    alt={collection.imageAlt}
+                    fill
+                    sizes="(max-width: 519px) 46vw, (max-width: 819px) 30vw, (max-width: 1119px) 23vw, 14vw"
+                    className="shelf-cat-img"
                   />
-                  <span className="shelf-dish">
-                    <Image
-                      src={collection.image}
-                      alt={collection.imageAlt}
-                      fill
-                      sizes="(max-width: 519px) 16vw, (max-width: 1119px) 7vw, 5vw"
-                      className="object-cover"
-                    />
-                  </span>
                 </span>
                 <span className="shelf-band shelf-band-category">
                   <span className="shelf-label">

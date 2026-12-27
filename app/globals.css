@@ -15355,6 +15355,20 @@
    Category cards — clear "View category" CTA
    ========================================================================== */
 
+.shelf-card-category .shelf-media-category {
+  aspect-ratio: 1 / 0.95;
+  background: var(--shelf-bg, #f0a02a);
+}
+
+.shelf-cat-img {
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.shelf-card-category:hover .shelf-cat-img {
+  transform: scale(1.06);
+}
+
 .shelf-band-category {
   flex: 1;
   flex-direction: column;
