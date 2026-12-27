@@ -158,8 +158,8 @@ export function HomeHero({ products }: { products: Product[] }) {
               <Image
                 src="/images/hero-product-range.png"
                 alt="The Rasvira range — whole cumin, turmeric powder, poha, shahi biryani masala, paneer tikka mix and marinade packs"
-                width={1219}
-                height={718}
+                width={1672}
+                height={941}
                 priority
                 sizes="(max-width: 1023px) 94vw, 54vw"
                 className="home-hero-showcase-img"
