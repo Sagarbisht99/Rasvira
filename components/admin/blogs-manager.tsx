@@ -5,7 +5,7 @@ import { showAdminToast } from "./admin-toast";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import type { AdminArticle, AdminCategory } from "./types";
+import type { AdminArticle } from "./types";
 import type { ArticleSection } from "@/lib/journal-data";
 import { Modal } from "./modal";
 import { Field } from "./form-fields";
@@ -121,7 +121,7 @@ function sectionsToHtml(sections: ArticleSection[] = []) {
 const initial: ActionState = { ok: false };
 const PAGE_SIZE = 8;
 
-export function BlogsManager({ articles, categories }: { articles: AdminArticle[]; categories: AdminCategory[] }) {
+export function BlogsManager({ articles, categories }: { articles: AdminArticle[]; categories: readonly string[] }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<AdminArticle | null>(null);
@@ -296,7 +296,7 @@ export function BlogsManager({ articles, categories }: { articles: AdminArticle[
             <Field label="Category" error={err("category")}>
               <select name="category" className="admin-select" value={values.category} onChange={(e) => set("category", e.target.value)}>
                 <option value="">Select category…</option>
-                {categories.map((c) => <option key={c.id} value={c.title}>{c.title}</option>)}
+                {categories.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </Field>
             <div className="admin-field">

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { apiJson, ApiError } from "./api";
 import { Field } from "./form-fields";
 import type { ArticleSection } from "@/lib/journal-data";
-import type { AdminArticle, AdminCategory } from "./types";
+import type { AdminArticle } from "./types";
 
 type SectionDraft = {
   heading: string;
@@ -67,7 +67,7 @@ export function ArticleForm({
 }: {
   mode: "create" | "edit";
   article?: AdminArticle;
-  categories: AdminCategory[];
+  categories: readonly string[]
 }) {
   const router = useRouter();
   const [values, setValues] = useState<Values>(() => {
@@ -248,8 +248,8 @@ export function ArticleForm({
         >
           <option value="">Select a category…</option>
           {categories.map((category) => (
-            <option key={category.id} value={category.title}>
-              {category.title}
+            <option key={category} value={category}>
+              {category}
             </option>
           ))}
         </select>

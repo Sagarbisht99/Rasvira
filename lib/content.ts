@@ -2,6 +2,7 @@ import "server-only";
 
 import { cacheLife, cacheTag } from "next/cache";
 import { CACHE_TAGS } from "./cache-tags";
+import { ARTICLE_CATEGORIES } from "./journal-categories";
 import {
   collections as seedCollections,
   products as seedProducts,
@@ -255,5 +256,10 @@ export function pickRelatedArticles(
 }
 
 export function articleCategories(articles: Article[]): string[] {
-  return Array.from(new Set(articles.map((article) => article.category)));
+  const present = new Set(articles.map((article) => article.category));
+  const ordered = ARTICLE_CATEGORIES.filter((category) => present.has(category));
+  const extras = Array.from(present).filter(
+    (category) => !ARTICLE_CATEGORIES.includes(category),
+  );
+  return [...ordered, ...extras];
 }

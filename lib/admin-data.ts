@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidateTag } from "next/cache";
 import type { Db } from "mongodb";
 import { CACHE_TAGS } from "./cache-tags";
+import { ARTICLE_CATEGORIES } from "./journal-categories";
 import {
   collections as seedCollections,
   products as seedProducts,
@@ -917,6 +918,9 @@ function parseArticleInput(raw: unknown): ArticleInput {
 
   const category = readText(body.category);
   if (!category) fieldErrors.category = "Add or pick a category.";
+  else if (!ARTICLE_CATEGORIES.includes(category)) {
+    fieldErrors.category = "Pick a category from the journal list.";
+  }
   if (category.length > 80) fieldErrors.category = "Keep the category under 80 characters.";
 
   const lesson = readText(body.lesson) || undefined;

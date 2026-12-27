@@ -1,4 +1,10 @@
-export type ArticleCategory = string;
+import {
+  ARTICLE_CATEGORIES,
+  type ArticleCategory,
+} from "./journal-categories";
+
+export { ARTICLE_CATEGORIES };
+export type { ArticleCategory };
 
 export type ArticleSection = {
   heading?: string;
@@ -35,16 +41,6 @@ export type Article = {
   recipe?: ArticleRecipe;
   relatedProducts: string[];
 };
-
-export const ARTICLE_CATEGORIES: ArticleCategory[] = [
-  "Know your spice",
-  "Spice guides",
-  "Masala 101",
-  "Kitchen basics",
-  "Heat guide",
-  "From our kitchen",
-  "Rituals",
-];
 
 export const articles: Article[] = [
   {
