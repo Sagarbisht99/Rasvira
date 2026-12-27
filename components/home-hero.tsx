@@ -31,7 +31,7 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     id: "bulk-supply",
-    eyebrow: "Wholesale masala supplier · Jaipur · Since 1998",
+    eyebrow: "Masala supplier · Jaipur · Since 1998",
     title: "Masala in bulk.",
     titleEm: "Made to sell.",
     lede: "We supply fresh stone-ground masalas to shopkeepers, restaurants, caterers and distributors across India. One fixed recipe, a fair bulk price and stock that reaches you on time.",
