@@ -8339,7 +8339,7 @@
 
   .about-hero-frame {
     position: relative;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     border: 6px solid var(--paper);
     border-radius: 28px;

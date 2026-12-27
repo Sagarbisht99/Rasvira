@@ -19,7 +19,6 @@ import {
   RepeatIcon,
   ShieldCheckIcon,
   SparkleIcon,
-  StarIcon,
   TruckIcon,
 } from "./ui";
 

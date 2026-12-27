@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, type Product } from "@/lib/catalog-data";
 import { EnquiryButton } from "./enquiry-button";
-import { StarIcon } from "./ui";
 
 type ProductCardProps = {
   product: Product;

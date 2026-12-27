@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     title: "Our Story · Rasvira",
     description:
       "One stone chakki, a thirteen-spice ledger and twenty-five years of slow grinding in Mumbai.",
-    images: [{ url: "/images/story-kitchen.jpg", alt: "The Rasvira kitchen in Mumbai" }],
+    images: [{ url: "/images/about-hero.jpg", alt: "Rasvira Premium Classic Series spice range" }],
   },
 };
 
@@ -114,8 +114,8 @@ export default async function AboutPage() {
           <div className="about-hero-art" data-reveal>
             <div className="about-hero-frame">
               <Image
-                src="/images/story-kitchen.jpg"
-                alt="The Rasvira kitchen in Mumbai — copper pots, brass bowls of spices and a stone chakki"
+                src="/images/about-hero.jpg"
+                alt="Rasvira Premium Classic Series range — sambhar powder, garam masala, chicken masala, mutton masala and ragi flour packs"
                 fill
                 priority
                 sizes="(max-width: 899px) 92vw, 44vw"
@@ -273,8 +273,8 @@ export default async function AboutPage() {
           <div className="about-process-art" data-reveal>
             <div className="about-process-frame">
               <Image
-                src="/images/spice-ground.jpg"
-                alt="Stone-ground spices in ceramic spoons beside whole coriander seeds"
+                src="https://i.pinimg.com/736x/f4/9f/50/f49f50310040b8216f02b6b80121346d.jpg"
+                alt="Whole spices being sorted and ground, from the mandi to the masala dabba"
                 fill
                 sizes="(max-width: 899px) 92vw, 42vw"
                 className="object-cover"
