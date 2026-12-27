@@ -4,6 +4,9 @@ body:has(.admin-root) {
   background: #0a0a0a !important;
   color: #e8e8e8;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  height: 100%;
+  padding-bottom: 0;
+  overflow: hidden;
 }
 
 .admin-root {
@@ -21,7 +24,9 @@ body:has(.admin-root) {
   --a-success: #86efac;
   --a-radius: 12px;
 
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--a-bg);
   color: var(--a-text);
   font-size: 14px;
@@ -39,7 +44,8 @@ body:has(.admin-root) {
 /* ------------------------------- Layout ------------------------------- */
 .admin-shell {
   display: flex;
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
 }
 
 .admin-sidebar {
@@ -49,9 +55,8 @@ body:has(.admin-root) {
   border-right: 1px solid var(--a-border-soft);
   display: flex;
   flex-direction: column;
-  position: sticky;
-  top: 0;
-  height: 100vh;
+  height: 100%;
+  min-height: 0;
 }
 
 .admin-sidebar-top {
@@ -141,6 +146,9 @@ body:has(.admin-root) {
 .admin-main {
   flex: 1;
   min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -154,8 +162,6 @@ body:has(.admin-root) {
   justify-content: space-between;
   gap: 16px;
   padding: 0 28px;
-  position: sticky;
-  top: 0;
   background: rgba(10, 10, 10, 0.92);
   backdrop-filter: blur(8px);
   z-index: 20;
@@ -220,11 +226,19 @@ body:has(.admin-root) {
 .admin-dropdown-item:hover { background: #242424; color: #fff; }
 
 .admin-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 24px 28px 40px;
+  width: 100%;
+}
+
+.admin-content-inner {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  max-width: 1400px;
+  max-width: 1344px;
   width: 100%;
 }
 
@@ -392,6 +406,33 @@ body:has(.admin-root) {
 .admin-btn-danger:hover { background: rgba(248, 113, 113, 0.12); color: #fecaca; }
 .admin-btn-ghost { background: transparent; border-color: transparent; color: #cfcfcf; }
 .admin-btn-ghost:hover { background: #222; }
+
+.admin-action-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  vertical-align: middle;
+}
+.admin-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--a-border);
+  background: transparent;
+  color: #cfcfcf;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.admin-icon-btn:hover { background: #242424; color: #fff; border-color: #333; }
+.admin-icon-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.admin-icon-btn.danger { border-color: rgba(248, 113, 113, 0.35); color: #fca5a5; }
+.admin-icon-btn.danger:hover { background: rgba(248, 113, 113, 0.12); color: #fecaca; }
 
 .form-actions {
   display: flex;
@@ -783,7 +824,8 @@ body:has(.admin-root) {
 }
 .admin-modal-body::-webkit-scrollbar-thumb:hover { background: #555; }
 .admin-root .admin-nav,
-.admin-root .admin-table-wrap {
+.admin-root .admin-table-wrap,
+.admin-root .admin-content {
   scrollbar-width: thin;
   scrollbar-color: #3a3a3a transparent;
 }

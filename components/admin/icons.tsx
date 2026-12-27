@@ -39,6 +39,7 @@ export const PlusIcon = createIcon("M12 5v14M5 12h14");
 export const SearchIcon = createIcon("M11 19a8 8 0 100-16 8 8 0 000 16zM21 21l-4.35-4.35");
 export const TrashIcon = createIcon("M4 7h16M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M6 7l1 13h10l1-13");
 export const EditIcon = createIcon("M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z");
+export const EyeIcon = createIcon("M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 100-6 3 3 0 000 6z");
 export const XIcon = createIcon("M6 6l12 12M18 6L6 18");
 export const CheckIcon = createIcon("M5 13l4 4L19 7");
 export const ChevronDownIcon = createIcon("M6 9l6 6 6-6");

@@ -4,6 +4,7 @@ import { showAdminToast } from "./admin-toast";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import type { AdminCategory } from "./types";
 import { Modal } from "./modal";
 import { Field } from "./form-fields";
@@ -11,7 +12,7 @@ import { ImageUploadField } from "./image-upload-field";
 import { RichTextEditor } from "./rich-text-editor";
 import { ConfirmDialog } from "./confirm-dialog";
 import { saveCategoryAction, deleteCategoryAction, type ActionState } from "@/app/admin/actions";
-import { EditIcon, PlusIcon, SearchIcon, TrashIcon } from "./icons";
+import { EditIcon, EyeIcon, PlusIcon, SearchIcon, TrashIcon } from "./icons";
 
 type Values = {
   title: string;
@@ -117,8 +118,11 @@ export function CategoriesManager({ categories }: { categories: AdminCategory[] 
                     <td>{c.index}</td>
                     <td className="muted">{c.description.slice(0, 60)}{c.description.length > 60 ? "…" : ""}</td>
                     <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                      <button className="admin-btn admin-btn-ghost" style={{ height: 30, padding: "0 8px" }} onClick={() => openEdit(c)}><EditIcon size={14} /> Edit</button>{" "}
-                      <button className="admin-btn admin-btn-danger" style={{ height: 30, padding: "0 8px" }} onClick={() => onDelete(c)} disabled={deletingId === c.id || pending}><TrashIcon size={14} /> {deletingId === c.id ? "…" : "Delete"}</button>
+                      <span className="admin-action-group">
+                        <Link className="admin-icon-btn" href={`/collections/${c.slug}`} target="_blank" rel="noreferrer" aria-label={`View ${c.title}`} title="View"><EyeIcon size={15} /></Link>
+                        <button type="button" className="admin-icon-btn" onClick={() => openEdit(c)} aria-label={`Edit ${c.title}`} title="Edit"><EditIcon size={15} /></button>
+                        <button type="button" className="admin-icon-btn danger" onClick={() => onDelete(c)} disabled={deletingId === c.id || pending} aria-label={`Delete ${c.title}`} title="Delete"><TrashIcon size={15} /></button>
+                      </span>
                     </td>
                   </tr>
                 ))}

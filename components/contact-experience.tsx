@@ -9,6 +9,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { Accordion } from "./accordion";
+import { ContactDirectory } from "./contact-directory";
 import { useSite } from "./site-provider";
 import {
   ArrowRight,
@@ -415,6 +416,9 @@ export function ContactExperience() {
           </div>
         </div>
       </section>
+
+      {/* --------------------------- Founders & emails --------------------- */}
+      <ContactDirectory site={site} showAllEmails={false} />
 
       {/* -------------------------------- FAQ ------------------------------- */}
       <section className="contact-faq" id="faq" aria-labelledby="contact-faq-heading">

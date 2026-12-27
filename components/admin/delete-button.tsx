@@ -40,8 +40,8 @@ export function DeleteButton({
 
   return (
     <>
-      <button className="admin-btn admin-btn-danger" onClick={() => setOpen(true)} disabled={pending} style={{ height: 30, padding: "0 8px" }}>
-        <TrashIcon size={14} /> Delete
+      <button type="button" className="admin-icon-btn danger" onClick={() => setOpen(true)} disabled={pending} aria-label={`Delete ${label}`} title="Delete">
+        <TrashIcon size={15} />
       </button>
       <ConfirmDialog
         open={open}

@@ -4,6 +4,7 @@ import { showAdminToast } from "./admin-toast";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { HEAT_LABELS } from "@/lib/catalog-data";
 import type { AdminCategory, AdminProduct } from "./types";
 import { Modal } from "./modal";
@@ -12,7 +13,7 @@ import { ImageUploadField } from "./image-upload-field";
 import { RichTextEditor } from "./rich-text-editor";
 import { ConfirmDialog } from "./confirm-dialog";
 import { saveProductAction, deleteProductAction, type ActionState } from "@/app/admin/actions";
-import { EditIcon, PlusIcon, SearchIcon, TrashIcon } from "./icons";
+import { EditIcon, EyeIcon, PlusIcon, SearchIcon, TrashIcon } from "./icons";
 
 type Values = { name:string;slug:string;collection:string;price:string;weight:string;meta:string;tag:string;image:string;imageAlt:string;short:string;description:string;notes:string;heat:string;usage:string;ingredients:string;bestseller:boolean;deal:boolean; };
 const EMPTY: Values = { name:"", slug:"", collection:"", price:"", weight:"", meta:"", tag:"", image:"", imageAlt:"", short:"", description:"", notes:"", heat:"0", usage:"", ingredients:"", bestseller:false, deal:false };
@@ -111,8 +112,11 @@ export function ProductsManager({ products, categories }: { products: AdminProdu
                     <td>{HEAT_LABELS[product.heat]}</td>
                     <td>{product.deal ? <span className="badge badge-accent">deal</span> : null} {product.bestseller ? <span className="badge badge-green">bestseller</span> : null}</td>
                     <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                      <button className="admin-btn admin-btn-ghost" style={{ height: 30, padding: "0 8px" }} onClick={() => openEdit(product)}><EditIcon size={14} /> Edit</button>{" "}
-                      <button className="admin-btn admin-btn-danger" style={{ height: 30, padding: "0 8px" }} onClick={() => onDelete(product)} disabled={deletingId===product.id || pending}><TrashIcon size={14} /> {deletingId===product.id?"…":"Delete"}</button>
+                      <span className="admin-action-group">
+                        <Link className="admin-icon-btn" href={`/products/${product.slug}`} target="_blank" rel="noreferrer" aria-label={`View ${product.name}`} title="View"><EyeIcon size={15} /></Link>
+                        <button type="button" className="admin-icon-btn" onClick={() => openEdit(product)} aria-label={`Edit ${product.name}`} title="Edit"><EditIcon size={15} /></button>
+                        <button type="button" className="admin-icon-btn danger" onClick={() => onDelete(product)} disabled={deletingId===product.id || pending} aria-label={`Delete ${product.name}`} title="Delete"><TrashIcon size={15} /></button>
+                      </span>
                     </td>
                   </tr>
                 ))}

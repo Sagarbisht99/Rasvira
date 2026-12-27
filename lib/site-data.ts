@@ -17,7 +17,7 @@ export const SITE: SiteIdentity = {
   name: "Rasvira",
   tagline: "Essence of Indian Flavour",
   since: 1998,
-  phoneDisplay: "+91 88502 69277",
+  phoneDisplay: "+91-8850269277",
   phoneHref: "tel:+918850269277",
   whatsappHref:
     "https://wa.me/918850269277?text=Hello%20Rasvira%2C%20I%20have%20a%20question",
@@ -32,6 +32,55 @@ export const SITE: SiteIdentity = {
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=CTS%20No%20149%2C%20House%20No%202%2C%20Dhariwali%20Village%2C%20Madh%2C%20Mumbai%2C%20Maharashtra%2C%20140061",
 };
+
+export type Founder = {
+  name: string;
+  role: string;
+  email: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  initials: string;
+  note: string;
+};
+
+export const SUPPORT_EMAIL = "Supportfilinghub02@gmail.com";
+export const SMTP_ACCOUNT_EMAIL = "sagarbisht409@gmail.com";
+
+export const FOUNDERS: Founder[] = [
+  {
+    name: "Joyi Kitty Joseph",
+    role: "Partner",
+    email: "Jkj261177@gmail.com",
+    phoneDisplay: "+91-9004302047",
+    phoneHref: "tel:+919004302047",
+    initials: "JJ",
+    note: "Partner at Rasvira Foods.",
+  },
+  {
+    name: "Crasey Maria Creado",
+    role: "Partner",
+    email: "Cramado68@gmail.com",
+    phoneDisplay: "+91-9029301996",
+    phoneHref: "tel:+919029301996",
+    initials: "CC",
+    note: "Partner at Rasvira Foods.",
+  },
+];
+
+export function getContactEmails(primaryEmail: string = SITE.email): string[] {
+  return Array.from(
+    new Set(
+      [
+        primaryEmail,
+        SUPPORT_EMAIL,
+        ...FOUNDERS.map((founder) => founder.email),
+        SMTP_ACCOUNT_EMAIL,
+      ]
+        .map((email) => email.trim())
+        .filter(Boolean),
+    ),
+  );
+}
 
 export type Review = {
   quote: string;

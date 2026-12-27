@@ -172,7 +172,9 @@ export function AdminShell({
               </div>
             </div>
           </header>
-          <main className="admin-content">{children}</main>
+          <main className="admin-content">
+            <div className="admin-content-inner">{children}</div>
+          </main>
         </div>
       </div>
 

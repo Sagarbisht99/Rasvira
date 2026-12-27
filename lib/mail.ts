@@ -2,7 +2,7 @@ import "server-only";
 
 import nodemailer from "nodemailer";
 import type { EmailStatus, EnquiryRecord } from "./db";
-import type { SiteIdentity } from "./site-data";
+import { getContactEmails, type SiteIdentity } from "./site-data";
 
 type EnquiryEmailData = Pick<
   EnquiryRecord,
@@ -72,7 +72,9 @@ function cleanSingleLine(value: string): string {
 function resolveRecipient(settings: SiteIdentity): string | null {
   const override = process.env.ENQUIRY_NOTIFICATION_EMAIL?.trim();
   if (override) return override;
-  return settings.enquiryEmail?.trim() || settings.email?.trim() || null;
+  const primary = settings.enquiryEmail?.trim() || settings.email?.trim();
+  if (!primary) return null;
+  return getContactEmails(primary).join(", ");
 }
 
 function buildAdminHtml(

@@ -4,6 +4,7 @@ import { showAdminToast } from "./admin-toast";
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import type { AdminArticle, AdminCategory } from "./types";
 import type { ArticleSection } from "@/lib/journal-data";
 import { Modal } from "./modal";
@@ -12,7 +13,7 @@ import { ImageUploadField } from "./image-upload-field";
 import { ConfirmDialog } from "./confirm-dialog";
 import { RichTextEditor } from "./rich-text-editor";
 import { saveArticleAction, deleteArticleAction, type ActionState } from "@/app/admin/actions";
-import { EditIcon, PlusIcon, SearchIcon, TrashIcon, XIcon } from "./icons";
+import { EditIcon, EyeIcon, PlusIcon, SearchIcon, TrashIcon, XIcon } from "./icons";
 
 type Values = {
   title: string;
@@ -238,8 +239,11 @@ export function BlogsManager({ articles, categories }: { articles: AdminArticle[
                     <td>{a.category}</td>
                     <td>{a.date}</td>
                     <td style={{ textAlign: "right", whiteSpace: "nowrap" }}>
-                      <button className="admin-btn admin-btn-ghost" style={{ height: 30, padding: "0 8px" }} onClick={() => openEdit(a)}><EditIcon size={14} /> Edit</button>{" "}
-                      <button className="admin-btn admin-btn-danger" style={{ height: 30, padding: "0 8px" }} onClick={() => onDelete(a)} disabled={deletingId === a.id || pending}><TrashIcon size={14} /> {deletingId === a.id ? "…" : "Delete"}</button>
+                      <span className="admin-action-group">
+                        <Link className="admin-icon-btn" href={`/journal/${a.slug}`} target="_blank" rel="noreferrer" aria-label={`View ${a.title}`} title="View"><EyeIcon size={15} /></Link>
+                        <button type="button" className="admin-icon-btn" onClick={() => openEdit(a)} aria-label={`Edit ${a.title}`} title="Edit"><EditIcon size={15} /></button>
+                        <button type="button" className="admin-icon-btn danger" onClick={() => onDelete(a)} disabled={deletingId === a.id || pending} aria-label={`Delete ${a.title}`} title="Delete"><TrashIcon size={15} /></button>
+                      </span>
                     </td>
                   </tr>
                 ))}

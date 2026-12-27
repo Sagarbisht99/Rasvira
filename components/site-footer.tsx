@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Logo } from "./rasvira-logo";
 import { useSite } from "./site-provider";
+import { getContactEmails } from "@/lib/site-data";
 import {
   ArrowRight,
   CheckIcon,
@@ -19,6 +20,7 @@ const FOOTER_EXPLORE = [
   { label: "About", href: "/about" },
   { label: "Blogs", href: "/journal" },
   { label: "Catering & Events", href: "/contact#desks" },
+  { label: "Founders & Partners", href: "/contact#founders" },
   { label: "Contact Us", href: "/contact" },
 ];
 
@@ -40,6 +42,7 @@ const FOOTER_LEGAL = [
 
 export function SiteFooter() {
   const { site, collections } = useSite();
+  const emails = getContactEmails(site.email);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
 
@@ -213,7 +216,14 @@ export function SiteFooter() {
               </li>
               <li>
                 <MailIcon aria-hidden="true" />
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <span className="footer-email-list">
+                  {emails.map((item, index) => (
+                    <span key={item}>
+                      <a href={`mailto:${item}`}>{item}</a>
+                      {index < emails.length - 1 ? ", " : ""}
+                    </span>
+                  ))}
+                </span>
               </li>
             </ul>
           </div>

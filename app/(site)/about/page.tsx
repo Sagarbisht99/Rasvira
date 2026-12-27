@@ -3,13 +3,13 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Accordion } from "@/components/accordion";
+import { ContactDirectory } from "@/components/contact-directory";
 import { getSiteIdentity } from "@/lib/content";
 import {
   ABOUT_FAQS,
   ABOUT_PROCESS,
   ABOUT_STATS,
   JOURNEY,
-  TEAM,
   TRANSPARENCY_CARDS,
 } from "@/lib/site-data";
 import {
@@ -375,6 +375,9 @@ export default async function AboutPage() {
         </div>
       </section>
 
+
+      {/* --------------------------- Founders & partners -------------------- */}
+      <ContactDirectory site={site} showAdmin={false} />
 
       {/* ------------------------------ FAQ + Visit ------------------------- */}
       <section className="about-faq" aria-labelledby="about-faq-heading">
