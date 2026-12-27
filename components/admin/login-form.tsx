@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { apiJson } from "./api";
+import { EyeIcon, EyeOffIcon } from "./icons";
 
 export function LoginForm() {
   const router = useRouter();
@@ -49,6 +50,9 @@ export function LoginForm() {
           value={username}
           onChange={(event) => setUsername(event.target.value)}
           autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="Enter your username"
           required
         />
       </div>
@@ -62,6 +66,7 @@ export function LoginForm() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             autoComplete="current-password"
+            placeholder="Enter your password"
             required
           />
           <button
@@ -69,8 +74,10 @@ export function LoginForm() {
             className="admin-password-toggle"
             onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            title={showPassword ? "Hide password" : "Show password"}
           >
-            {showPassword ? "🙈" : "👁"}
+            {showPassword ? <EyeOffIcon size={17} /> : <EyeIcon size={17} />}
           </button>
         </div>
       </div>
