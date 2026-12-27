@@ -1,4 +1,4 @@
-import { formatPrice } from "@/lib/catalog-data";
+import { formatPrice, HOME_PRODUCT_SLUGS } from "@/lib/catalog-data";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -154,7 +154,12 @@ export async function CollectionsGrid() {
 
 export async function Bestsellers() {
   const products = await getProducts();
-  const bestsellers = pickBestsellers(products, 10);
+  const shelfProducts = HOME_PRODUCT_SLUGS.map((slug) =>
+    findProduct(products, slug),
+  ).filter((product): product is NonNullable<typeof product> => Boolean(product));
+  const bestsellers = shelfProducts.length
+    ? shelfProducts
+    : pickBestsellers(products, 10);
   if (bestsellers.length === 0) return null;
 
   const renderShelfCard = (product: (typeof bestsellers)[number]) => (
@@ -164,24 +169,13 @@ export async function Bestsellers() {
         className="shelf-media"
         aria-label={`View ${product.name}`}
       >
-        <span className="shelf-sun" aria-hidden="true" />
         <Image
-          src="/images/rasvira-product-pack.png"
-          alt=""
-          width={521}
-          height={794}
+          src={product.image}
+          alt={product.imageAlt}
+          fill
           sizes="(max-width: 519px) 44vw, (max-width: 1119px) 22vw, 19vw"
-          className="shelf-pack"
+          className="object-cover"
         />
-        <span className="shelf-dish">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            sizes="(max-width: 519px) 20vw, (max-width: 1119px) 10vw, 8vw"
-            className="object-cover"
-          />
-        </span>
       </Link>
       <div className="shelf-band">
         <Link href={`/products/${product.slug}`} className="shelf-label">

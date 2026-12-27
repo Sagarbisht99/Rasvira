@@ -41,6 +41,18 @@ export type Product = {
 };
 
 export const FREE_DELIVERY_THRESHOLD = 999;
+export const HOME_PRODUCT_SLUGS = [
+  "dalchini-powder",
+  "coriander-powder",
+  "jeera-powder",
+  "chai-masala",
+  "dry-ginger-powder",
+  "fennel-seeds",
+  "fenugreek-seeds",
+  "garden-herb-seasoning",
+  "garlic-paste",
+  "adrak-paste",
+] as const;
 export const HERO_PRODUCT_IDS = [
   "garam-masala",
   "kashmiri-chilli-powder",
@@ -327,8 +339,8 @@ export const products: Product[] = [
     tag: "After-meal favourite",
     rating: 4.8,
     reviews: 74,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/fennel-seeds.png",
+    imageAlt: "Rasvira Fennel Seeds (Saunf) packet",
     short:
       "Sweet, plump fennel seeds with a cool anise finish. Chew a pinch after dinner or steep them in hot water for a gentle after-meal cup.",
     description:
@@ -468,8 +480,8 @@ export const products: Product[] = [
     tag: "Body & sweetness",
     rating: 4.7,
     reviews: 188,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/coriander-powder.png",
+    imageAlt: "Rasvira Coriander Powder (Dhania) packet",
     short:
       "Fragrant, warm coriander powder that gives curries their body and gentle sweetness. Ground slow from plump Rajasthani seeds.",
     description:
@@ -563,8 +575,8 @@ export const products: Product[] = [
     tag: "Warming & zesty",
     rating: 4.6,
     reviews: 38,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/dry-ginger-powder.png",
+    imageAlt: "Rasvira Dry Ginger Powder (Saunth) packet",
     short:
       "Sun-dried ginger ground to a warm, zesty powder. A pinch wakes up chai, kadha and a winter comfort cup.",
     description:
@@ -713,8 +725,8 @@ export const products: Product[] = [
     tag: "Morning ritual",
     rating: 4.9,
     reviews: 154,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/cutting-chai-masala.png",
+    imageAlt: "Rasvira Cutting Chai Masala packet",
     short:
       "Green cardamom, ginger, clove and a whisper of black pepper — a warm, rounded chai masala for strong tea and hot milk.",
     description:
@@ -1075,8 +1087,8 @@ export const products: Product[] = [
     tag: "Fresh & herby",
     rating: 4.6,
     reviews: 24,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/garden-herb-seasoning.png",
+    imageAlt: "Rasvira Garden Herb Seasoning packet",
     short:
       "Basil, oregano, thyme and parsley with toasted garlic — a quiet, fragrant sprinkle for grilled vegetables and garlic bread.",
     description:
@@ -1281,8 +1293,8 @@ export const products: Product[] = [
     tag: "Bitter-sweet",
     rating: 4.7,
     reviews: 12,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/fenugreek-seeds.png",
+    imageAlt: "Rasvira Fenugreek Seeds (Methi Dana) packet",
     short: "Hard, golden-brown seeds with a maple-like aroma and gentle bitterness — the secret behind methi thepla, sambhar and pickles.",
     description: "Fenugreek seeds are tiny but powerful. We source clean, bright seeds and pack them whole so their warm, maple-like perfume stays fresh until you temper or soak them.",
     notes: ["Whole seeds", "Bitter-sweet", "Aromatic tempering"],
@@ -1341,8 +1353,8 @@ export const products: Product[] = [
     tag: "Small-batch",
     rating: 4.7,
     reviews: 12,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/garlic-paste.png",
+    imageAlt: "Rasvira Garlic Paste packet",
     short: "Peeled, stone-ground garlic with nothing else added. A spoonful saves ten minutes of peeling on a busy weeknight.",
     description: "We peel fresh garlic, grind it slowly with a little salt and pack it in small batches. No starch, no artificial colour — just clean, punchy garlic ready for the pan.",
     notes: ["Fresh ground", "No added colour", "Small-batch"],
@@ -1361,8 +1373,8 @@ export const products: Product[] = [
     tag: "Zingy & warm",
     rating: 4.7,
     reviews: 12,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/ginger-paste.png",
+    imageAlt: "Rasvira Ginger Paste (Adrak) packet",
     short: "Fresh ginger ground to a smooth, zesty paste. Add a spoonful to gravies, marinades and chai for clean warmth without the grating.",
     description: "We use plump, mature ginger, wash it well and stone-grind it in small batches with a pinch of salt to keep the paste bright and lively.",
     notes: ["Fresh ground", "Zingy & warm", "Small-batch"],
@@ -1601,8 +1613,8 @@ export const products: Product[] = [
     tag: "Sweet & warming",
     rating: 4.7,
     reviews: 12,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/cinnamon-powder.png",
+    imageAlt: "Rasvira Cinnamon Powder (Dalchini) packet",
     short: "Warm, sweet cinnamon powder ground from whole quills. A pinch lifts porridge, coffee, curries and bakes.",
     description: "Ground from aromatic cinnamon bark in small batches, this powder brings a sweet, woody warmth that is essential in both Indian curries and baked treats.",
     notes: ["Bark powder", "Sweet & warming", "Small-batch ground"],
@@ -1641,8 +1653,8 @@ export const products: Product[] = [
     tag: "Warm & nutty",
     rating: 4.7,
     reviews: 12,
-    image: "/images/rasvira-product-pack.png",
-    imageAlt: "Rasvira spice pouch",
+    image: "/images/masala/cumin-powder.png",
+    imageAlt: "Rasvira Cumin Powder (Jeera) packet",
     short: "Stone-ground cumin with a warm, nutty depth. A spoonful finishes raita, chaat, curries and grilled vegetables.",
     description: "Whole cumin seeds are gently roasted and stone-ground at low temperature so their essential oils stay in the powder. Packed fresh for a bold, warm aroma.",
     notes: ["Seed powder", "Warm & nutty", "Small-batch ground"],
