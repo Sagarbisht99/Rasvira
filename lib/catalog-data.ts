@@ -178,7 +178,7 @@ export const SHOP_ALL = {
   shortTitle: "Range",
   tagline: "The complete Rasvira range in one place",
   description:
-    "Whole spices, stone-ground masalas, family blends, five-minute gravies and pantry staples — everything we cook with, packed in small batches and shipped fresh from our Jaipur kitchen.",
+    "Whole spices, stone-ground masalas, family blends, five-minute gravies and pantry staples — everything we cook with, packed in small batches and shipped fresh from our Mumbai kitchen.",
   image: "/images/spice-market.jpg",
   imageAlt: "An abundant display of Indian spices and masalas",
   tone: "#EFE7D4",
@@ -631,7 +631,7 @@ export const products: Product[] = [
     short:
       "The biryani blend from our dining room, now in your kitchen. Saffron, rose, fried onion and whole spices in perfect balance.",
     description:
-      "Every Sunday in our Jaipur kitchen, we layer long-grain rice with this masala, saffron milk and slow-cooked filling, then seal the handi on dum. This is that blend — minus the guesswork.",
+      "Every Sunday in our Mumbai kitchen, we layer long-grain rice with this masala, saffron milk and slow-cooked filling, then seal the handi on dum. This is that blend — minus the guesswork.",
     notes: ["Saffron & rose notes", "Whole-spice base", "Restaurant-style dum"],
     heat: 2,
     usage:

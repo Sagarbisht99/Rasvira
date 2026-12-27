@@ -86,7 +86,7 @@ export default async function TermsPage() {
             <>
               <p>
                 We aim to dispatch confirmed orders within the timeline shared
-                with you, usually from our kitchen in Jaipur. Delivery timelines
+                with you, usually from our kitchen in Mumbai. Delivery timelines
                 depend on the courier or transporter and your location. Risk
                 passes to you on handover to the carrier, and title passes on
                 receipt of full payment.

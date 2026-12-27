@@ -143,7 +143,7 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
               </span>
               <span className="coll-hero-stamp">
                 <LeafIcon aria-hidden="true" />
-                Wholesale supply · Jaipur
+                Wholesale supply · Mumbai
               </span>
             </div>
           </div>

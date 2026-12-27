@@ -12,9 +12,9 @@ import {
 } from "@/components/home-sections";
 
 export const metadata: Metadata = {
-  title: "Rasvira — Wholesale Masala Supplier in Jaipur | Bulk Spices & Blends",
+  title: "Rasvira — Wholesale Masala Supplier in Mumbai | Bulk Spices & Blends",
   description:
-    "Rasvira supplies stone-ground masalas, whole spices, blends and seasonings in bulk to kirana stores, restaurants, caterers and distributors across India. Get wholesale rates from our Jaipur kitchen.",
+    "Rasvira supplies stone-ground masalas, whole spices, blends and seasonings in bulk to kirana stores, restaurants, caterers and distributors across India. Get wholesale rates from our Mumbai kitchen.",
   alternates: { canonical: "/" },
 };
 
@@ -41,7 +41,7 @@ export default async function HomePage() {
           label: "See all products",
           href: "/collections/shop-all",
         }}
-        note="GST invoice · Pan-India dispatch from Jaipur"
+        note="GST invoice · Pan-India dispatch from Mumbai"
       />
       <WhyChooseUs />
       <JournalGuides />

@@ -181,7 +181,7 @@ export function ContactExperience() {
               </h2>
               <p className="contact-form-lede">
                 Share the products, pack sizes and monthly quantity you need.
-                Your note lands with our wholesale desk in Jaipur, and we reply
+                Your note lands with our wholesale desk in Mumbai, and we reply
                 within one working day.
               </p>
             </div>

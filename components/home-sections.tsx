@@ -303,7 +303,7 @@ export function HumansSection() {
           <div className="humans-frame">
             <Image
               src="/images/story-kitchen.jpg"
-              alt="Copper pots, spice bowls and a stone chakki inside the Rasvira kitchen in Jaipur"
+              alt="Copper pots, spice bowls and a stone chakki inside the Rasvira kitchen in Mumbai"
               fill
               sizes="(max-width: 899px) 92vw, 44vw"
               className="object-cover"
@@ -763,7 +763,7 @@ export function HomeStory() {
               It began with one chakki on <em>Heritage Lane.</em>
             </h2>
             <p className="story-band-lede">
-              In 1998, Nani Rasvira set up a single stone grinder in her Jaipur
+              In 1998, Nani Rasvira set up a single stone grinder in her Mumbai
               kitchen and wrote her thirteen-spice garam masala in the margins
               of a school notebook. The first plates left at eight in the
               morning; by noon, the lane smelled of roasted cumin.

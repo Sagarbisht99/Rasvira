@@ -31,7 +31,7 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     id: "bulk-supply",
-    eyebrow: "Masala supplier · Jaipur · Since 1998",
+    eyebrow: "Masala supplier · Mumbai · Since 1998",
     title: "Masala in bulk.",
     titleEm: "Made to sell.",
     lede: "We supply fresh stone-ground masalas to shopkeepers, restaurants, caterers and distributors across India. One fixed recipe, a fair bulk price and stock that reaches you on time.",
@@ -45,7 +45,7 @@ const SLIDES: Slide[] = [
     eyebrow: "For shops, restaurants & distributors",
     title: "Buy by the kilo.",
     titleEm: "Sell with confidence.",
-    lede: "Whole spices, masalas, blends and seasonings — all made in our Jaipur kitchen and packed for your business. No retail counter. Only wholesale.",
+    lede: "Whole spices, masalas, blends and seasonings — all made in our Mumbai kitchen and packed for your business. No retail counter. Only wholesale.",
     primary: { label: "Request bulk price", href: "/contact#write" },
     secondary: { label: "See the shelves", href: "/collections/whole-spices" },
     productId: "kashmiri-chilli-powder",
@@ -67,7 +67,7 @@ const SLIDES: Slide[] = [
     eyebrow: "Kirana stores & distributors",
     title: "Good margin.",
     titleEm: "Fast-moving stock.",
-    lede: "Stock the masalas your customers already buy every week. Clear bulk pricing, GST invoice and regular supply from Jaipur — so your shelves stay full.",
+    lede: "Stock the masalas your customers already buy every week. Clear bulk pricing, GST invoice and regular supply from Mumbai — so your shelves stay full.",
     primary: { label: "Become a distributor", href: "/contact#write" },
     secondary: { label: "See signature blends", href: "/collections/signature-blends" },
     productId: "shahi-biryani-masala",

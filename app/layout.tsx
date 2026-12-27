@@ -43,18 +43,18 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${site.name} — Wholesale Masalas, Spices & Blends in Bulk | Jaipur`,
+      default: `${site.name} — Wholesale Masalas, Spices & Blends in Bulk | Mumbai`,
       template: `%s | ${site.name}`,
     },
     description:
-      `${site.name} is a wholesale masala supplier in Jaipur. We supply stone-ground masalas, whole spices, blends, pastes and seasonings in bulk to shops, restaurants, caterers and distributors across India.`,
+      `${site.name} is a wholesale masala supplier in Mumbai. We supply stone-ground masalas, whole spices, blends, pastes and seasonings in bulk to shops, restaurants, caterers and distributors across India.`,
     applicationName: site.name,
     keywords: [
       site.name,
       "Rasvira Masale",
       "wholesale masala supplier",
       "bulk masala supplier India",
-      "spice wholesaler Jaipur",
+      "spice wholesaler Mumbai",
       "bulk spices for restaurants",
       "masala distributor",
       "kirana wholesale masala",
@@ -66,7 +66,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: "/",
     },
     openGraph: {
-      title: `${site.name} — Wholesale Masala Supplier in Jaipur`,
+      title: `${site.name} — Wholesale Masala Supplier in Mumbai`,
       description:
         "Stone-ground masalas, whole spices, blends and seasonings in bulk for shops, restaurants, caterers and distributors across India.",
       url: SITE_URL,
@@ -77,9 +77,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${site.name} — Wholesale Masala Supplier in Jaipur`,
+      title: `${site.name} — Wholesale Masala Supplier in Mumbai`,
       description:
-        "Bulk masalas, whole spices and blends supplied from Jaipur to businesses across India.",
+        "Bulk masalas, whole spices and blends supplied from Mumbai to businesses across India.",
       images: ["/images/hero-thali.jpg"],
     },
     robots: {

@@ -124,7 +124,7 @@ export function ProductDetail({
         <>
           <p>{product.ingredients}</p>
           <p className="pdp-small">
-            Packed in our Jaipur kitchen, which also handles nuts, dairy, sesame
+            Packed in our Mumbai kitchen, which also handles nuts, dairy, sesame
             and mustard.
           </p>
         </>
@@ -146,7 +146,7 @@ export function ProductDetail({
         <>
           <p>
             Bulk orders are packed and dispatched within 1–2 working days from
-            our Jaipur kitchen. Freight is calculated on order weight and your
+            our Mumbai kitchen. Freight is calculated on order weight and your
             city, and confirmed with your bulk quote. Every order comes with a
             GST invoice.
           </p>
@@ -187,7 +187,7 @@ export function ProductDetail({
               ) : null}
               <span className="pdp-main-note">
                 <LeafIcon aria-hidden="true" />
-                Ground &amp; packed in Jaipur
+                Ground &amp; packed in Mumbai
               </span>
             </div>
 
@@ -304,7 +304,7 @@ export function ProductDetail({
                 <p>
                   <strong>Bulk rates &amp; GST invoice on every order</strong>
                   <span>
-                    Dispatched within 1–2 working days from Jaipur · Freight
+                    Dispatched within 1–2 working days from Mumbai · Freight
                     confirmed on call
                   </span>
                 </p>

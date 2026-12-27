@@ -75,7 +75,7 @@ export function SiteFooter() {
             <p className="footer-intro-text">
               We supply whole spices, stone-ground masalas, blends and
               seasonings in bulk to shops, restaurants, caterers and
-              distributors across India — from our Jaipur kitchen since 1998.
+              distributors across India — from our Mumbai kitchen since 1998.
             </p>
           </div>
 
@@ -238,11 +238,11 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <p>
-            © 2026 Rasvira Foods. Wholesale spice supplier, Jaipur.
+            © 2026 Rasvira Foods. Wholesale spice supplier, Mumbai.
           </p>
           <p className="footer-bottom-right">
             <span className="footer-bottom-dot" aria-hidden="true" />
-            Made in Jaipur · Supplied across India
+            Made in Mumbai · Supplied across India
           </p>
         </div>
       </div>

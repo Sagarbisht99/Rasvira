@@ -64,7 +64,7 @@ export function WhyChooseUs() {
           </div>
           <p className="sec-sub">
             You need stock that tastes the same every month and arrives when you
-            need it. That is what we do — in bulk, from our Jaipur kitchen, for
+            need it. That is what we do — in bulk, from our Mumbai kitchen, for
             shops, restaurants and distributors across India.
           </p>
         </div>

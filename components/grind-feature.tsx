@@ -140,7 +140,7 @@ export function GrindFeature() {
 
           <span className="grind-note">
             <span className="grind-note-dot" aria-hidden="true" />
-            Ground, rested &amp; packed in Jaipur
+            Ground, rested &amp; packed in Mumbai
           </span>
         </div>
       </div>

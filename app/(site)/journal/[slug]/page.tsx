@@ -130,7 +130,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
               </span>
               <span>
                 <strong>By the Rasvira Kitchen</strong>
-                <small>Grinding, roasting &amp; tasting in Jaipur since 1998</small>
+                <small>Grinding, roasting &amp; tasting in Mumbai since 1998</small>
               </span>
             </div>
           </header>
@@ -146,7 +146,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
             />
             <figcaption>
               <SparkleIcon aria-hidden="true" />
-              {article.category} · from our Jaipur kitchen
+              {article.category} · from our Mumbai kitchen
             </figcaption>
           </figure>
 
@@ -256,7 +256,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                   <Logo tone="dark" />
                   <p>
                     Written by the Rasvira Kitchen — the people who grind,
-                    roast and taste every small batch on Heritage Lane, Jaipur.
+                    roast and taste every small batch on Heritage Lane, Mumbai.
                   </p>
                   <Link href="/about" className="section-link">
                     Read our story
@@ -344,7 +344,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                 <h2>Need it for your kitchen?</h2>
                 <p>
                   Talk to our bulk desk for rates, MOQ and monthly supply —
-                  delivered from Jaipur to your door.
+                  delivered from Mumbai to your door.
                 </p>
                 <Link href="/contact" className="btn btn-primary btn-sm">
                   Talk to us
@@ -456,7 +456,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                 Read it. Cook it. <em>Then tell us.</em>
               </h2>
               <p>
-                Every spice mentioned here is ground in small batches in Jaipur
+                Every spice mentioned here is ground in small batches in Mumbai
                 and delivered to your door in 2–5 days.
               </p>
               <div className="journal-cta-actions">

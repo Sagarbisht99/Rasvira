@@ -23,7 +23,7 @@ import {
 export const metadata: Metadata = {
   title: "The Journal",
   description:
-    "Spice guides, honest recipes and kitchen wisdom from the Rasvira kitchen in Jaipur — learn your haldi from your garam masala and cook with more confidence.",
+    "Spice guides, honest recipes and kitchen wisdom from the Rasvira kitchen in Mumbai — learn your haldi from your garam masala and cook with more confidence.",
   alternates: { canonical: "/journal" },
   openGraph: {
     title: "The Rasvira Journal · Spice guides, recipes & kitchen notes",
@@ -76,7 +76,7 @@ export default async function JournalPage() {
               <ul className="journal-hero-chips" aria-label="About the journal">
                 <li>{articles.length} stories &amp; counting</li>
                 <li>Guides, recipes &amp; rituals</li>
-                <li>Written in our Jaipur kitchen</li>
+                <li>Written in our Mumbai kitchen</li>
               </ul>
 
               <div className="journal-hero-actions">

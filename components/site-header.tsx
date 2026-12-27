@@ -26,11 +26,11 @@ const NAV_LINKS = [
 ];
 
 const TICKER_ITEMS = [
-  "Wholesale masala supplier · Jaipur",
+  "Wholesale masala supplier · Mumbai",
   "Bulk packs for shops, restaurants & distributors",
   "GST invoice on every order",
   "Fixed recipes · Same taste every batch",
-  "Pan-India dispatch from our Jaipur kitchen",
+  "Pan-India dispatch from our Mumbai kitchen",
   "Private label & custom pack sizes on request",
 ];
 

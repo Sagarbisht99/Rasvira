@@ -18,16 +18,16 @@ import {
 export const metadata: Metadata = {
   title: "Get a Quote & Wholesale Desk",
   description:
-    "Talk to Rasvira's wholesale desk in Jaipur — bulk pricing, HORECA supply, distributors, retail stockists, GST invoices and monthly orders.",
+    "Talk to Rasvira's wholesale desk in Mumbai — bulk pricing, HORECA supply, distributors, retail stockists, GST invoices and monthly orders.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact Rasvira · We actually write back",
     description:
-      "Bulk pricing, distributor enquiries and our Jaipur wholesale desk.",
+      "Bulk pricing, distributor enquiries and our Mumbai wholesale desk.",
     images: [
       {
         url: "/images/story-kitchen.jpg",
-        alt: "The Rasvira kitchen in Jaipur",
+        alt: "The Rasvira kitchen in Mumbai",
       },
     ],
   },
@@ -50,7 +50,7 @@ export default async function ContactPage() {
           <div className="contact-hero-copy" data-reveal>
             <p className="eyebrow eyebrow-on-dark">
               <SparkleIcon className="eyebrow-icon" />
-              Wholesale desk · Jaipur kitchen
+              Wholesale desk · Mumbai kitchen
             </p>
             <h1 id="contact-heading" className="contact-hero-title">
               Let&apos;s talk bulk. <em>We write back.</em>

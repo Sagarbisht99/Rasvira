@@ -94,7 +94,7 @@ export const REVIEWS: Review[] = [
     quote:
       "We have been buying Rasvira garam masala for three years. The taste never changes, and our shops never run out because delivery comes on time.",
     name: "Rajesh Sharma",
-    meta: "Kirana distributor · Jaipur",
+    meta: "Kirana distributor · Mumbai",
     image: "/images/testimonials/wholesale-buyer-1.jpg",
   },
   {
@@ -144,7 +144,7 @@ export const REVIEWS: Review[] = [
 /* ------------------------------- About page ------------------------------- */
 
 export const ABOUT_STATS = [
-  { value: "25+", label: "years in the kitchen", note: "Serving Jaipur since 1998" },
+  { value: "25+", label: "years in the kitchen", note: "Serving Mumbai since 1998" },
   { value: "40+", label: "spices, blends & staples", note: "Ground and packed in small batches" },
   { value: "12k+", label: "happy households", note: "Across 140+ Indian cities" },
   { value: "300+", label: "celebrations catered", note: "Weddings, poojas and big Sundays" },
@@ -154,7 +154,7 @@ export const JOURNEY = [
   {
     year: "1998",
     title: "A corner kitchen opens.",
-    text: "Nani Rasvira lights her first stone chakki on Heritage Lane, Jaipur. The day's menu is one handwritten page, and the first plate leaves the kitchen at eight in the morning.",
+    text: "Nani Rasvira lights her first stone chakki on Heritage Lane, Mumbai. The day's menu is one handwritten page, and the first plate leaves the kitchen at eight in the morning.",
   },
   {
     year: "2003",
@@ -179,7 +179,7 @@ export const JOURNEY = [
   {
     year: "2024",
     title: "The rack goes online.",
-    text: "Rasvira packs begin travelling from Jaipur to kitchens across India, with the same small-batch care in every box.",
+    text: "Rasvira packs begin travelling from Mumbai to kitchens across India, with the same small-batch care in every box.",
   },
   {
     year: "Today",
@@ -192,7 +192,7 @@ export const ABOUT_PROCESS = [
   {
     number: "01",
     title: "Careful sourcing",
-    text: "We buy whole spices in season from growing regions we know — cumin from Unjha, cardamom from Idukki, chillies from Kashmir, turmeric from Salem — and bring them to our Jaipur kitchen.",
+    text: "We buy whole spices in season from growing regions we know — cumin from Unjha, cardamom from Idukki, chillies from Kashmir, turmeric from Salem — and bring them to our Mumbai kitchen.",
   },
   {
     number: "02",
@@ -223,7 +223,7 @@ export const TRANSPARENCY_CARDS = [
   },
   {
     title: "Who's behind it?",
-    text: "Look for a maker, an address and a way to reach them. Ours: the Rasvira kitchen at CTS No 149, House No 2, Dhariwali Village, Madh, Mumbai, Jaipur — come say hi.",
+    text: "Look for a maker, an address and a way to reach them. Ours: the Rasvira kitchen at CTS No 149, House No 2, Dhariwali Village, Madh, Mumbai — come say hi.",
   },
   {
     title: "What can I check?",
@@ -284,7 +284,7 @@ export const ABOUT_FAQS = [
   {
     question: "Do you make more than spices?",
     answer:
-      "Yes. Alongside whole spices, stone-ground masalas and signature blends, we make five-minute gravies, one-minute marinades, seasonings, pantry staples — and we still serve and cater from our Jaipur kitchen.",
+      "Yes. Alongside whole spices, stone-ground masalas and signature blends, we make five-minute gravies, one-minute marinades, seasonings, pantry staples — and we still serve and cater from our Mumbai kitchen.",
   },
   {
     question: "Can I visit the kitchen?",
@@ -507,7 +507,7 @@ export const HOME_FAQS = [
   {
     question: "Do you give a GST invoice and arrange delivery?",
     answer:
-      "Yes. Every wholesale order comes with a proper GST invoice. We dispatch from Jaipur within 1–2 working days, and freight is calculated on order weight and your city.",
+      "Yes. Every wholesale order comes with a proper GST invoice. We dispatch from Mumbai within 1–2 working days, and freight is calculated on order weight and your city.",
   },
   {
     question: "Can I get custom pack sizes or my own label?",

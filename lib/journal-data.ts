@@ -441,7 +441,7 @@ export const articles: Article[] = [
     slug: "masala-chai-ritual",
     title: "Masala chai: a small daily ritual, done right",
     excerpt:
-      "Crush the spices fresh, boil the tea twice and never rush the milk. A cup of chai that tastes like a Jaipur morning.",
+      "Crush the spices fresh, boil the tea twice and never rush the milk. A cup of chai that tastes like a Mumbai morning.",
     category: "Rituals",
     date: "2026-11-09",
     dateLabel: "9 Nov 2026",

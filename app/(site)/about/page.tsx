@@ -33,13 +33,13 @@ import {
 export const metadata: Metadata = {
   title: "Our Story",
   description:
-    "Rasvira began in 1998 with one stone chakki on Heritage Lane, Jaipur. Meet the family, see how we source, roast and grind every small batch, and read our promise to your kitchen.",
+    "Rasvira began in 1998 with one stone chakki on Heritage Lane, Mumbai. Meet the family, see how we source, roast and grind every small batch, and read our promise to your kitchen.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "Our Story · Rasvira",
     description:
-      "One stone chakki, a thirteen-spice ledger and twenty-five years of slow grinding in Jaipur.",
-    images: [{ url: "/images/story-kitchen.jpg", alt: "The Rasvira kitchen in Jaipur" }],
+      "One stone chakki, a thirteen-spice ledger and twenty-five years of slow grinding in Mumbai.",
+    images: [{ url: "/images/story-kitchen.jpg", alt: "The Rasvira kitchen in Mumbai" }],
   },
 };
 
@@ -88,7 +88,7 @@ export default async function AboutPage() {
               deserves the same care as a Sunday feast.
             </p>
             <p className="about-hero-text">
-              Twenty-five years later, we are still in the same Jaipur kitchen,
+              Twenty-five years later, we are still in the same Mumbai kitchen,
               still roasting in small kadhais and still tasting every batch
               before it earns its label.
             </p>
@@ -105,7 +105,7 @@ export default async function AboutPage() {
             </div>
 
             <ul className="about-hero-chips" aria-label="Rasvira at a glance">
-              <li>25+ years in Jaipur</li>
+              <li>25+ years in Mumbai</li>
               <li>Stone-ground in small batches</li>
               <li>12,000+ kitchens served</li>
             </ul>
@@ -115,7 +115,7 @@ export default async function AboutPage() {
             <div className="about-hero-frame">
               <Image
                 src="/images/story-kitchen.jpg"
-                alt="The Rasvira kitchen in Jaipur — copper pots, brass bowls of spices and a stone chakki"
+                alt="The Rasvira kitchen in Mumbai — copper pots, brass bowls of spices and a stone chakki"
                 fill
                 priority
                 sizes="(max-width: 899px) 92vw, 44vw"
@@ -289,7 +289,7 @@ export default async function AboutPage() {
                 <small>Our chakki turns slow to keep oils intact</small>
               </span>
             </div>
-            <span className="about-process-tag">The grinding room, Jaipur</span>
+            <span className="about-process-tag">The grinding room, Mumbai</span>
           </div>
 
           <div className="about-process-copy" data-reveal>
