@@ -16313,19 +16313,6 @@
    Cart controls, order popup & hero banner
    ========================================================================== */
 
-.home-hero-showcase {
-  overflow: hidden;
-  border: 2px solid var(--forest-deep);
-  border-radius: clamp(18px, 2.4vw, 30px);
-  background: var(--cream-deep);
-  box-shadow: 6px 8px 0 var(--saffron);
-}
-
-.home-hero-badge {
-  left: 14px;
-  top: 14px;
-}
-
 .home-hero-spot {
   flex-wrap: wrap;
   width: min(340px, 96%);
