@@ -6,8 +6,8 @@ type LogoProps = {
   priority?: boolean;
 };
 
-const LOGO_WIDTH = 1344;
-const LOGO_HEIGHT = 756;
+const LOGO_WIDTH = 2000;
+const LOGO_HEIGHT = 690;
 
 export function LogoMark({ className = "" }: { className?: string }) {
   return (

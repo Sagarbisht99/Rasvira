@@ -33,9 +33,9 @@ export default async function HomePage() {
         id="home-cta-shop"
         variant="paper"
         eyebrow="Wholesale prices"
-        title="Buy by the kilo."
-        titleEm="Not by the packet."
-        text="Tell us how much you need each month and your city. We will share bulk rates, pack sizes and delivery time for your shop, restaurant or distribution business."
+        title="Order in bulk."
+        titleEm="Best wholesale rates."
+        text="Tell us your monthly requirement and your city. We will share bulk rates, pack sizes, and delivery time for your shop, restaurant, or distribution business."
         primary={{ label: "Get bulk price", href: "/contact#write" }}
         secondary={{
           label: "See all products",
@@ -51,8 +51,8 @@ export default async function HomePage() {
         variant="warm"
         eyebrow="Made for regular supply"
         title="One supplier."
-        titleEm="No quality surprises."
-        text="Same recipe every time, every batch is tested, and fresh stock reaches you when you need it. Start with a small trial order, then order your monthly quantity."
+        titleEm="Same good quality."
+        text="We test every batch with the same recipe, so fresh stock reaches you on time. Start with a small trial order before placing your monthly order."
         primary={{
           label: "Place a bulk order",
           href: "/contact#write",
