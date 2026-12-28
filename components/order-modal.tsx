@@ -316,38 +316,6 @@ function OrderDialog({ closeOrder }: { closeOrder: () => void }) {
             </button>
           </div>
         ) : (
-          <>
-            <div className="order-summary" aria-label="Order summary from your cart">
-              <div className="order-summary-head">
-                <span>Your order</span>
-                <strong>
-                  {itemCount} {itemCount === 1 ? "pack" : "packs"}
-                </strong>
-              </div>
-              <ul className="order-summary-list">
-                {items.map((item) => (
-                  <li key={item.id} className="order-summary-item">
-                    <span className="order-summary-item-copy">
-                      <strong>{item.name}</strong>
-                      <small>
-                        {item.weight} × {item.quantity}
-                      </small>
-                    </span>
-                    <span className="order-summary-item-price">
-                      {item.price !== undefined
-                        ? formatPrice(item.price * item.quantity)
-                        : "Price on request"}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="order-summary-totals">
-                <span className="order-summary-total">
-                  Total <strong>{formatPrice(total)}</strong>
-                </span>
-              </div>
-            </div>
-
             <form
               ref={formRef}
               className="enquiry-form order-form"
@@ -503,7 +471,6 @@ function OrderDialog({ closeOrder }: { closeOrder: () => void }) {
                 </div>
               </div>
             </form>
-          </>
         )}
       </div>
     </div>
