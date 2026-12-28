@@ -12,7 +12,6 @@ import {
 import { COOK_TODAY } from "@/lib/site-data";
 import { DinnerCarousel } from "./dinner-carousel";
 import { ProductCard } from "./product-card";
-import { Logo } from "./rasvira-logo";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -155,7 +154,10 @@ export async function Bestsellers() {
           <h2 id="home-bests-heading" className="shelf-title">
             Best sellers.
           </h2>
-          <Logo priority />
+          <Link href="/collections/shop-all" className="shelf-see-all">
+            View products
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </div>
 
         <div className="prod-grid prod-grid-4">

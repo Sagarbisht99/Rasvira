@@ -12,6 +12,7 @@ import {
   CloseIcon,
   MinusIcon,
   PlusIcon,
+  TrashIcon,
 } from "./ui";
 
 export function CartDrawer() {
@@ -120,8 +121,9 @@ export function CartDrawer() {
                         className="bag-item-remove"
                         onClick={() => removeItem(item.id)}
                         aria-label={`Remove ${item.name} from your cart`}
+                        title="Remove from cart"
                       >
-                        Remove
+                        <TrashIcon />
                       </button>
                     </div>
                     <p className="bag-item-meta">
@@ -187,8 +189,11 @@ export function CartDrawer() {
                 <ArrowRight className="btn-icon arrow-icon" />
               </button>
               <p className="drawer-note drawer-note-center">
-                <ClockIcon aria-hidden="true" /> Next you&apos;ll fill a short
-                order form. Final bulk price and GST are confirmed by our team.
+                <ClockIcon aria-hidden="true" />
+                <span>
+                  Next you&apos;ll fill a short order form. Final bulk price and
+                  GST are confirmed by our team.
+                </span>
               </p>
             </footer>
           </>
