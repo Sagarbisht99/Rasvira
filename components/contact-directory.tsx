@@ -28,14 +28,14 @@ export function ContactDirectory({
           <div>
             <p className="eyebrow">
               <SparkleIcon className="eyebrow-icon" />
-              Founder details
+              Our team
             </p>
             <h2 id="founders-heading" className="section-title">
               The people behind <em>Rasvira.</em>
             </h2>
           </div>
           <p className="sec-sub">
-            Reach the admin desk for orders and wholesale, or write directly to
+            Email our office for orders and bulk supply, or write directly to
             our partners.
             {showAllEmails ? " All email IDs are listed together below." : ""}
           </p>
@@ -47,14 +47,14 @@ export function ContactDirectory({
           {showAdmin ? (
             <article className="contact-person-card contact-person-card-admin" data-reveal>
               <div className="contact-person-top">
-                <span className="contact-person-tag">Admin enquiry</span>
+                <span className="contact-person-tag">Office contact</span>
                 <span className="contact-person-avatar" aria-hidden="true">
                   AD
                 </span>
               </div>
-              <h3>Wholesale &amp; admin desk</h3>
+              <h3>Bulk orders &amp; office</h3>
               <p className="contact-person-note">
-                Orders, bulk quotes, distribution and GST invoices. We reply
+                Orders, bulk prices, distribution and GST invoices. We reply
                 within one working day.
               </p>
               <ul className="contact-person-links">

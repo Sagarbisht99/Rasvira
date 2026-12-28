@@ -13,7 +13,7 @@ export function BottomContactCta() {
         target="_blank"
         rel="noopener noreferrer"
         className="float-contact-btn float-contact-whatsapp"
-        aria-label="Chat with us on WhatsApp"
+        aria-label="Chat on WhatsApp"
         title="WhatsApp"
       >
         <WhatsappIcon aria-hidden="true" />

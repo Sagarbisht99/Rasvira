@@ -24,21 +24,21 @@ import {
 
 const DEFAULT_SERVING_IDEA = {
   image: "/images/spice-market.jpg",
-  alt: "Bowls of whole Indian spices arranged at a traditional market stall",
+  alt: "Bowls of whole Indian spices at a market stall",
 };
 
 const SERVING_IDEAS: Record<string, { image: string; alt: string }> = {
   "whole-spices": {
     image: "/images/spice-market.jpg",
-    alt: "Bowls of whole Indian spices arranged at a traditional market stall",
+    alt: "Bowls of whole Indian spices at a market stall",
   },
   "stone-ground": {
     image: "/images/cat-curries.jpg",
-    alt: "A richly spiced curry served with fresh naan bread",
+    alt: "A spicy curry served with fresh naan",
   },
   "signature-blends": {
     image: "/images/dish-butter-chicken.jpg",
-    alt: "Creamy butter chicken finished with white butter",
+    alt: "Creamy butter chicken with white butter on top",
   },
   "ready-to-cook": {
     image: "/images/dish-paneer.jpg",
@@ -46,11 +46,11 @@ const SERVING_IDEAS: Record<string, { image: string; alt: string }> = {
   },
   pastes: {
     image: "/images/cat-tandoor.jpg",
-    alt: "Tandoori-spiced skewers and fresh marinades arranged on a dark platter",
+    alt: "Tandoori skewers and fresh marinades on a dark plate",
   },
   "kitchen-staples": {
     image: "/images/dish-biryani.jpg",
-    alt: "A steaming bowl of dum biryani with separate saffron grains",
+    alt: "A hot bowl of dum biryani with saffron rice",
   },
   seasonings: {
     image: "/images/cat-street.jpg",
@@ -77,7 +77,7 @@ export function ProductDetail({
   const views = [
     {
       id: "pack",
-      label: "The pack",
+      label: "Pack",
       image: product.image,
       alt: product.imageAlt,
       zoom: false,
@@ -123,7 +123,7 @@ export function ProductDetail({
         <>
           <p>{product.ingredients}</p>
           <p className="pdp-small">
-            Packed in our Mumbai kitchen, which also handles nuts, dairy, sesame
+            Packed in our Mumbai kitchen. It also handles nuts, dairy, sesame
             and mustard.
           </p>
         </>
@@ -139,19 +139,19 @@ export function ProductDetail({
     {
       id: "pdp-shipping",
       title: "Bulk supply & delivery",
-      meta: "Wholesale orders",
+      meta: "Bulk orders",
       icon: <TruckIcon />,
       content: (
         <>
           <p>
-            Bulk orders are packed and dispatched within 1–2 working days from
-            our Mumbai kitchen. Freight is calculated on order weight and your
-            city, and confirmed with your bulk quote. Every order comes with a
-            GST invoice.
+            We pack and send bulk orders in 1–2 working days from our Mumbai
+            kitchen. Delivery charge depends on order weight and your city, and
+            we confirm it with your bulk price. Every order comes with a GST
+            invoice.
           </p>
           <p className="pdp-small">
             If a pack arrives damaged or leaking, send us a photo on WhatsApp
-            within 48 hours and we&apos;ll replace it on priority.
+            within 48 hours and we&apos;ll replace it quickly.
           </p>
         </>
       ),
@@ -237,7 +237,7 @@ export function ProductDetail({
             <div className="pdp-stock-row">
               <span className="pdp-stock">
                 <span className="pdp-stock-dot" aria-hidden="true" />
-                In stock · packed fresh weekly
+                In stock · packed fresh every week
               </span>
             </div>
 
@@ -257,7 +257,7 @@ export function ProductDetail({
                 {product.price ? (
                   <span className="pdp-price">{formatPrice(product.price)}</span>
                 ) : (
-                  <span className="pdp-price pdp-price-enquiry">Bulk rate on enquiry</span>
+                  <span className="pdp-price pdp-price-enquiry">Bulk price on request</span>
                 )}
                 {product.mrp && product.price && product.mrp > product.price ? (
                   <s className="pdp-mrp">{formatPrice(product.mrp)}</s>
@@ -291,7 +291,7 @@ export function ProductDetail({
               <div className="pdp-buy">
                 <EnquiryButton
                   productName={product.name}
-                  label="Enquiry"
+                  label="Ask for price"
                   className="btn btn-primary btn-lg pdp-add"
                 />
               </div>
@@ -301,9 +301,9 @@ export function ProductDetail({
                   <TruckIcon />
                 </span>
                 <p>
-                  <strong>Bulk rates &amp; GST invoice on every order</strong>
+                  <strong>Bulk prices &amp; GST invoice on every order</strong>
                   <span>
-                    Dispatched within 1–2 working days from Mumbai · Freight
+                    Sent in 1–2 working days from Mumbai · Delivery charge
                     confirmed on call
                   </span>
                 </p>
@@ -313,14 +313,14 @@ export function ProductDetail({
                 <li>
                   <LeafIcon aria-hidden="true" />
                   <span>
-                    <strong>Batch tested</strong>
+                    <strong>Tested every batch</strong>
                     <small>Same taste every batch</small>
                   </span>
                 </li>
                 <li>
                   <ShieldCheckIcon aria-hidden="true" />
                   <span>
-                    <strong>Honest label</strong>
+                    <strong>Clear label</strong>
                     <small>No artificial colour or fillers</small>
                   </span>
                 </li>
@@ -357,7 +357,7 @@ export function ProductDetail({
             </div>
             <div className="sec-aside">
               <p className="sec-sub">
-                Fast-moving picks that pair well with this product for your customers.
+                Fast-selling items that go well with this product for your customers.
               </p>
               <Link
                 href={`/collections/${product.collection}`}

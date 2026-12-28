@@ -32,24 +32,24 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "About Us — Wholesale Masala & Spice Supplier in Mumbai",
+  title: "About Us — Wholesale Masala Supplier in Mumbai",
   description:
-    "Meet Rasvira, a Mumbai-based wholesale masala supplier since 1998. Stone-ground spices, whole spices and signature blends in bulk for shops, restaurants, caterers and distributors across India.",
+    "Rasvira has been a wholesale masala supplier in Mumbai since 1998. We sell stone-ground spices, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
   keywords: [
     "about Rasvira",
     "Rasvira masale Mumbai",
     "wholesale masala supplier Mumbai",
     "bulk spice supplier India",
-    "stone-ground masala manufacturer",
+    "stone-ground masala maker",
     "spice wholesaler for restaurants",
     "masala distributor Mumbai",
-    "HORECA spice supplier",
+    "spice supplier for hotels and restaurants",
   ],
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Rasvira — Wholesale Masala & Spice Supplier in Mumbai",
+    title: "About Rasvira — Wholesale Masala Supplier in Mumbai",
     description:
-      "Since 1998, Rasvira has stone-ground masalas, whole spices and signature blends in bulk for shops, restaurants, caterers and distributors across India.",
+      "Since 1998, Rasvira has sold stone-ground masalas, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
     url: "/about",
     siteName: "Rasvira",
     locale: "en_IN",
@@ -59,15 +59,15 @@ export const metadata: Metadata = {
         url: "/images/about-hero.jpg",
         width: 1279,
         height: 853,
-        alt: "Rasvira Premium Classic Series spice range",
+        alt: "Rasvira spice packs",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Rasvira — Wholesale Masala & Spice Supplier in Mumbai",
+    title: "About Rasvira — Wholesale Masala Supplier in Mumbai",
     description:
-      "Stone-ground masalas, whole spices and signature blends in bulk from our Mumbai kitchen since 1998.",
+      "Masalas, whole spices and our own blends in bulk from our Mumbai kitchen since 1998.",
     images: ["/images/about-hero.jpg"],
   },
   robots: {
@@ -85,18 +85,18 @@ export const metadata: Metadata = {
 
 const BELIEFS = [
   {
-    title: "Freshness is a flavour.",
-    text: "A ground spice starts losing its voice the day it is milled. We buy small lots, grind every week and would rather sell out than let a pack sit on a shelf.",
+    title: "Freshness is taste.",
+    text: "Ground masala starts losing its smell and taste the day it is ground. We buy small lots, grind every week, and would rather sell out than keep old stock on the shelf.",
     Icon: LeafIcon,
   },
   {
-    title: "Every blend earns its name.",
-    text: "Whole spices came first. Every masala after that had to be tasted, re-balanced and approved by the family before it joined the rack.",
+    title: "Every blend has to be good.",
+    text: "We started with whole spices. Every masala we made after that was tasted, adjusted and approved by the family before we sold it.",
     Icon: StarAniseIcon,
   },
   {
-    title: "The family table is the standard.",
-    text: "We cook from the same packs you do. If a batch isn't good enough for Sunday lunch at Heritage Lane, it doesn't leave the building.",
+    title: "It must be good enough for our own table.",
+    text: "We cook from the same packs you buy. If a batch is not good enough for Sunday lunch at Heritage Lane, it does not leave our kitchen.",
     Icon: HeartIcon,
   },
 ];
@@ -114,9 +114,9 @@ export default async function AboutPage() {
         "@type": "AboutPage",
         "@id": `${SITE_URL}/about#page`,
         url: `${SITE_URL}/about`,
-        name: "About Rasvira — Wholesale Masala & Spice Supplier in Mumbai",
+        name: "About Rasvira — Wholesale Masala Supplier in Mumbai",
         description:
-          "Rasvira is a Mumbai-based wholesale masala supplier since 1998, delivering stone-ground spices, whole spices and signature blends in bulk to shops, restaurants, caterers and distributors across India.",
+          "Rasvira has been a wholesale masala supplier in Mumbai since 1998. We sell stone-ground spices, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
         isPartOf: {
           "@type": "WebSite",
           "@id": `${SITE_URL}/#website`,
@@ -137,7 +137,7 @@ export default async function AboutPage() {
           url: `${SITE_URL}/images/about-hero.jpg`,
           width: 1279,
           height: 853,
-          caption: "Rasvira Premium Classic Series spice range",
+          caption: "Rasvira spice packs",
         },
         breadcrumb: { "@id": `${SITE_URL}/about#breadcrumb` },
       },
@@ -183,33 +183,33 @@ export default async function AboutPage() {
               Our story · Since 1998
             </p>
             <h1 id="about-heading" className="about-hero-title">
-              Slow ground. <em>Deeply rooted.</em>
+              Ground slowly. <em>Since 1998.</em>
             </h1>
             <p className="about-hero-lede">
-              Rasvira began in 1998 with one stone chakki, a handwritten ledger
-              of thirteen spices and a simple conviction: everyday Indian food
-              deserves the same care as a Sunday feast.
+              Rasvira started in 1998 with one stone chakki, a handwritten list
+              of thirteen spices and one simple belief: everyday Indian food
+              should get the same care as a Sunday feast.
             </p>
             <p className="about-hero-text">
-              Twenty-five years later, we are still in the same Mumbai kitchen,
-              still roasting in small kadhais and still tasting every batch
-              before it earns its label.
+              Twenty-five years later, we are still in the same Mumbai kitchen.
+              We still roast in small kadhais and taste every batch before we
+              pack it.
             </p>
 
             <div className="about-hero-actions">
               <Link href="/collections/shop-all" className="btn btn-primary btn-lg">
-                See full range
+                See all products
                 <ArrowUpRight className="btn-icon arrow-icon" />
               </Link>
               <Link href="#journey" className="btn btn-outline btn-lg">
-                Walk through our years
+                See our journey
                 <ArrowRight className="btn-icon arrow-icon" />
               </Link>
             </div>
 
             <ul className="about-hero-chips" aria-label="Rasvira at a glance">
               <li>25+ years in Mumbai</li>
-              <li>Stone-ground in small batches</li>
+              <li>Ground on stone in small lots</li>
               <li>12,000+ kitchens served</li>
             </ul>
           </div>
@@ -218,7 +218,7 @@ export default async function AboutPage() {
             <div className="about-hero-frame">
               <Image
                 src="/images/about-hero.jpg"
-                alt="Rasvira Premium Classic Series range — sambhar powder, garam masala, chicken masala, mutton masala and ragi flour packs"
+                alt="Rasvira spice packs — sambhar powder, garam masala, chicken masala, mutton masala and ragi flour"
                 fill
                 priority
                 sizes="(max-width: 899px) 92vw, 44vw"
@@ -232,8 +232,8 @@ export default async function AboutPage() {
                 &ldquo;
               </span>
               <p>
-                Good masala cannot be rushed. You can smell the difference long
-                before you taste it.
+                Good masala takes time. You can smell the difference long before
+                you taste it.
               </p>
               <small>Nani Rasvira · Founder</small>
             </div>
@@ -273,20 +273,20 @@ export default async function AboutPage() {
               What&apos;s in a name
             </p>
             <h2 id="about-meaning-heading" className="section-title">
-              &ldquo;Ras&rdquo; is the first note. <em>&ldquo;Vira&rdquo; is the one who brings it.</em>
+              &ldquo;Ras&rdquo; is the first taste. <em>&ldquo;Vira&rdquo; is the one who brings it.</em>
             </h2>
             <p className="about-meaning-text">
-              In our family, <strong>ras</strong> means the essence of a dish —
-              the first note you taste, the juice, the flavour that makes you
-              close your eyes. <strong>Vira</strong> means hero, or bringer.
+              In our family, <strong>ras</strong> means the juice or first taste
+              of a dish — the flavour that makes you close your eyes.{" "}
+              <strong>Vira</strong> means hero, or the one who brings it.
             </p>
             <p className="about-meaning-text">
-              Put together, Rasvira is the one who brings the essence of flavour
-              to the table. That is the job Nani gave herself in 1998, and it is
-              the job every one of us has had ever since.
+              Put together, Rasvira means the one who brings that taste to the
+              table. Nani gave herself this job in 1998, and all of us have done
+              it since.
             </p>
             <Link href="/collections/shop-all" className="section-link">
-              Taste what we mean
+              Try our products
               <ArrowUpRight className="arrow-icon" />
             </Link>
           </div>
@@ -322,16 +322,16 @@ export default async function AboutPage() {
             <div>
               <p className="eyebrow">
                 <SparkleIcon className="eyebrow-icon" />
-                The journey so far
+                Our journey so far
               </p>
               <h2 id="journey-heading" className="section-title">
-                Twenty-five years, <em>ground slowly.</em>
+                Twenty-five years, <em>one step at a time.</em>
               </h2>
             </div>
             <div className="sec-aside">
               <p className="sec-sub">
-                From a single corner kitchen to a spice room that ships across
-                India — every chapter began with somebody asking for one more
+                From one small kitchen to a spice room that sends orders all
+                over India — each step started with someone asking for one more
                 spoon.
               </p>
               <span className="journey-hint">
@@ -377,7 +377,7 @@ export default async function AboutPage() {
             <div className="about-process-frame">
               <Image
                 src="https://i.pinimg.com/736x/f4/9f/50/f49f50310040b8216f02b6b80121346d.jpg"
-                alt="Whole spices being sorted and ground, from the mandi to the masala dabba"
+                alt="Whole spices being sorted and ground, from the mandi to your masala dabba"
                 fill
                 sizes="(max-width: 899px) 92vw, 42vw"
                 className="object-cover"
@@ -389,7 +389,7 @@ export default async function AboutPage() {
               </span>
               <span>
                 <strong>Never above 40°C</strong>
-                <small>Our chakki turns slow to keep oils intact</small>
+                <small>Our chakki turns slowly so the natural oils stay in</small>
               </span>
             </div>
             <span className="about-process-tag">The grinding room, Mumbai</span>
@@ -401,11 +401,11 @@ export default async function AboutPage() {
               From mandi to dabba
             </p>
             <h2 id="about-process-heading" className="section-title">
-              How a spice earns <em>its place.</em>
+              How a spice gets <em>to your kitchen.</em>
             </h2>
             <p className="section-sub">
-              Five careful steps stand between a whole spice and your masala
-              dabba. Nothing is outsourced and nothing is rushed.
+              There are five careful steps between a whole spice and your masala
+              dabba. We do everything ourselves and never rush.
             </p>
 
             <Accordion
@@ -438,13 +438,13 @@ export default async function AboutPage() {
                 Our promise
               </p>
               <h2 id="promise-heading" className="section-title">
-                What&apos;s inside is <em>what&apos;s on the label.</em>
+                What is inside is <em>what is on the label.</em>
               </h2>
             </div>
             <p className="about-promise-lede">
-              No added colour, no starch fillers, no anti-caking agents and no
-              mystery &ldquo;masala&rdquo; blends. Our single spices list one
-              ingredient, and our blends name every spice that goes in.
+              No added colour, no starch, no anti-caking powder and no secret
+              &ldquo;masala&rdquo; mixes. Our single spices list one ingredient,
+              and our blends name every spice in them.
             </p>
           </div>
 
@@ -472,8 +472,9 @@ export default async function AboutPage() {
           </div>
 
           <p className="about-promise-note">
-            <span aria-hidden="true" /> Batch code, grinding week and best-before
-            date are printed on every pack. Ask us about any of them.
+            <span aria-hidden="true" /> The batch number, grinding week and
+            best-before date are printed on every pack. Ask us if you want to
+            know more.
           </p>
         </div>
       </section>
@@ -494,11 +495,11 @@ export default async function AboutPage() {
               Questions, <em>answered.</em>
             </h2>
             <p className="section-sub">
-              Still curious about something? Our team reads every message and
-              replies within two working days.
+              Have a question? Our team reads every message and replies within
+              two working days.
             </p>
             <Link href="/contact" className="btn btn-outline about-faq-btn">
-              Ask us anything
+              Ask us a question
               <ArrowRight className="btn-icon arrow-icon" />
             </Link>
           </div>
@@ -530,8 +531,8 @@ export default async function AboutPage() {
             </h2>
             <p>
               Our dining room on Heritage Lane is open every day, and the
-              grinding room is just behind it. Book a table, plan a feast or ask
-              for a peek at the chakki.
+              grinding room is right behind it. Book a table, plan a party or
+              ask to see the chakki.
             </p>
             <div className="visit-actions">
               <Link href="/contact" className="btn btn-primary btn-lg">
@@ -539,7 +540,7 @@ export default async function AboutPage() {
                 <ArrowRight className="btn-icon arrow-icon" />
               </Link>
               <Link href="/collections/shop-all" className="btn btn-ghost-light btn-lg">
-                See full range
+                See all products
                 <ArrowUpRight className="btn-icon arrow-icon" />
               </Link>
             </div>
@@ -566,7 +567,7 @@ export default async function AboutPage() {
                   <strong>Open every day</strong>
                   {site.kitchenHours}
                   <br />
-                  Spice room care: {site.careHours}
+                  Spice room hours: {site.careHours}
                 </span>
               </li>
               <li>

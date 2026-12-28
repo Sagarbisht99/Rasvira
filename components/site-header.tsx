@@ -26,12 +26,12 @@ const NAV_LINKS = [
 ];
 
 const TICKER_ITEMS = [
-  "Wholesale masala supplier · Mumbai",
+  "Bulk masala supplier · Mumbai",
   "Bulk packs for shops, restaurants & distributors",
   "GST invoice on every order",
   "Fixed recipes · Same taste every batch",
-  "Pan-India dispatch from our Mumbai kitchen",
-  "Private label & custom pack sizes on request",
+  "We send across India from our Mumbai kitchen",
+  "Your own brand label & custom pack sizes on request",
 ];
 
 export function AnnouncementTicker() {
@@ -208,14 +208,14 @@ export function SiteHeader() {
                 aria-haspopup="true"
                 onClick={() => setShopOpen((open) => !open)}
               >
-                Catalogue
+                Products
                 <ChevronDownIcon className="nav-shop-chevron" aria-hidden="true" />
               </button>
 
               <div id="shop-menu" className="nav-shop-panel">
                 <div className="nav-shop-card">
                   <div className="nav-shop-list">
-                    <p className="nav-shop-kicker">Jump to a shelf</p>
+                    <p className="nav-shop-kicker">Shop by category</p>
                     {collections.map((collection) => (
                       <Link
                         key={collection.slug}
@@ -234,7 +234,7 @@ export function SiteHeader() {
                   </div>
 
                   <div className="nav-shop-aside">
-                    <p className="nav-shop-kicker">Fast-moving this week</p>
+                    <p className="nav-shop-kicker">Fast sellers this week</p>
                     {deal ? (
                       <Link
                         href={`/products/${deal.slug}`}
@@ -245,7 +245,7 @@ export function SiteHeader() {
                         <strong>{deal.name}</strong>
                         <small>{deal.short}</small>
                         <span className="nav-shop-feature-price">
-                          Bulk rates on enquiry
+                          Bulk prices on request
                         </span>
                       </Link>
                     ) : null}
@@ -254,7 +254,7 @@ export function SiteHeader() {
                       className="nav-shop-all"
                       onClick={() => setShopOpen(false)}
                     >
-                      See full range
+                      See all products
                       <ArrowUpRight aria-hidden="true" />
                     </Link>
                   </div>
@@ -284,7 +284,7 @@ export function SiteHeader() {
               className="btn btn-primary btn-sm header-cta"
               onClick={() => openEnquiry()}
             >
-              Get a Quote
+              Get Bulk Price
               <ArrowUpRight className="btn-icon arrow-icon" />
             </button>
 
@@ -328,7 +328,7 @@ export function SiteHeader() {
             <nav className="mobile-nav" aria-label="Mobile navigation">
               {[
                 HOME_LINK,
-                { id: "shop", label: "Full Catalogue", href: "/collections/shop-all" },
+                { id: "shop", label: "All Products", href: "/collections/shop-all" },
                 ...NAV_LINKS,
               ].map((link, index) => (
                 <Link
@@ -347,7 +347,7 @@ export function SiteHeader() {
             </nav>
 
             <div className="mobile-collections">
-              <p className="mobile-panel-kicker">Jump to a shelf</p>
+              <p className="mobile-panel-kicker">Shop by category</p>
               <div className="mobile-collection-grid">
                 {collections.map((collection) => (
                   <Link
@@ -371,7 +371,7 @@ export function SiteHeader() {
                   openEnquiry();
                 }}
               >
-                Get bulk quote
+                Get bulk price
                 <ArrowUpRight className="btn-icon" />
               </button>
               <a href={site.phoneHref} className="mobile-phone">
@@ -379,7 +379,7 @@ export function SiteHeader() {
                 {site.phoneDisplay}
               </a>
               <p className="mobile-panel-note">
-                Wholesale desk · {site.careHours}
+                Bulk team · {site.careHours}
               </p>
             </div>
           </div>

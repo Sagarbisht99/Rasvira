@@ -16,14 +16,14 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Get a Quote & Wholesale Desk",
+  title: "Contact Us — Get Bulk Price",
   description:
-    "Talk to Rasvira's wholesale desk in Mumbai — bulk pricing, HORECA supply, distributors, retail stockists, GST invoices and monthly orders.",
+    "Talk to Rasvira's wholesale team in Mumbai — bulk prices, supply for hotels and restaurants, distributors, shops, GST bills and monthly orders.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact Rasvira · We actually write back",
+    title: "Contact Rasvira · We always reply",
     description:
-      "Bulk pricing, distributor enquiries and our Mumbai wholesale desk.",
+      "Bulk prices, distributor enquiries and our Mumbai wholesale team.",
     images: [
       {
         url: "/images/story-kitchen.jpg",
@@ -50,24 +50,24 @@ export default async function ContactPage() {
           <div className="contact-hero-copy" data-reveal>
             <p className="eyebrow eyebrow-on-dark">
               <SparkleIcon className="eyebrow-icon" />
-              Wholesale desk · Mumbai kitchen
+              Wholesale team · Mumbai kitchen
             </p>
             <h1 id="contact-heading" className="contact-hero-title">
-              Let&apos;s talk bulk. <em>We write back.</em>
+              Let&apos;s talk bulk. <em>We reply to every message.</em>
             </h1>
             <p className="contact-hero-lede">
               Need bulk rates for your shop, restaurant or distribution
-              business? Tell us your products, monthly quantity and city — our
-              wholesale desk replies within one working day.
+              business? Tell us the products, monthly quantity and your city —
+              our wholesale team replies within one working day.
             </p>
 
             <div className="contact-hero-actions">
               <Link href="#write" className="btn btn-primary btn-lg">
-                Get a bulk quote
+                Get bulk price
                 <ArrowRight className="btn-icon arrow-icon" />
               </Link>
               <Link href="#desks" className="btn btn-ghost-light btn-lg">
-                Jump to a desk
+                See contact options
                 <SparkleIcon className="btn-icon" />
               </Link>
             </div>
@@ -80,7 +80,7 @@ export default async function ContactPage() {
 
           <div className="contact-hero-art" data-reveal>
             <div className="contact-hero-card">
-              <p className="contact-hero-card-kicker">Reach us directly</p>
+              <p className="contact-hero-card-kicker">Contact us directly</p>
               <ul className="contact-hero-card-list">
                 <li>
                   <a
@@ -116,7 +116,7 @@ export default async function ContactPage() {
                       <PhoneIcon />
                     </span>
                     <span>
-                      <small>Wholesale desk</small>
+                      <small>Wholesale team</small>
                       <strong>{site.phoneDisplay}</strong>
                       <em>{site.careHours}</em>
                     </span>

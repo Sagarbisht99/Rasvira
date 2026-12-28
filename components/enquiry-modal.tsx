@@ -19,7 +19,7 @@ function validate(values: EnquiryValues): EnquiryErrors {
   const digits = values.phone.replace(/\D/g, "");
   const phone = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
   if (!PHONE_PATTERN.test(phone)) errors.phone = "Please enter a valid 10-digit mobile number.";
-  if (values.message.trim().length < 5) errors.message = "Please add a short message (at least 5 characters).";
+  if (values.message.trim().length < 5) errors.message = "Please write a short message (at least 5 characters).";
   return errors;
 }
 
@@ -80,14 +80,14 @@ function EnquiryDialog({ closeEnquiry }: { closeEnquiry: () => void }) {
           const serverFirst = (Object.keys(data.fieldErrors) as (keyof EnquiryValues)[])[0];
           if (serverFirst) formRef.current?.querySelector<HTMLElement>(`[name="${serverFirst}"]`)?.focus();
         }
-        setSubmitError(data?.error || "We couldn't send your enquiry just now. Please try again, or WhatsApp us directly.");
+        setSubmitError(data?.error || "We could not send your message right now. Please try again, or WhatsApp us directly.");
         setStatus("idle");
         return;
       }
       setReference(data.reference);
       setStatus("success");
     } catch {
-      setSubmitError("Couldn't reach the server. Check your connection and try again, or WhatsApp us directly.");
+      setSubmitError("Could not connect. Check your internet and try again, or WhatsApp us directly.");
       setStatus("idle");
     }
   };
@@ -98,15 +98,15 @@ function EnquiryDialog({ closeEnquiry }: { closeEnquiry: () => void }) {
     <div className="enquiry-layer">
       <div className="enquiry-backdrop" onClick={closeEnquiry} aria-hidden="true" />
       <div className="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
-        <button type="button" className="icon-button enquiry-close" onClick={closeEnquiry} aria-label="Close enquiry form">
+        <button type="button" className="icon-button enquiry-close" onClick={closeEnquiry} aria-label="Close message form">
           <CloseIcon />
         </button>
 
         <header className="enquiry-head">
-          <p className="eyebrow"><SparkleIcon className="eyebrow-icon" />Get a quote</p>
-          <h2 id="enquiry-title">{status === "success" ? <>Enquiry <em>received.</em></> : <>Tell us what <em>you need.</em></>}</h2>
+          <p className="eyebrow"><SparkleIcon className="eyebrow-icon" />Ask for price</p>
+          <h2 id="enquiry-title">{status === "success" ? <>Message <em>received.</em></> : <>Tell us what <em>you need.</em></>}</h2>
           {status === "success" ? (
-            <p>Thank you for reaching out. Our team will contact you soon.</p>
+            <p>Thank you for writing to us. Our team will contact you soon.</p>
           ) : (
             <p>Share your details and our team will get back to you within one working day.</p>
           )}
@@ -116,7 +116,7 @@ function EnquiryDialog({ closeEnquiry }: { closeEnquiry: () => void }) {
           <div className="enquiry-success" role="status">
             <span className="enquiry-success-icon" aria-hidden="true"><CheckIcon /></span>
             <h3>Thank you, {firstName}.</h3>
-            <p>We&apos;ve received your enquiry. Our team will call or email you shortly.</p>
+            <p>We have your message. Our team will call or email you soon.</p>
             <div className="enquiry-success-card">
               <span><small>Reference</small><strong>{reference}</strong></span>
               <span><small>Need us sooner?</small><a href={site.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp {site.phoneDisplay}</a></span>
@@ -146,7 +146,7 @@ function EnquiryDialog({ closeEnquiry }: { closeEnquiry: () => void }) {
 
               <div className="enquiry-field enquiry-field-wide">
                 <label htmlFor="enquiry-message">Message <span aria-hidden="true">*</span></label>
-                <textarea id="enquiry-message" name="message" rows={4} placeholder="Tell us about your requirement..." value={values.message} onChange={(e) => setField("message", e.target.value)} className={`enquiry-input enquiry-textarea ${errors.message ? "has-error" : ""}`} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "enquiry-message-error" : undefined} />
+                <textarea id="enquiry-message" name="message" rows={4} placeholder="Tell us what you need..." value={values.message} onChange={(e) => setField("message", e.target.value)} className={`enquiry-input enquiry-textarea ${errors.message ? "has-error" : ""}`} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "enquiry-message-error" : undefined} />
                 {errors.message ? <p id="enquiry-message-error" className="enquiry-error">{errors.message}</p> : null}
               </div>
             </div>
@@ -154,13 +154,13 @@ function EnquiryDialog({ closeEnquiry }: { closeEnquiry: () => void }) {
             {submitError ? <p className="enquiry-error enquiry-submit-error" role="alert">{submitError}</p> : null}
 
             <div className="enquiry-form-foot">
-              <p className="enquiry-form-note">We&apos;ll only use your details to reply to this enquiry.</p>
+              <p className="enquiry-form-note">We&apos;ll only use your details to reply to this message.</p>
               <div className="enquiry-form-actions">
                 <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-lg">
                   <WhatsappIcon className="btn-icon" /> WhatsApp instead
                 </a>
                 <button type="submit" className="btn btn-primary btn-lg" disabled={status === "sending"}>
-                  {status === "sending" ? "Sending…" : "Send enquiry"} <ArrowRight className="btn-icon arrow-icon" />
+                  {status === "sending" ? "Sending…" : "Send message"} <ArrowRight className="btn-icon arrow-icon" />
                 </button>
               </div>
             </div>

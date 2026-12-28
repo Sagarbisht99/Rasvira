@@ -33,7 +33,7 @@ export function MythCards() {
                   onClick={() => toggle(index)}
                   tabIndex={isFlipped ? -1 : 0}
                 >
-                  Reveal the truth
+                  See the truth
                   <RepeatIcon aria-hidden="true" />
                 </button>
               </div>
@@ -60,7 +60,7 @@ export function MythCards() {
                     onClick={() => toggle(index)}
                     tabIndex={isFlipped ? 0 : -1}
                   >
-                    Flip back
+                    Back
                   </button>
                 </div>
               </div>

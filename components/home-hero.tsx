@@ -34,20 +34,20 @@ const SLIDES: Slide[] = [
     eyebrow: "Masala supplier · Mumbai · Since 1998",
     title: "Masala in bulk.",
     titleEm: "Made to sell.",
-    lede: "We supply fresh stone-ground masalas to shopkeepers, restaurants, caterers and distributors across India. One fixed recipe, a fair bulk price and stock that reaches you on time.",
-    primary: { label: "Get a bulk quote", href: "/contact#write" },
+    lede: "We sell fresh ground masalas in bulk to shops, restaurants, caterers and distributors across India. One fixed recipe, a fair bulk price and stock that reaches you on time.",
+    primary: { label: "Get bulk price", href: "/contact#write" },
     secondary: { label: "See all products", href: "/collections/shop-all" },
     productId: "garam-masala",
-    badge: "Wholesale only · Since 1998",
+    badge: "Bulk supply only · Since 1998",
   },
   {
     id: "buy-kilo",
     eyebrow: "For shops, restaurants & distributors",
     title: "Buy by the kilo.",
-    titleEm: "Sell with confidence.",
-    lede: "Whole spices, masalas, blends and seasonings — all made in our Mumbai kitchen and packed for your business. No retail counter. Only wholesale.",
-    primary: { label: "Request bulk price", href: "/contact#write" },
-    secondary: { label: "See the shelves", href: "/collections/whole-spices" },
+    titleEm: "Sell with trust.",
+    lede: "Whole spices, masalas, mixes and seasonings — all made in our Mumbai kitchen and packed for your shop. We sell only in bulk.",
+    primary: { label: "Ask for bulk price", href: "/contact#write" },
+    secondary: { label: "See whole spices", href: "/collections/whole-spices" },
     productId: "kashmiri-chilli-powder",
     badge: "Bulk packs for business",
   },
@@ -56,22 +56,22 @@ const SLIDES: Slide[] = [
     eyebrow: "Restaurants, cloud kitchens & caterers",
     title: "One spoon.",
     titleEm: "Same taste every time.",
-    lede: "Your customers come back for the same taste. Our fixed recipes and weekly grinding keep every batch consistent — so your dal, biryani and curries never change.",
-    primary: { label: "Talk to bulk desk", href: "/contact#write" },
+    lede: "Your customers come back for the same taste. We use fixed recipes and grind fresh every week, so every batch tastes the same. Your dal, biryani and curries never change.",
+    primary: { label: "Talk to our bulk team", href: "/contact#write" },
     secondary: { label: "See ready-to-cook", href: "/collections/ready-to-cook" },
     productId: "paneer-shahi-korma-mix",
-    badge: "Fixed recipe · Batch tested",
+    badge: "Fixed recipe · Tested every batch",
   },
   {
     id: "good-margin",
     eyebrow: "Kirana stores & distributors",
-    title: "Good margin.",
-    titleEm: "Fast-moving stock.",
-    lede: "Stock the masalas your customers already buy every week. Clear bulk pricing, GST invoice and regular supply from Mumbai — so your shelves stay full.",
+    title: "Good profit.",
+    titleEm: "Fast-selling stock.",
+    lede: "Stock the masalas your customers buy every week. Clear bulk prices, GST invoice and regular supply from Mumbai — so your shop never runs out.",
     primary: { label: "Become a distributor", href: "/contact#write" },
-    secondary: { label: "See signature blends", href: "/collections/signature-blends" },
+    secondary: { label: "See our masala mixes", href: "/collections/signature-blends" },
     productId: "shahi-biryani-masala",
-    badge: "GST invoice · Pan-India supply",
+    badge: "GST invoice · Supply across India",
   },
 ];
 
@@ -157,7 +157,7 @@ export function HomeHero({ products }: { products: Product[] }) {
             <div className="home-hero-showcase">
               <Image
                 src="/images/hero-product-range.png"
-                alt="The Rasvira range — whole cumin, turmeric powder, poha, shahi biryani masala, paneer tikka mix and marinade packs"
+                alt="The Rasvira range — jeera, haldi powder, poha, shahi biryani masala, paneer tikka mix and marinade packs"
                 width={1080}
                 height={608}
                 priority
@@ -175,7 +175,7 @@ export function HomeHero({ products }: { products: Product[] }) {
                 <Link
                   href={`/products/${product.slug}`}
                   className="home-hero-spot-thumb"
-                  aria-label={`View ${product.name}`}
+                  aria-label={`See ${product.name}`}
                 >
                   <Image
                     src={product.image}
@@ -196,13 +196,13 @@ export function HomeHero({ products }: { products: Product[] }) {
                     {product.name}
                   </Link>
                   <span className="home-hero-spot-price">
-                    <strong>Bulk rate</strong>
-                    <small>on enquiry · {product.weight}</small>
+                    <strong>Bulk price</strong>
+                    <small>on request · {product.weight}</small>
                   </span>
                 </div>
                 <EnquiryButton
                   productName={product.name}
-                  label="Enquiry"
+                  label="Ask for price"
                   className="home-hero-spot-add"
                 />
               </div>

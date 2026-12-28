@@ -41,7 +41,7 @@ export async function generateMetadata({
   const isShopAll = slug === SHOP_ALL.slug;
   const collections = isShopAll ? [] : await getCollections();
   const collection = isShopAll ? null : findCollection(collections, slug);
-  if (!isShopAll && !collection) return { title: "Collection not found" };
+  if (!isShopAll && !collection) return { title: "Page not found" };
   const page = collection ?? SHOP_ALL;
 
   return {
@@ -86,10 +86,10 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
             className="coll-hero-crumbs"
             items={
               isShopAll
-                ? [{ label: "Home", href: "/" }, { label: "Full range" }]
+                ? [{ label: "Home", href: "/" }, { label: "All products" }]
                 : [
                     { label: "Home", href: "/" },
-                    { label: "Range", href: "/collections/shop-all" },
+                    { label: "Products", href: "/collections/shop-all" },
                     { label: page.title },
                   ]
             }
@@ -99,7 +99,7 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
             <div className="coll-hero-copy" data-reveal>
               <p className="eyebrow">
                 <SparkleIcon className="eyebrow-icon" />
-                {isShopAll ? "The full wholesale range" : `Wholesale range · Shelf ${page.index}`}
+                {isShopAll ? "All wholesale products" : `Wholesale range · Group ${page.index}`}
               </p>
               <h1 id="coll-heading" className="coll-hero-title">
                 {firstWord} {restTitle ? <em>{restTitle}</em> : null}
@@ -118,11 +118,11 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
                 </li>
                 <li>
                   <CheckIcon aria-hidden="true" />
-                  Bulk rates on enquiry
+                  Bulk rates on request
                 </li>
                 <li>
                   <CheckIcon aria-hidden="true" />
-                  GST invoice · Pan-India dispatch
+                  GST bill · Delivery all over India
                 </li>
               </ul>
             </div>
@@ -166,14 +166,15 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
             <div className="shelf-help-copy">
               <p className="eyebrow">
                 <SparkleIcon className="eyebrow-icon" />
-                A little guidance
+                Need some help?
               </p>
               <h2 id="shelf-help-heading">
-                Need help choosing stock? <em>Talk to our bulk desk.</em>
+                Need help choosing products? <em>Talk to our bulk team.</em>
               </h2>
               <p>
                 Learn what each spice does, see dish ideas for your menu, or
-                talk to our bulk desk for rates, MOQ and monthly supply.
+                talk to our bulk team for rates, minimum order quantity and
+                monthly supply.
               </p>
             </div>
             <div className="shelf-help-links">
@@ -182,7 +183,7 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
                   <BookOpenIcon />
                 </span>
                 <span>
-                  <strong>Spice school</strong>
+                  <strong>Spice lessons</strong>
                   <small>Short guides from our kitchen</small>
                 </span>
                 <ArrowUpRight aria-hidden="true" />
@@ -192,8 +193,8 @@ export default async function CollectionPage({ params }: CollectionRouteProps) {
                   <TruckIcon />
                 </span>
                 <span>
-                  <strong>Bulk pricing &amp; quotes</strong>
-                  <small>MOQ, GST and monthly supply</small>
+                  <strong>Bulk prices &amp; order details</strong>
+                  <small>Minimum order, GST and monthly supply</small>
                 </span>
                 <ArrowUpRight aria-hidden="true" />
               </Link>

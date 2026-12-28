@@ -43,11 +43,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${site.name} — Wholesale Masalas, Spices & Blends in Bulk | Mumbai`,
+      default: `${site.name} — Wholesale Masala Supplier in Mumbai`,
       template: `%s | ${site.name}`,
     },
     description:
-      `${site.name} is a wholesale masala supplier in Mumbai. We supply stone-ground masalas, whole spices, blends, pastes and seasonings in bulk to shops, restaurants, caterers and distributors across India.`,
+      `Buy masala, whole spices, blends and seasonings in bulk from ${site.name} in Mumbai. We supply shops, restaurants, caterers and distributors across India.`,
     applicationName: site.name,
     keywords: [
       site.name,
@@ -58,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "bulk spices for restaurants",
       "masala distributor",
       "kirana wholesale masala",
-      "HORECA spice supplier",
+      "spice supplier for hotels and restaurants",
       "private label masala",
       "buy spices in bulk India",
     ],
@@ -68,7 +68,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       title: `${site.name} — Wholesale Masala Supplier in Mumbai`,
       description:
-        "Stone-ground masalas, whole spices, blends and seasonings in bulk for shops, restaurants, caterers and distributors across India.",
+        "Masalas, whole spices, blends and seasonings in bulk for shops, restaurants, caterers and distributors across India.",
       url: SITE_URL,
       type: "website",
       siteName: site.name,
@@ -79,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: `${site.name} — Wholesale Masala Supplier in Mumbai`,
       description:
-        "Bulk masalas, whole spices and blends supplied from Mumbai to businesses across India.",
+        "Bulk masalas, whole spices and blends from Mumbai for businesses across India.",
       images: ["/images/hero-thali.jpg"],
     },
     robots: {

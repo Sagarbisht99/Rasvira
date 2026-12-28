@@ -11,7 +11,7 @@ type EnquiryButtonProps = {
 
 export function EnquiryButton({
   productName,
-  label = "Enquiry",
+  label = "Ask for price",
   className = "btn btn-primary",
 }: EnquiryButtonProps) {
   const { openEnquiry } = useEnquiry();

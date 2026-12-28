@@ -168,7 +168,7 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
 
         <div className="journal-tools">
           <label className="search-field journal-search">
-            <span className="sr-only">Search the journal</span>
+            <span className="sr-only">Search the blog</span>
             <SearchIcon className="search-field-icon" aria-hidden="true" />
             <input
               type="search"
@@ -235,7 +235,7 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
         </p>
         {hasFilters ? (
           <button type="button" className="browser-reset" onClick={resetFilters}>
-            Reset filters
+            Clear filters
             <CloseIcon aria-hidden="true" />
           </button>
         ) : null}
@@ -301,7 +301,7 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
                       href={`/journal/${article.slug}`}
                       className="section-link journal-link"
                     >
-                      Read the story
+                      Read more
                       <ArrowUpRight className="arrow-icon" />
                     </Link>
                   </div>
@@ -325,12 +325,12 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
           <h3>
             {savedOnly
               ? "Nothing saved yet."
-              : "No stories match those filters."}
+              : "No stories match these filters."}
           </h3>
           <p>
             {savedOnly
-              ? "Tap the bookmark on any story to keep it here for later — a little like folding the corner of a page."
-              : "Try a different word or category, or browse everything the kitchen has written."}
+              ? "Tap the bookmark on any story to save it here for later. It works like folding the corner of a page."
+              : "Try another word or category, or read all our stories."}
           </p>
           <div className="browser-empty-actions">
             <button type="button" className="btn btn-primary" onClick={resetFilters}>

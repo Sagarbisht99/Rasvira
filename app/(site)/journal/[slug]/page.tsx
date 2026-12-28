@@ -101,7 +101,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
             className="article-crumbs"
             items={[
               { label: "Home", href: "/" },
-              { label: "The Journal", href: "/journal" },
+              { label: "Journal", href: "/journal" },
               { label: article.title },
             ]}
           />
@@ -178,7 +178,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                         <LightbulbIcon />
                       </span>
                       <p>
-                        <strong>A little tip.</strong> {section.tip}
+                        <strong>Quick tip.</strong> {section.tip}
                       </p>
                     </aside>
                   ) : null}
@@ -189,14 +189,14 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                 const id = /(?:v=|youtu\.be\/)([\w-]{11})/.exec(article.videoUrl || "")?.[1];
                 return id ? (
                   <div className="article-video">
-                    <iframe src={`https://www.youtube.com/embed/${id}`} title="Article video" allowFullScreen />
+                    <iframe src={`https://www.youtube.com/embed/${id}`} title="Story video" allowFullScreen />
                   </div>
                 ) : null;
               })() : null}
 
               {article.visitUrl ? (
                 <a href={article.visitUrl} target="_blank" rel="noopener noreferrer" className="article-visit-link">
-                  Visit link <ArrowUpRight aria-hidden="true" />
+                  Visit website <ArrowUpRight aria-hidden="true" />
                 </a>
               ) : null}
 
@@ -256,7 +256,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                   <Logo tone="dark" />
                   <p>
                     Written by the Rasvira Kitchen — the people who grind,
-                    roast and taste every small batch on Heritage Lane, Mumbai.
+                    roast and taste every small batch in Mumbai.
                   </p>
                   <Link href="/about" className="section-link">
                     Read our story
@@ -334,17 +334,17 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                   ))}
                 </div>
                 <Link href="/collections/shop-all" className="side-link">
-                  See full range
+                  See all products
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
               </div>
 
               <div className="side-card side-card-dark">
-                <span className="side-card-kicker">Bulk &amp; wholesale</span>
+                <span className="side-card-kicker">Bulk orders</span>
                 <h2>Need it for your kitchen?</h2>
                 <p>
-                  Talk to our bulk desk for rates, MOQ and monthly supply —
-                  delivered from Mumbai to your door.
+                  Talk to our bulk team for rates, minimum order and monthly
+                  supply — delivered from Mumbai to your door.
                 </p>
                 <Link href="/contact" className="btn btn-primary btn-sm">
                   Talk to us
@@ -430,7 +430,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                               height={40}
                             />
                             <span>
-                              <small>Pairs with</small>
+                              <small>Goes well with</small>
                               {product.name}
                             </span>
                           </Link>
@@ -461,11 +461,11 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
               </p>
               <div className="journal-cta-actions">
                 <Link href="/collections/shop-all" className="btn btn-primary btn-lg">
-                  See full range
+                  See all products
                   <ArrowRight className="btn-icon arrow-icon" />
                 </Link>
                 <Link href="/contact" className="btn btn-ghost-light btn-lg">
-                  Write to us
+                  Send us a message
                 </Link>
               </div>
             </div>

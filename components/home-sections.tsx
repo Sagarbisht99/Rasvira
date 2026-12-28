@@ -46,7 +46,7 @@ const SHELF_THEMES: Record<
     band: "#ffd9bd",
     border: "#8a2d05",
     shadow: "#8a2d05",
-    label: "Blended Masalas",
+    label: "Masala Mixes",
   },
   "ready-to-cook": {
     bg: "#6fd6a8",
@@ -87,10 +87,10 @@ export async function CollectionsGrid() {
       <div className="container-r">
         <div className="shelf-head" data-reveal>
           <h2 id="home-colls-heading" className="shelf-title">
-            Jump to a shelf
+            Shop by category
           </h2>
           <Link href="/collections/shop-all" className="shelf-see-all">
-            View products
+            See all products
             <ArrowRight aria-hidden="true" />
           </Link>
         </div>
@@ -128,7 +128,7 @@ export async function CollectionsGrid() {
                     {theme?.label ?? collection.title}
                   </span>
                   <span className="shelf-view-cat">
-                    View category
+                    See products
                     <ArrowUpRight aria-hidden="true" />
                   </span>
                 </span>
@@ -158,7 +158,7 @@ export async function Bestsellers() {
       <Link
         href={`/products/${product.slug}`}
         className="shelf-media"
-        aria-label={`View ${product.name}`}
+        aria-label={`See ${product.name}`}
       >
         <Image
           src={product.image}
@@ -176,7 +176,7 @@ export async function Bestsellers() {
       </div>
       <EnquiryButton
         productName={product.name}
-        label="Enquiry"
+        label="Ask for price"
         className="shelf-enquiry-btn"
       />
     </article>
@@ -187,7 +187,7 @@ export async function Bestsellers() {
       <div className="container-r">
         <div className="shelf-head" data-reveal>
           <h2 id="home-bests-heading" className="shelf-title">
-            The ones that sell out first.
+            Best sellers.
           </h2>
         </div>
 
@@ -196,7 +196,7 @@ export async function Bestsellers() {
         </div>
         <div className="shelf-foot" data-reveal>
           <Link href="/collections/shop-all" className="btn btn-outline">
-            View products
+            See all products
             <ArrowRight className="btn-icon arrow-icon" />
           </Link>
         </div>
@@ -221,10 +221,10 @@ export function ReviewsMarquee() {
           <div>
             <p className="eyebrow">
               <SparkleIcon className="eyebrow-icon" />
-              Notes from our wholesale buyers
+              What our bulk buyers say
             </p>
             <h2 id="reviews-heading" className="section-title">
-              Straight from <em>the shop floor.</em>
+              Straight from <em>the shops.</em>
             </h2>
           </div>
 
@@ -302,19 +302,19 @@ export async function JournalGuides() {
           <div>
             <p className="eyebrow">
               <SparkleIcon className="eyebrow-icon" />
-              The Rasvira Journal
+              The Rasvira Blog
             </p>
             <h2 id="guides-heading" className="journal-teasers-title">
-              From the <em>journal.</em>
+              From our <em>blog.</em>
             </h2>
           </div>
           <div className="journal-teasers-aside">
             <p>
-              Spice guides, honest recipes and small kitchen wisdom from the
+              Spice tips, simple recipes and small kitchen ideas from the
               people who grind, roast and taste every batch.
             </p>
             <Link href="/journal" className="section-link">
-              See all lessons
+              See all posts
               <ArrowUpRight className="arrow-icon" />
             </Link>
           </div>
@@ -365,7 +365,7 @@ export async function JournalGuides() {
                   href={`/journal/${article.slug}`}
                   className="journal-teaser-link"
                 >
-                  Read story
+                  Read more
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </div>

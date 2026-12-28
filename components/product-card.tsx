@@ -22,7 +22,7 @@ export function ProductCard({ product, index = 0, compact }: ProductCardProps) {
       <Link
         href={`/products/${product.slug}`}
         className="prod-media"
-        aria-label={`View ${product.name}`}
+        aria-label={`See ${product.name}`}
       >
         <Image
           src={product.image}
@@ -46,12 +46,12 @@ export function ProductCard({ product, index = 0, compact }: ProductCardProps) {
 
         <div className="prod-foot">
           <p className="prod-price">
-            {product.price ? <strong>{formatPrice(product.price)}</strong> : <span className="prod-price-enquiry">Bulk rate on enquiry</span>}
+            {product.price ? <strong>{formatPrice(product.price)}</strong> : <span className="prod-price-enquiry">Bulk price on request</span>}
             {product.mrp ? <s>{formatPrice(product.mrp)}</s> : null}
           </p>
           <EnquiryButton
             productName={product.name}
-            label="Enquiry"
+            label="Ask for price"
             className="prod-add"
           />
         </div>

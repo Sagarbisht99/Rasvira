@@ -19,18 +19,17 @@ export function SiteNotFound() {
         <div className="notfound-copy" data-reveal>
           <p className="eyebrow">
             <SparkleIcon className="eyebrow-icon" />
-            Error 404 · Page not on the shelf
+            Error 404 · Page not found
           </p>
           <p className="notfound-code" aria-hidden="true">
             404
           </p>
           <h1 id="notfound-heading" className="notfound-title">
-            This shelf is <em>empty.</em>
+            This page is <em>missing.</em>
           </h1>
           <p className="notfound-lede">
             The page you were looking for has moved, been renamed, or never
-            made it out of the kitchen. Let&apos;s get you back to something
-            fragrant.
+            left the kitchen. Let&apos;s take you back to our products.
           </p>
 
           <div className="notfound-actions">
@@ -39,7 +38,7 @@ export function SiteNotFound() {
               <ArrowRight className="btn-icon arrow-icon" />
             </Link>
             <Link href="/collections/shop-all" className="btn btn-outline btn-lg">
-              See full range
+              See all products
               <BagIcon className="btn-icon" />
             </Link>
           </div>
@@ -50,8 +49,8 @@ export function SiteNotFound() {
                 <BagIcon />
               </span>
               <span>
-                <strong>The full wholesale range</strong>
-                <small>Whole spices, masalas, blends &amp; more</small>
+                <strong>All our bulk products</strong>
+                <small>Whole spices, masalas, mixes &amp; more</small>
               </span>
               <ArrowRight aria-hidden="true" />
             </Link>
@@ -60,8 +59,8 @@ export function SiteNotFound() {
                 <BookOpenIcon />
               </span>
               <span>
-                <strong>The Rasvira Journal</strong>
-                <small>Spice guides, recipes &amp; kitchen wisdom</small>
+                <strong>The Rasvira Blog</strong>
+                <small>Spice tips, recipes &amp; kitchen ideas</small>
               </span>
               <ArrowRight aria-hidden="true" />
             </Link>
@@ -73,7 +72,7 @@ export function SiteNotFound() {
           <div className="notfound-frame">
             <Image
               src="/images/spice-ground.jpg"
-              alt="Spoons of colourful stone-ground Indian spices beside whole coriander seeds"
+              alt="Spoons of colourful ground Indian spices next to whole coriander seeds"
               fill
               priority
               sizes="(max-width: 899px) 90vw, 40vw"
@@ -82,7 +81,7 @@ export function SiteNotFound() {
             <div className="notfound-frame-shade" aria-hidden="true" />
             <span className="notfound-stamp">
               <SparkleIcon aria-hidden="true" />
-              Wrong turn. Right kitchen.
+              Wrong page. Right place.
             </span>
           </div>
           <LeafSprig className="notfound-sprig" />

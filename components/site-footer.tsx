@@ -25,12 +25,12 @@ const FOOTER_EXPLORE = [
 ];
 
 const FOOTER_HELP = [
-  { label: "Bulk pricing & MOQ", href: "/contact#faq" },
+  { label: "Bulk prices & minimum order", href: "/contact#faq" },
   { label: "GST & delivery", href: "/contact#faq" },
-  { label: "Distributor enquiry", href: "/contact#write" },
-  { label: "Bulk & HORECA", href: "/contact#desks" },
-  { label: "Stock Rasvira", href: "/contact#desks" },
-  { label: "FAQs", href: "/contact#faq" },
+  { label: "Become a distributor", href: "/contact#write" },
+  { label: "Bulk & restaurant supply", href: "/contact#desks" },
+  { label: "Sell Rasvira", href: "/contact#desks" },
+  { label: "Common questions", href: "/contact#faq" },
 ];
 
 const FOOTER_LEGAL = [
@@ -73,7 +73,7 @@ export function SiteFooter() {
               <em>Made to sell.</em>
             </h2>
             <p className="footer-intro-text">
-              We supply whole spices, stone-ground masalas, blends and
+              We supply whole spices, fresh ground masalas, mixes and
               seasonings in bulk to shops, restaurants, caterers and
               distributors across India — from our Mumbai kitchen since 1998.
             </p>
@@ -82,9 +82,9 @@ export function SiteFooter() {
           <div className="footer-news" data-reveal>
             <p className="eyebrow eyebrow-on-dark">
               <SparkleIcon className="eyebrow-icon" />
-              Wholesale updates
+              Bulk supply updates
             </p>
-            <h3>Bulk rates. Fresh stock. No spam.</h3>
+            <h3>Bulk prices. Fresh stock. No spam.</h3>
             <p className="footer-news-text">
               Share your email and we&apos;ll send our latest bulk price list,
               new stock and pack sizes for your business. No spam, ever.
@@ -143,10 +143,10 @@ export function SiteFooter() {
 
         <div className="footer-links-grid">
           <div className="footer-col">
-            <h4>Range</h4>
+            <h4>Products</h4>
             <ul>
               <li>
-                <Link href="/collections/shop-all">Full product range</Link>
+                <Link href="/collections/shop-all">All products</Link>
               </li>
               {collections.map((collection) => (
                 <li key={collection.slug}>
@@ -207,7 +207,7 @@ export function SiteFooter() {
                 <span>
                   {site.kitchenHours}
                   <br />
-                  Care: {site.careHours}
+                  Order help: {site.careHours}
                 </span>
               </li>
               <li>
@@ -230,15 +230,15 @@ export function SiteFooter() {
         </div>
 
         <p className="footer-disclaimer">
-          <strong>Disclaimer:</strong> Product images and packaging are for
-          representation only. Wholesale pricing, pack sizes and availability
-          are confirmed on enquiry. Information on this website is general and
-          is not medical or nutritional advice.
+          <strong>Disclaimer:</strong> Product photos and packaging are only
+          for display. Bulk prices, pack sizes and stock are confirmed when you
+          ask us. Information on this website is general and is not medical or
+          health advice.
         </p>
 
         <div className="footer-bottom">
           <p>
-            © 2026 Rasvira Foods. Wholesale spice supplier, Mumbai.
+            © 2026 Rasvira Foods. Bulk spice supplier, Mumbai.
           </p>
           <p className="footer-bottom-right">
             <span className="footer-bottom-dot" aria-hidden="true" />

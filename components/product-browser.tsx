@@ -22,7 +22,7 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "featured", label: "Featured" },
   { value: "price-asc", label: "Price: low to high" },
   { value: "price-desc", label: "Price: high to low" },
-  { value: "rating", label: "Top rated" },
+  { value: "rating", label: "Best rated" },
   { value: "az", label: "Name: A to Z" },
 ];
 
@@ -147,7 +147,7 @@ export function ProductBrowser({
     <div ref={catalogueRef} className="browser" id="catalogue">
       <div className="browser-bar">
         {isShopAll ? (
-          <div className="chips" role="group" aria-label="Filter by shelf">
+          <div className="chips" role="group" aria-label="Filter by category">
             <button
               type="button"
               className={`chip ${collectionFilter === "all" ? "is-active" : ""}`}
@@ -177,7 +177,7 @@ export function ProductBrowser({
             })}
           </div>
         ) : (
-          <div className="chips" role="group" aria-label="Browse other shelves">
+          <div className="chips" role="group" aria-label="Browse other categories">
             <Link href="/collections/shop-all" className="chip">
               Everything
               <span className="chip-count">{products.length}</span>
@@ -211,7 +211,7 @@ export function ProductBrowser({
               type="search"
               value={query}
               onChange={(event) => handleQueryChange(event.target.value)}
-              placeholder="Search masalas, blends, whole spices…"
+              placeholder="Search masalas, mixes, whole spices…"
               autoComplete="off"
             />
             {query ? (
@@ -277,7 +277,7 @@ export function ProductBrowser({
         </p>
         {hasActiveFilters ? (
           <button type="button" className="browser-reset" onClick={resetAll}>
-            Reset filters
+            Clear filters
             <CloseIcon aria-hidden="true" />
           </button>
         ) : null}
@@ -305,13 +305,13 @@ export function ProductBrowser({
           </span>
           <h3>
             {query.trim()
-              ? `Nothing on this shelf matches “${query.trim()}”.`
-              : "Nothing on this shelf yet."}
+              ? `Nothing here matches “${query.trim()}”.`
+              : "Nothing here yet."}
           </h3>
           <p>
             {query.trim()
-              ? "Try a shorter word — like “jeera”, “chai” or “chilli” — or browse the full rack."
-              : "New packs are being added to this shelf. Browse the full range for everything we grind and blend."}
+              ? "Try a shorter word — like “jeera”, “chai” or “chilli” — or see all products."
+              : "New packs are being added here. See all products for everything we grind and mix."}
           </p>
           <div className="browser-empty-actions">
             {hasActiveFilters ? (
@@ -321,7 +321,7 @@ export function ProductBrowser({
             ) : null}
             {!isShopAll ? (
               <Link href="/collections/shop-all" className="btn btn-outline">
-                See full range
+                See all products
                 <ArrowUpRight className="btn-icon arrow-icon" />
               </Link>
             ) : null}

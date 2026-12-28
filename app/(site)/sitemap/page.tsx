@@ -5,7 +5,7 @@ import { getArticles, getCollections, getProducts } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Sitemap",
-  description: "Browse the main pages, collections, products and journal stories on Rasvira.",
+  description: "Browse the main pages, product groups, products and journal stories on Rasvira.",
   alternates: { canonical: "/sitemap" },
   robots: { index: true, follow: true },
 };
@@ -24,8 +24,8 @@ export default async function SitemapPage() {
 
   const mainPages = [
     ["/", "Home"],
-    ["/about", "Our Story"],
-    ["/collections/shop-all", "Shop All"],
+    ["/about", "About Us"],
+    ["/collections/shop-all", "All Products"],
     ["/journal", "Journal"],
     ["/contact", "Contact"],
     ["/privacy-policy", "Privacy Policy"],
@@ -43,7 +43,7 @@ export default async function SitemapPage() {
           <p className="eyebrow">Rasvira</p>
           <h1 className="page-hero-title">Sitemap</h1>
           <p className="page-hero-lede">
-            Quick links to every important page on the website.
+            Quick links to all the main pages on this website.
           </p>
         </div>
       </section>
@@ -65,7 +65,7 @@ export default async function SitemapPage() {
 
             <div className="sitemap-block">
               <div className="sitemap-block-head">
-                <h2>Collections</h2>
+                <h2>Product groups</h2>
                 <span>{collections.length}</span>
               </div>
               <ul className="sitemap-list">

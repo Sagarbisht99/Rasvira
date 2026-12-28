@@ -21,18 +21,18 @@ import {
 } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "The Journal",
+  title: "Journal — Spice Guides and Recipes",
   description:
-    "Spice guides, honest recipes and kitchen wisdom from the Rasvira kitchen in Mumbai — learn your haldi from your garam masala and cook with more confidence.",
+    "Simple spice guides, honest recipes and kitchen tips from the Rasvira kitchen in Mumbai. Learn the difference between haldi and garam masala and cook with more confidence.",
   alternates: { canonical: "/journal" },
   openGraph: {
-    title: "The Rasvira Journal · Spice guides, recipes & kitchen notes",
+    title: "The Rasvira Journal · Spice guides, recipes and kitchen notes",
     description:
-      "Practical guides, recipes and small kitchen wisdom from the people who grind, roast and taste every Rasvira batch.",
+      "Simple guides, recipes and small kitchen tips from the people who grind, roast and taste every Rasvira batch.",
     images: [
       {
         url: "/images/journal-spices.jpg",
-        alt: "Bowls of turmeric, chilli, coriander and whole Indian spices",
+        alt: "Bowls of haldi, chilli, coriander and whole Indian spices",
       },
     ],
   },
@@ -52,30 +52,30 @@ export default async function JournalPage() {
         <div className="container-r">
           <Breadcrumbs
             className="journal-crumbs"
-            items={[{ label: "Home", href: "/" }, { label: "The Journal" }]}
+            items={[{ label: "Home", href: "/" }, { label: "Journal" }]}
           />
 
           <div className="journal-hero-grid">
             <div className="journal-hero-copy" data-reveal>
               <p className="eyebrow">
                 <SparkleIcon className="eyebrow-icon" />
-                The Rasvira Journal
+                Rasvira Journal
               </p>
               <h1 id="journal-heading" className="journal-hero-title">
                 Notes from <em>the spice room.</em>
               </h1>
               <p className="journal-hero-lede">
-                Practical guides, honest recipes and small kitchen wisdom from
-                the people who grind, roast and taste every Rasvira batch.
+                Simple guides, honest recipes and small kitchen tips from the
+                people who grind, roast and taste every Rasvira batch.
               </p>
               <p className="journal-hero-text">
-                No kitchen folklore, no miracle claims — just clear explanations
-                of what each spice does and how to get the best out of it.
+                No old stories, no big claims — just clear explanations of what
+                each spice does and how to use it well.
               </p>
 
               <ul className="journal-hero-chips" aria-label="About the journal">
-                <li>{articles.length} stories &amp; counting</li>
-                <li>Guides, recipes &amp; rituals</li>
+                <li>{articles.length} stories and more</li>
+                <li>Guides, recipes &amp; tips</li>
                 <li>Written in our Mumbai kitchen</li>
               </ul>
 
@@ -85,7 +85,7 @@ export default async function JournalPage() {
                   <ArrowRight className="btn-icon arrow-icon" />
                 </Link>
                 <Link href="#myths" className="btn btn-outline btn-lg">
-                  Bust a few myths
+                  See common myths
                 </Link>
               </div>
             </div>
@@ -146,7 +146,7 @@ export default async function JournalPage() {
             <div>
               <p className="eyebrow">
                 <SparkleIcon className="eyebrow-icon" />
-                Spice school
+                Spice lessons
               </p>
               <h2 id="lessons-heading" className="section-title">
                 Start with the <em>first four lessons.</em>
@@ -154,7 +154,7 @@ export default async function JournalPage() {
             </div>
             <p className="sec-sub">
               Five minutes each. Enough to make your next dal, curry or plate
-              of chaat taste noticeably better.
+              of chaat taste much better.
             </p>
           </div>
 
@@ -188,14 +188,14 @@ export default async function JournalPage() {
           <div className="myth-head" data-reveal>
             <p className="eyebrow eyebrow-on-dark">
               <SparkleIcon className="eyebrow-icon" />
-              Spice myths, busted
+              Common spice myths
             </p>
             <h2 id="myths-heading" className="section-title">
-              Flip the myth. <em>Find the truth.</em>
+              See the myth. <em>Learn the truth.</em>
             </h2>
             <p className="myth-sub">
-              Three things we hear often in the spice room — and what actually
-              makes your cooking taste better.
+              Three things we often hear about spices — and what really makes
+              your cooking taste better.
             </p>
           </div>
 
@@ -221,7 +221,7 @@ export default async function JournalPage() {
               </p>
               <div className="journal-cta-actions">
                 <Link href="/collections/shop-all" className="btn btn-primary btn-lg">
-                  See full range
+                  See all products
                   <ArrowRight className="btn-icon arrow-icon" />
                 </Link>
               </div>

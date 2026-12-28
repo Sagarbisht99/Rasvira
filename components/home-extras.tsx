@@ -24,25 +24,25 @@ const WHY_REASONS: {
 }[] = [
   {
     title: "Same taste, every batch.",
-    text: "Fixed recipes and batch-by-batch tasting mean your customers get the same flavour every time they buy from you.",
-    tag: "Batch tested",
+    text: "We use fixed recipes and taste test every batch. So your customers get the same taste every time they buy from you.",
+    tag: "Tested every batch",
     Icon: LeafIcon,
   },
   {
     title: "Ground fresh, every week.",
-    text: "We grind in small lots through the week and dispatch fresh stock — not old goods sitting in a warehouse for months.",
+    text: "We grind fresh in small lots every week and send fresh stock. No old stock lying in a godown for months.",
     tag: "Fresh stock",
     Icon: FlameIcon,
   },
   {
-    title: "Honest bulk pricing.",
-    text: "Clear rates for the volume you buy, with a GST invoice on every order. No hidden charges and no retail mark-up.",
+    title: "Fair bulk prices.",
+    text: "Clear prices for the quantity you buy, with a GST invoice on every order. No hidden charges and no extra add-ons.",
     tag: "GST invoice",
     Icon: ShieldCheckIcon,
   },
   {
-    title: "Built for bulk supply.",
-    text: "From trial packs to regular monthly supply, we pack, label and dispatch to your city on time. One supplier, zero chasing.",
+    title: "Made for bulk supply.",
+    text: "From small trial packs to regular monthly supply, we pack, label and send to your city on time. One supplier, no follow-up calls.",
     tag: "Monthly supply",
     Icon: HeartIcon,
   },
@@ -63,9 +63,9 @@ export function WhyChooseUs() {
             </h2>
           </div>
           <p className="sec-sub">
-            You need stock that tastes the same every month and arrives when you
-            need it. That is what we do — in bulk, from our Mumbai kitchen, for
-            shops, restaurants and distributors across India.
+            You need stock that tastes the same every month and arrives on time.
+            That is what we do — in bulk, from our Mumbai kitchen, for shops,
+            restaurants and distributors across India.
           </p>
         </div>
 
@@ -177,11 +177,11 @@ export async function HomeFaq() {
             Good to know
           </p>
           <h2 id="home-faq-heading" className="section-title">
-            Questions, <em>answered plainly.</em>
+            Common questions, <em>simple answers.</em>
           </h2>
           <p className="section-sub">
-            Bulk pricing, minimum order, freshness and delivery — the things
-            wholesale buyers ask us most before their first order.
+            Bulk prices, minimum order, freshness and delivery — the things
+            bulk buyers ask us most before their first order.
           </p>
 
           <div className="home-faq-note">
@@ -189,7 +189,7 @@ export async function HomeFaq() {
               <ClockIcon />
             </span>
             <p>
-              <strong>Need a bulk price?</strong> Message our wholesale desk on{" "}
+              <strong>Need a bulk price?</strong> Message our bulk team on{" "}
               <a href={site.whatsappHref} target="_blank" rel="noreferrer">
                 WhatsApp {site.phoneDisplay}
               </a>{" "}
@@ -198,7 +198,7 @@ export async function HomeFaq() {
           </div>
 
           <Link href="/contact#write" className="btn btn-outline home-faq-btn">
-            Get a bulk quote
+            Get bulk price
             <ArrowRight className="btn-icon arrow-icon" />
           </Link>
         </div>

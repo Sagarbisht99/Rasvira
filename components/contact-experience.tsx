@@ -60,7 +60,7 @@ function validate(values: FormValues): FormErrors {
     errors.phone = "Please enter a valid 10-digit mobile number.";
   }
   if (values.message.trim().length < 5) {
-    errors.message = "Please add a short message (at least 5 characters).";
+    errors.message = "Please write a short message (at least 5 characters).";
   }
   return errors;
 }
@@ -138,7 +138,7 @@ export function ContactExperience() {
         }
         setSubmitError(
           data?.error ||
-            "We couldn't send your message just now. Please try again, or WhatsApp us directly.",
+            "We could not send your message right now. Please try again, or WhatsApp us directly.",
         );
         setStatus("idle");
         return;
@@ -150,7 +150,7 @@ export function ContactExperience() {
       setErrors({});
     } catch {
       setSubmitError(
-        "Couldn't reach the server. Check your connection and try again, or WhatsApp us directly.",
+        "Could not connect. Check your internet and try again, or WhatsApp us directly.",
       );
       setStatus("idle");
     }
@@ -177,11 +177,11 @@ export function ContactExperience() {
                 Write to us
               </p>
               <h2 id="contact-form-heading" className="section-title">
-                Tell us your <em>bulk requirement.</em>
+                Tell us what you <em>need in bulk.</em>
               </h2>
               <p className="contact-form-lede">
-                Share the products, pack sizes and monthly quantity you need.
-                Your note lands with our wholesale desk in Mumbai, and we reply
+                Tell us the products, pack sizes and monthly quantity you need.
+                Your message goes to our bulk team in Mumbai, and we reply
                 within one working day.
               </p>
             </div>
@@ -194,7 +194,7 @@ export function ContactExperience() {
                 <p className="contact-success-kicker">Message received</p>
                 <h3>Thank you, {sentSummary.firstName}.</h3>
                 <p className="contact-success-text">
-                  Your message is with us. We&apos;ll reply within one working day — usually sooner.
+                  We have your message. We&apos;ll reply within one working day, usually sooner.
                 </p>
                 <div className="contact-success-card">
                   <span>
@@ -218,7 +218,7 @@ export function ContactExperience() {
                     <ArrowRight className="btn-icon arrow-icon" />
                   </button>
                   <Link href="/collections/shop-all" className="btn btn-outline">
-                    Browse full range
+                    See all products
                   </Link>
                 </div>
               </div>
@@ -264,7 +264,7 @@ export function ContactExperience() {
                     {status === "sending" ? "Sending…" : "Send message"}
                     <ArrowRight className="btn-icon arrow-icon" />
                   </button>
-                  <p className="contact-form-note">We&apos;ll only use your details to reply to this enquiry.</p>
+                  <p className="contact-form-note">We&apos;ll only use your details to reply to this message.</p>
                 </div>
               </form>
             )}
@@ -272,7 +272,7 @@ export function ContactExperience() {
 
           <aside className="contact-aside" aria-label="Other ways to reach Rasvira">
             <div className="contact-quick" data-reveal>
-              <p className="contact-aside-kicker">Prefer it direct?</p>
+              <p className="contact-aside-kicker">Want to talk directly?</p>
               <ul className="contact-quick-list">
                 <li>
                   <a
@@ -286,7 +286,7 @@ export function ContactExperience() {
                     </span>
                     <span>
                       <strong>WhatsApp us</strong>
-                      <small>{site.phoneDisplay} · fastest for bulk enquiries</small>
+                      <small>{site.phoneDisplay} · fastest for bulk orders</small>
                     </span>
                     <ArrowUpRight aria-hidden="true" />
                   </a>
@@ -297,8 +297,8 @@ export function ContactExperience() {
                       <MailIcon />
                     </span>
                     <span>
-                      <strong>Email the kitchen</strong>
-                      <small>{site.email} · replies in 2 working days</small>
+                      <strong>Email us</strong>
+                      <small>{site.email} · we reply in 2 working days</small>
                     </span>
                     <ArrowUpRight aria-hidden="true" />
                   </a>
@@ -309,7 +309,7 @@ export function ContactExperience() {
                       <PhoneIcon />
                     </span>
                     <span>
-                      <strong>Call wholesale desk</strong>
+                      <strong>Call our bulk team</strong>
                       <small>{site.careHours}</small>
                     </span>
                     <ArrowUpRight aria-hidden="true" />
@@ -322,7 +322,7 @@ export function ContactExperience() {
               <div className="contact-visit-media">
                 <Image
                   src="https://i.pinimg.com/736x/d7/10/f1/d710f1ac38cbed1dd13ac6cb50a259d6.jpg"
-                  alt="Rasvira spices and wholesale range"
+                  alt="Rasvira spices and bulk range"
                   fill
                   sizes="(max-width: 899px) 92vw, 30vw"
                   className="object-cover"
@@ -349,7 +349,7 @@ export function ContactExperience() {
                     <span>
                       Kitchen: {site.kitchenHours}
                       <br />
-                      Spice room care: {site.careHours}
+                      Order help: {site.careHours}
                     </span>
                   </li>
                 </ul>
@@ -375,15 +375,15 @@ export function ContactExperience() {
             <div>
               <p className="eyebrow">
                 <SparkleIcon className="eyebrow-icon" />
-                Straight to the right desk
+                Talk to the right team
               </p>
               <h2 id="desks-heading" className="section-title">
-                One kitchen, <em>four inboxes.</em>
+                One kitchen, <em>four teams.</em>
               </h2>
             </div>
             <p className="sec-sub">
-              Orders, wholesale, retail and press each have their own desk so
-              nothing gets lost. Pick one and write directly — a real person
+              Orders, bulk supply, retail and press each have their own team, so
+              nothing gets lost. Pick one and write to us — a real person
               answers.
             </p>
           </div>
@@ -429,19 +429,19 @@ export function ContactExperience() {
               Quick answers
             </p>
             <h2 id="contact-faq-heading" className="section-title">
-              Asked often, <em>answered plainly.</em>
+              Common questions, <em>simple answers.</em>
             </h2>
             <p className="section-sub">
               Orders, damaged packs, batch codes and stocking Rasvira — the
-              questions our inbox sees most, with honest answers.
+              questions we get most, with clear answers.
             </p>
             <div className="contact-faq-note">
               <span className="contact-faq-note-icon" aria-hidden="true">
                 <ClockIcon />
               </span>
               <p>
-                <strong>Still stuck?</strong> WhatsApp {site.phoneDisplay} and
-                we&apos;ll pick it up during care hours.
+                <strong>Still need help?</strong> WhatsApp {site.phoneDisplay} and
+                we&apos;ll reply during help hours.
               </p>
             </div>
             <Link href="#write" className="section-link">

@@ -12,9 +12,9 @@ import {
 } from "@/components/home-sections";
 
 export const metadata: Metadata = {
-  title: "Rasvira — Wholesale Masala Supplier in Mumbai | Bulk Spices & Blends",
+  title: "Rasvira — Wholesale Masala Supplier in Mumbai",
   description:
-    "Rasvira supplies stone-ground masalas, whole spices, blends and seasonings in bulk to kirana stores, restaurants, caterers and distributors across India. Get wholesale rates from our Mumbai kitchen.",
+    "Rasvira sells masalas, whole spices, blends and seasonings in bulk to kirana stores, restaurants, caterers and distributors across India. Get wholesale rates from our Mumbai kitchen.",
   alternates: { canonical: "/" },
 };
 
@@ -32,16 +32,16 @@ export default async function HomePage() {
       <HomeCtaBand
         id="home-cta-shop"
         variant="paper"
-        eyebrow="Wholesale pricing"
+        eyebrow="Wholesale prices"
         title="Buy by the kilo."
         titleEm="Not by the packet."
-        text="Tell us your monthly volume and city. We'll share bulk rates, pack sizes and delivery time for your shop, restaurant or distribution business."
-        primary={{ label: "Get a bulk quote", href: "/contact#write" }}
+        text="Tell us how much you need each month and your city. We will share bulk rates, pack sizes and delivery time for your shop, restaurant or distribution business."
+        primary={{ label: "Get bulk price", href: "/contact#write" }}
         secondary={{
           label: "See all products",
           href: "/collections/shop-all",
         }}
-        note="GST invoice · Pan-India dispatch from Mumbai"
+        note="GST bill · Delivery all over India from Mumbai"
       />
       <WhyChooseUs />
       <JournalGuides />
@@ -49,15 +49,15 @@ export default async function HomePage() {
       <HomeCtaBand
         id="home-cta-fresh"
         variant="warm"
-        eyebrow="Built for repeat supply"
+        eyebrow="Made for regular supply"
         title="One supplier."
-        titleEm="Zero quality surprises."
-        text="Fixed recipes, batch-tested spices and fresh stock that arrives when you need it. Start with a small trial order, then scale to your monthly requirement."
+        titleEm="No quality surprises."
+        text="Same recipe every time, every batch is tested, and fresh stock reaches you when you need it. Start with a small trial order, then order your monthly quantity."
         primary={{
-          label: "Start a bulk order",
+          label: "Place a bulk order",
           href: "/contact#write",
         }}
-        secondary={{ label: "Talk to bulk desk", href: "/contact#desks" }}
+        secondary={{ label: "Talk to our bulk team", href: "/contact#desks" }}
         note="For shops, restaurants, caterers and distributors"
       />
       <HomeFaq />

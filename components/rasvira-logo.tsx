@@ -38,7 +38,7 @@ export function Logo({
             ? "/images/rasvira-logo-light.png"
             : "/images/rasvira-logo.png"
         }
-        alt="Rasvira — Essence of Indian Flavour"
+        alt="Rasvira — The Taste of India"
         width={LOGO_WIDTH}
         height={LOGO_HEIGHT}
         priority={priority}

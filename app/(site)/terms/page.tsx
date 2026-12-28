@@ -5,7 +5,7 @@ import { getSiteIdentity } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Terms and conditions for wholesale enquiries, bulk orders, pricing, dispatch and supply of Rasvira spices and blends.",
+    "Terms and conditions for wholesale enquiries, bulk orders, prices, delivery and supply of Rasvira spices and blends.",
   alternates: { canonical: "/terms" },
 };
 
@@ -16,65 +16,64 @@ export default async function TermsPage() {
     <LegalPage
       crumb="Terms & Conditions"
       eyebrow="Legal · Terms"
-      title="Clear terms for"
-      titleEm="bulk supply."
-      intro="These Terms & Conditions govern your use of the Rasvira website and any wholesale enquiry, quotation or order placed with us. Please read them before ordering."
+      title="Simple terms for"
+      titleEm="bulk orders."
+      intro="These Terms & Conditions apply when you use the Rasvira website or send us a wholesale enquiry, ask for a price or place an order. Please read them before you order."
       updated="26 December 2026"
       sections={[
         {
           id: "wholesale",
-          title: "Wholesale nature of supply",
+          title: "We sell only in bulk",
           content: (
             <>
               <p>
-                Rasvira supplies spices, masalas, blends and seasonings in bulk
-                to shops, restaurants, caterers, distributors and other
-                businesses. We do not operate a retail counter. Prices are
-                provided on enquiry and depend on product, pack size, quantity
-                and delivery location.
+                Rasvira sells spices, masalas, blends and seasonings in bulk to
+                shops, restaurants, caterers, distributors and other businesses.
+                We do not have a retail shop. Prices are given on request and
+                depend on the product, pack size, quantity and delivery city.
               </p>
               <p>
-                By sending an enquiry or placing an order you confirm that you
-                are purchasing for business purposes and that the details you
-                provide are accurate.
+                When you send an enquiry or place an order, you confirm that you
+                are buying for business use and that the details you give us
+                are correct.
               </p>
             </>
           ),
         },
         {
           id: "quotes-orders",
-          title: "Quotations and orders",
+          title: "Prices and orders",
           content: (
             <>
               <p>
-                Quotations shared by phone, WhatsApp, email or our website are
-                estimates based on current stock and are valid for the period
-                stated in the quote. An order is confirmed only when we accept
-                it in writing and, where required, receive the agreed advance
-                payment.
+                Prices we give by phone, WhatsApp, email or on our website are
+                estimates based on current stock. They are valid only for the
+                period written in our price message. An order is confirmed only when we
+                accept it in writing and, if needed, receive the advance payment
+                we agreed on.
               </p>
               <p>
-                Product availability is subject to seasonal supply and stock.
-                If an item is unavailable, we will inform you and suggest an
-                alternative or adjust the order.
+                Product availability depends on the season and stock. If an item
+                is not available, we will tell you and suggest another option or
+                change the order.
               </p>
             </>
           ),
         },
         {
           id: "pricing-payment",
-          title: "Pricing, GST and payment",
+          title: "Prices, GST and payment",
           content: (
             <>
               <p>
-                All prices are exclusive of GST unless stated otherwise. GST will
-                be charged as applicable and shown on the tax invoice. Delivery
-                charges, if any, will be communicated before dispatch.
+                All prices are without GST unless we say otherwise. GST will be
+                added as per the law and shown on the tax bill. Delivery
+                charges, if any, will be told to you before dispatch.
               </p>
               <p>
-                Payment terms are confirmed with each order. We may require full
-                or partial advance payment for first orders, custom packing or
-                private-label runs. Late payments may delay future dispatches.
+                Payment terms are confirmed with each order. We may ask for full
+                or part advance payment for first orders, custom packing or
+                private-label orders. Late payment may delay future dispatches.
               </p>
             </>
           ),
@@ -85,35 +84,35 @@ export default async function TermsPage() {
           content: (
             <>
               <p>
-                We aim to dispatch confirmed orders within the timeline shared
-                with you, usually from our kitchen in Mumbai. Delivery timelines
-                depend on the courier or transporter and your location. Risk
-                passes to you on handover to the carrier, and title passes on
-                receipt of full payment.
+                We try to dispatch confirmed orders within the time we tell you,
+                usually from our kitchen in Mumbai. Delivery time depends on the
+                courier or transporter and your location. Risk passes to you
+                when the goods are handed to the carrier, and ownership passes
+                when we receive full payment.
               </p>
               <p>
-                Please inspect packages on arrival. Report any shortage, leakage
-                or damage in transit within 48 hours of delivery with photos of
-                the outer box, inner packing and affected products.
+                Please check the packages when they arrive. Report any shortage,
+                leak or damage during transit within 48 hours of delivery, with
+                photos of the outer box, inner packing and affected products.
               </p>
             </>
           ),
         },
         {
           id: "returns-quality",
-          title: "Returns and quality claims",
+          title: "Returns and quality complaints",
           content: (
             <>
               <p>
-                Because our products are food items, we cannot accept returns of
-                opened or correctly delivered stock. If you receive an incorrect
-                item, a damaged pack or a product that does not meet the agreed
-                specification, contact us within 48 hours of delivery and we
-                will arrange a replacement or issue a credit note after review.
+                Our products are food items, so we cannot take back opened stock
+                or stock that was delivered correctly. If you get the wrong
+                item, a damaged pack or a product that does not match what we
+                agreed, contact us within 48 hours of delivery. After we check,
+                we will send a replacement or give you a credit note.
               </p>
               <p>
-                Storage conditions after delivery are your responsibility.
-                Please follow the storage instructions on the pack.
+                You are responsible for how you store the products after
+                delivery. Please follow the storage instructions on the pack.
               </p>
             </>
           ),
@@ -124,40 +123,39 @@ export default async function TermsPage() {
           content: (
             <>
               <p>
-                All content on this website — including text, product names,
-                images, recipes and design — belongs to Rasvira Foods or its
-                licensors and may not be copied or used commercially without
-                our written permission. You agree not to misuse the website or
-                attempt to interfere with its operation.
+                All content on this website — text, product names, images,
+                recipes and design — belongs to Rasvira Foods or its licensors.
+                You may not copy it or use it for business without our written
+                permission. You agree not to misuse the website or try to
+                disturb how it works.
               </p>
             </>
           ),
         },
         {
           id: "liability",
-          title: "Limitation of liability",
+          title: "Limit on our responsibility",
           content: (
             <>
               <p>
-                To the extent permitted by law, our liability for any claim
-                arising out of a wholesale order is limited to the value of the
-                affected goods. We are not responsible for indirect or
-                consequential loss, including loss of profit or business
-                interruption.
+                As far as the law allows, our responsibility for any claim from
+                a wholesale order is limited to the value of the goods affected.
+                We are not responsible for indirect loss, including loss of
+                profit or business interruption.
               </p>
             </>
           ),
         },
         {
           id: "governing-law",
-          title: "Governing law and contact",
+          title: "Law and contact",
           content: (
             <>
               <p>
-                These terms are governed by the laws of India, and the courts at
-                Mumbai, Maharashtra have exclusive jurisdiction. Questions about
-                these terms can be sent to{" "}
-                <a href={`mailto:${site.email}`}>{site.email}</a> or{" "}
+                These terms are governed by the laws of India, and only the
+                courts in Mumbai, Maharashtra can hear disputes. If you have
+                questions about these terms, write to{" "}
+                <a href={`mailto:${site.email}`}>{site.email}</a> or call{" "}
                 <a href={site.phoneHref}>{site.phoneDisplay}</a>.
               </p>
             </>
