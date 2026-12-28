@@ -53,21 +53,21 @@ export const SMTP_ACCOUNT_EMAIL = "sagarbisht409@gmail.com";
 export const FOUNDERS: Founder[] = [
   {
     name: "Joyi Kitty Joseph",
-    role: "Founder & Managing Partner",
+    role: "Founder & Managing Partner (Sales, Business Growth & Operations)",
     email: "Jkj261177@gmail.com",
     phoneDisplay: "+91-9004302047",
     phoneHref: "tel:+919004302047",
     initials: "JJ",
-    note: "Founder & Managing Partner at Rasvira Foods.",
+    note: "Leads sales, business growth, and daily operations at Rasvira Foods. Focused on building strong partnerships with shops, restaurants, and distributors while ensuring fair pricing, smooth coordination, and on-time delivery for every order.",
   },
   {
     name: "Crasey Maria Creado",
-    role: "Co-founder",
+    role: "Co-founder & Partner (Procurement, Quality & Accounts)",
     email: "Cramado68@gmail.com",
     phoneDisplay: "+91-9029301996",
     phoneHref: "tel:+919029301996",
     initials: "CC",
-    note: "Co-founder at Rasvira Foods.",
+    note: "Handles spice sourcing, vendor partnerships, quality checks, and accounts at Rasvira Foods. Works closely with suppliers and our Mumbai kitchen team to keep every batch clean, fresh, and cost-effective from kitchen to dispatch.",
   },
 ];
 

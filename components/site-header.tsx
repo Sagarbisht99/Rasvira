@@ -288,6 +288,14 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+
+            <button
+              type="button"
+              className="nav-link cursor-pointer"
+              onClick={() => openEnquiry()}
+            >
+              Wholesale Buy
+            </button>
           </nav>
 
           <div className="header-actions">
@@ -306,15 +314,6 @@ export function SiteHeader() {
               {itemCount > 0 ? (
                 <span className="bag-count">{itemCount > 99 ? "99+" : itemCount}</span>
               ) : null}
-            </button>
-
-            <button
-              type="button"
-              className="btn btn-primary btn-sm header-cta"
-              onClick={() => openEnquiry()}
-            >
-              Get Bulk Price
-              <ArrowUpRight className="btn-icon arrow-icon" />
             </button>
 
             <button
@@ -373,6 +372,18 @@ export function SiteHeader() {
                   <ArrowUpRight className="mobile-nav-arrow" />
                 </Link>
               ))}
+              <button
+                type="button"
+                className="mobile-nav-link w-full bg-transparent text-left cursor-pointer"
+                onClick={() => {
+                  closeMenu();
+                  openEnquiry();
+                }}
+              >
+                <span className="mobile-nav-num">0{NAV_LINKS.length + 3}</span>
+                Wholesale Buy
+                <ArrowUpRight className="mobile-nav-arrow" />
+              </button>
             </nav>
 
             <div className="mobile-collections">
@@ -392,17 +403,6 @@ export function SiteHeader() {
             </div>
 
             <div className="mobile-panel-cta">
-              <button
-                type="button"
-                className="btn btn-primary btn-lg w-full"
-                onClick={() => {
-                  closeMenu();
-                  openEnquiry();
-                }}
-              >
-                Get bulk price
-                <ArrowUpRight className="btn-icon" />
-              </button>
               <button
                 type="button"
                 className="btn btn-outline btn-lg w-full mobile-cart-btn"
