@@ -13,7 +13,7 @@ import {
   articles as seedArticles,
   type Article,
 } from "./journal-data";
-import { SITE, type SiteIdentity } from "./site-data";
+import { REVIEWS, SITE, type Review, type SiteIdentity } from "./site-data";
 import {
   ensureDatabaseReady,
   getArticlesCollection,
@@ -21,10 +21,12 @@ import {
   getDb,
   getProductsCollection,
   getSettingsCollection,
+  getTestimonialsCollection,
   type ArticleRecord,
   type CategoryRecord,
   type ProductRecord,
   type SettingsRecord,
+  type TestimonialRecord,
 } from "./db";
 
 /* ------------------------------- Mappers -------------------------------- */
@@ -80,6 +82,29 @@ function sortArticles(items: Article[]): Article[] {
   return [...items].sort((a, b) => b.date.localeCompare(a.date));
 }
 
+function toReview(record: TestimonialRecord): Review {
+  const {
+    id,
+    quote,
+    name,
+    meta,
+    image,
+    imageAlt,
+    order,
+    createdAt: _createdAt,
+    updatedAt: _updatedAt,
+  } = record;
+  void _createdAt;
+  void _updatedAt;
+  return { id, quote, name, meta, image, imageAlt, order };
+}
+
+function sortReviews(items: Review[]): Review[] {
+  return [...items].sort(
+    (a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name),
+  );
+}
+
 /* --------------------------- Cached data getters ------------------------- */
 
 export async function getSiteIdentity(): Promise<SiteIdentity> {
@@ -100,7 +125,14 @@ export async function getSiteIdentity(): Promise<SiteIdentity> {
     } = doc as SettingsRecord & { _id: string };
     void _ignoredId;
     void _updatedAt;
-    return { ...SITE, ...stored };
+    return {
+      ...SITE,
+      ...stored,
+      phoneDisplaySecondary:
+        stored.phoneDisplaySecondary || SITE.phoneDisplaySecondary,
+      phoneHrefSecondary:
+        stored.phoneHrefSecondary || SITE.phoneHrefSecondary,
+    };
   } catch {
     return SITE;
   }
@@ -155,6 +187,27 @@ export async function getProducts(): Promise<Product[]> {
     );
   } catch {
     return sortProducts(seedProducts, seedCollections);
+  }
+}
+
+export async function getTestimonials(): Promise<Review[]> {
+  "use cache";
+  cacheTag(CACHE_TAGS.testimonials);
+  cacheLife("days");
+
+  try {
+    const db = await getDb();
+    await ensureDatabaseReady(db);
+    const testimonials = await getTestimonialsCollection(db);
+    const records = await testimonials
+      .find({}, { projection: { _id: 0 } })
+      .toArray();
+    const reviews = sortReviews(
+      records.map((record) => toReview(record as unknown as TestimonialRecord)),
+    );
+    return reviews.length ? reviews : sortReviews(REVIEWS);
+  } catch {
+    return sortReviews(REVIEWS);
   }
 }
 

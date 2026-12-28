@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, type Product } from "@/lib/catalog-data";
-import { EnquiryButton } from "./enquiry-button";
+import { ProductBuyControls } from "./cart-controls";
 
 type ProductCardProps = {
   product: Product;
@@ -49,12 +49,14 @@ export function ProductCard({ product, index = 0, compact }: ProductCardProps) {
             {product.price ? <strong>{formatPrice(product.price)}</strong> : <span className="prod-price-enquiry">Bulk price on request</span>}
             {product.mrp ? <s>{formatPrice(product.mrp)}</s> : null}
           </p>
-          <EnquiryButton
-            productName={product.name}
-            label="Ask for price"
-            className="prod-add"
-          />
         </div>
+
+        <ProductBuyControls
+          product={product}
+          variant="card"
+          label="Add to cart"
+          addedLabel="Added"
+        />
       </div>
     </article>
   );

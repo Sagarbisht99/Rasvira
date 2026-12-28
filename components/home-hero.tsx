@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/catalog-data";
-import { EnquiryButton } from "./enquiry-button";
+import { ProductBuyControls } from "./cart-controls";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -31,10 +31,10 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     id: "bulk-supply",
-    eyebrow: "Masala supplier · Mumbai · Since 1998",
+    eyebrow: "Masala supplier in Mumbai",
     title: "Masala in bulk.",
     titleEm: "Made to sell.",
-    lede: "We sell fresh ground masalas in bulk to shops, restaurants, caterers and distributors across India. One fixed recipe, a fair bulk price and stock that reaches you on time.",
+    lede: "We sell masalas in bulk to shops, restaurants and distributors. One recipe, a fair price and stock on time.",
     primary: { label: "Get bulk price", href: "/contact#write" },
     secondary: { label: "See all products", href: "/collections/shop-all" },
     productId: "garam-masala",
@@ -42,10 +42,10 @@ const SLIDES: Slide[] = [
   },
   {
     id: "buy-kilo",
-    eyebrow: "For shops, restaurants & distributors",
+    eyebrow: "For shops and restaurants",
     title: "Buy by the kilo.",
     titleEm: "Sell with trust.",
-    lede: "Whole spices, masalas, mixes and seasonings — all made in our Mumbai kitchen and packed for your shop. We sell only in bulk.",
+    lede: "Whole spices, masalas and mixes are made in our Mumbai kitchen and packed for your shop. We sell only in bulk.",
     primary: { label: "Ask for bulk price", href: "/contact#write" },
     secondary: { label: "See whole spices", href: "/collections/whole-spices" },
     productId: "kashmiri-chilli-powder",
@@ -53,10 +53,10 @@ const SLIDES: Slide[] = [
   },
   {
     id: "same-taste",
-    eyebrow: "Restaurants, cloud kitchens & caterers",
+    eyebrow: "For restaurants and caterers",
     title: "One spoon.",
     titleEm: "Same taste every time.",
-    lede: "Your customers come back for the same taste. We use fixed recipes and grind fresh every week, so every batch tastes the same. Your dal, biryani and curries never change.",
+    lede: "Your customers always get the same taste. We use fixed recipes and grind fresh every week.",
     primary: { label: "Talk to our bulk team", href: "/contact#write" },
     secondary: { label: "See ready-to-cook", href: "/collections/ready-to-cook" },
     productId: "paneer-shahi-korma-mix",
@@ -64,10 +64,10 @@ const SLIDES: Slide[] = [
   },
   {
     id: "good-margin",
-    eyebrow: "Kirana stores & distributors",
+    eyebrow: "For kirana stores",
     title: "Good profit.",
     titleEm: "Fast-selling stock.",
-    lede: "Stock the masalas your customers buy every week. Clear bulk prices, GST invoice and regular supply from Mumbai — so your shop never runs out.",
+    lede: "Stock the masalas your customers buy each week. Clear prices, GST invoice and regular supply.",
     primary: { label: "Become a distributor", href: "/contact#write" },
     secondary: { label: "See our masala mixes", href: "/collections/signature-blends" },
     productId: "shahi-biryani-masala",
@@ -75,7 +75,7 @@ const SLIDES: Slide[] = [
   },
 ];
 
-const AUTO_ADVANCE_MS = 6500;
+const AUTO_ADVANCE_MS = 8000;
 
 export function HomeHero({ products }: { products: Product[] }) {
   const [active, setActive] = useState(0);
@@ -157,9 +157,9 @@ export function HomeHero({ products }: { products: Product[] }) {
             <div className="home-hero-showcase">
               <Image
                 src="/images/hero-product-range.png"
-                alt="The Rasvira range — jeera, haldi powder, poha, shahi biryani masala, paneer tikka mix and marinade packs"
-                width={1670}
-                height={942}
+                alt="The Rasvira wholesale range — masalas, whole spices and bulk packs"
+                width={1080}
+                height={609}
                 priority
                 sizes="(max-width: 1023px) 94vw, 54vw"
                 className="home-hero-showcase-img"
@@ -200,10 +200,11 @@ export function HomeHero({ products }: { products: Product[] }) {
                     <small>on request · {product.weight}</small>
                   </span>
                 </div>
-                <EnquiryButton
-                  productName={product.name}
-                  label="Ask for price"
-                  className="home-hero-spot-add"
+                <ProductBuyControls
+                  product={product}
+                  variant="spot"
+                  label="Add to cart"
+                  addedLabel="Added"
                 />
               </div>
             ) : null}

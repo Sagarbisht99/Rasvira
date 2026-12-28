@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/seo";
-import { EnquiryButton } from "@/components/enquiry-button";
+import { ProductBuyControls } from "@/components/cart-controls";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { formatPrice, type Product } from "@/lib/catalog-data";
 import {
@@ -325,10 +325,11 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
                           {product.price ? formatPrice(product.price) : "Bulk rate on enquiry"} · {product.weight}
                         </small>
                       </div>
-                      <EnquiryButton
-                        productName={product.name}
-                        label="Enquiry"
-                        className="side-product-add"
+                      <ProductBuyControls
+                        product={product}
+                        variant="side"
+                        label="Add"
+                        addedLabel="Added"
                       />
                     </div>
                   ))}

@@ -4,6 +4,8 @@ export type SiteIdentity = {
   since: number;
   phoneDisplay: string;
   phoneHref: string;
+  phoneDisplaySecondary?: string;
+  phoneHrefSecondary?: string;
   whatsappHref: string;
   email: string;
   enquiryEmail: string;
@@ -19,6 +21,8 @@ export const SITE: SiteIdentity = {
   since: 1998,
   phoneDisplay: "+91-8850269277",
   phoneHref: "tel:+918850269277",
+  phoneDisplaySecondary: "099307 30195",
+  phoneHrefSecondary: "tel:+919930730195",
   whatsappHref:
     "https://wa.me/918850269277?text=Hello%20Rasvira%2C%20I%20have%20a%20question",
   email: "condimentalfoodsllp@gmail.com",
@@ -83,10 +87,13 @@ export function getContactEmails(primaryEmail: string = SITE.email): string[] {
 }
 
 export type Review = {
+  id?: string;
   quote: string;
   name: string;
   meta: string;
   image: string;
+  imageAlt?: string;
+  order?: number;
 };
 
 export const REVIEWS: Review[] = [

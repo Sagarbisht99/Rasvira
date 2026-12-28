@@ -17,7 +17,7 @@ import {
   type ArticleRecipe,
   type ArticleSection,
 } from "./journal-data";
-import { SITE, type SiteIdentity } from "./site-data";
+import { REVIEWS, SITE, type SiteIdentity } from "./site-data";
 import {
   ensureDatabaseReady,
   getArticlesCollection,
@@ -26,6 +26,7 @@ import {
   getEnquiriesCollection,
   getProductsCollection,
   getSettingsCollection,
+  getTestimonialsCollection,
   isMongoConfigured,
   type ArticleRecord,
   type CategoryRecord,
@@ -33,6 +34,7 @@ import {
   type EnquiryStatus,
   type ProductRecord,
   type SettingsRecord,
+  type TestimonialRecord,
 } from "./db";
 
 /* --------------------------------- Errors -------------------------------- */
@@ -1127,6 +1129,30 @@ function parseSettingsInput(raw: unknown): SiteIdentity {
     fieldErrors.phoneHref = "Use a tel: link like tel:+918850269277.";
   }
 
+  const phoneDisplaySecondaryRaw = readText(body.phoneDisplaySecondary);
+  const phoneDisplaySecondary =
+    phoneDisplaySecondaryRaw && phoneDisplaySecondaryRaw.trim()
+      ? phoneDisplaySecondaryRaw.trim()
+      : undefined;
+  if (phoneDisplaySecondary) {
+    const secondaryDigits = phoneDisplaySecondary.replace(/\D/g, "");
+    if (secondaryDigits.length < 10 || secondaryDigits.length > 15) {
+      fieldErrors.phoneDisplaySecondary =
+        "Enter a phone number with 10–15 digits.";
+    }
+  }
+  const phoneHrefSecondaryRaw = readText(body.phoneHrefSecondary);
+  const phoneHrefSecondary =
+    phoneHrefSecondaryRaw && phoneHrefSecondaryRaw.trim()
+      ? phoneHrefSecondaryRaw.trim()
+      : phoneDisplaySecondary
+        ? `tel:+${phoneDisplaySecondary.replace(/\D/g, "")}`
+        : undefined;
+  if (phoneHrefSecondary && !/^tel:\+?[0-9]{10,15}$/.test(phoneHrefSecondary)) {
+    fieldErrors.phoneHrefSecondary =
+      "Use a tel: link like tel:+918850269277.";
+  }
+
   const whatsappHref =
     readText(body.whatsappHref) ||
     `https://wa.me/${phoneDigits}?text=${encodeURIComponent(
@@ -1173,6 +1199,8 @@ function parseSettingsInput(raw: unknown): SiteIdentity {
     since: since as number,
     phoneDisplay,
     phoneHref,
+    phoneDisplaySecondary,
+    phoneHrefSecondary,
     whatsappHref,
     email,
     enquiryEmail,
@@ -1416,4 +1444,204 @@ export async function getAdminStats(): Promise<AdminStats> {
     source: result.source,
     warning: result.warning,
   };
+}
+
+/* ------------------------------ Testimonials ---------------------------- */
+
+function seedTestimonialRecords(): TestimonialRecord[] {
+  return REVIEWS.map((review, index) => ({
+    id: `review-${index + 1}`,
+    quote: review.quote,
+    name: review.name,
+    meta: review.meta,
+    image: review.image,
+    imageAlt: review.imageAlt || `${review.name}, ${review.meta}`,
+    order: index + 1,
+  }));
+}
+
+function sortTestimonialRecords(items: TestimonialRecord[]): TestimonialRecord[] {
+  return [...items].sort(
+    (a, b) => (a.order ?? 999) - (b.order ?? 999) || a.name.localeCompare(b.name),
+  );
+}
+
+export async function listAdminTestimonials(): Promise<
+  WithSource<{ testimonials: TestimonialRecord[] }>
+> {
+  const result = await readOrFallback(
+    async (db) => {
+      const testimonials = await getTestimonialsCollection(db);
+      const docs = await testimonials
+        .find({}, { projection: { _id: 0 } })
+        .toArray();
+      return sortTestimonialRecords(docs as unknown as TestimonialRecord[]);
+    },
+    () => sortTestimonialRecords(seedTestimonialRecords()),
+  );
+  return {
+    testimonials: result.data,
+    source: result.source,
+    warning: result.warning,
+  };
+}
+
+export async function getAdminTestimonial(
+  id: string,
+): Promise<WithSource<{ testimonial: TestimonialRecord }>> {
+  const result = await readOrFallback(
+    async (db) => {
+      const testimonials = await getTestimonialsCollection(db);
+      const doc = await testimonials.findOne(
+        { id },
+        { projection: { _id: 0 } },
+      );
+      return (doc as unknown as TestimonialRecord | null) ?? null;
+    },
+    () => seedTestimonialRecords().find((item) => item.id === id) ?? null,
+  );
+  if (!result.data) {
+    throw new AdminDataError("That testimonial could not be found.", 404);
+  }
+  return {
+    testimonial: result.data,
+    source: result.source,
+    warning: result.warning,
+  };
+}
+
+export type TestimonialInput = Omit<TestimonialRecord, "id" | "createdAt" | "updatedAt">;
+
+function parseTestimonialInput(raw: unknown): TestimonialInput {
+  const body = asRecord(raw);
+  const fieldErrors: Record<string, string> = {};
+
+  const name = readText(body.name);
+  if (name.length < 2) fieldErrors.name = "Enter a name (at least 2 characters).";
+  if (name.length > 80) fieldErrors.name = "Keep the name under 80 characters.";
+
+  const meta = readText(body.meta);
+  if (meta.length < 2) fieldErrors.meta = "Enter a role or location (at least 2 characters).";
+  if (meta.length > 120) fieldErrors.meta = "Keep the role or location under 120 characters.";
+
+  const quote = readText(body.quote);
+  if (quote.length < 10) fieldErrors.quote = "Write at least 10 characters for the quote.";
+  if (quote.length > 800) fieldErrors.quote = "Keep the quote under 800 characters.";
+
+  const image = readText(body.image);
+  if (!isUsableImageSrc(image)) fieldErrors.image = "Add a photo — upload one or paste a /path or https:// URL.";
+
+  const imageAlt = readText(body.imageAlt);
+  if (imageAlt.length > 200) fieldErrors.imageAlt = "Keep the photo alt text under 200 characters.";
+
+  let order: number | undefined;
+  if (readText(body.order)) {
+    const parsed = Number.parseInt(readText(body.order), 10);
+    if (!Number.isInteger(parsed) || parsed < 1 || parsed > 999) {
+      fieldErrors.order = "Use a whole number from 1 to 999.";
+    } else {
+      order = parsed;
+    }
+  }
+
+  if (Object.keys(fieldErrors).length) fail(fieldErrors);
+
+  return {
+    name,
+    meta,
+    quote,
+    image,
+    ...(imageAlt ? { imageAlt } : {}),
+    ...(order ? { order } : {}),
+  };
+}
+
+async function nextTestimonialOrder(testimonials: Awaited<ReturnType<typeof getTestimonialsCollection>>): Promise<number> {
+  const docs = await testimonials.find({}, { projection: { order: 1 } }).toArray();
+  const highest = docs.reduce((max, doc) => {
+    const value = Number(doc?.order);
+    return Number.isFinite(value) && value > max ? value : max;
+  }, 0);
+  return highest + 1;
+}
+
+export async function createTestimonial(raw: unknown): Promise<TestimonialRecord> {
+  const db = await connect();
+  const testimonials = await getTestimonialsCollection(db);
+  const input = parseTestimonialInput(raw);
+  const record: TestimonialRecord = {
+    ...input,
+    order: input.order ?? (await nextTestimonialOrder(testimonials)),
+    id: randomUUID(),
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  };
+
+  try {
+    await testimonials.insertOne(record);
+  } catch (error) {
+    if (isDuplicateKeyError(error)) {
+      throw new AdminDataError("A testimonial with this id already exists.", 409);
+    }
+    throw error;
+  }
+
+  revalidate(CACHE_TAGS.testimonials);
+  return record;
+}
+
+export async function updateTestimonial(id: string, raw: unknown): Promise<TestimonialRecord> {
+  const db = await connect();
+  const testimonials = await getTestimonialsCollection(db);
+  const existing = await testimonials.findOne({ id });
+  if (!existing) {
+    throw new AdminDataError("That testimonial could not be found.", 404);
+  }
+
+  const input = parseTestimonialInput(raw);
+
+  if (input.order !== undefined && input.order !== existing.order) {
+    const duplicate = await testimonials.findOne(
+      { id: { $ne: id }, order: input.order },
+    );
+    if (duplicate) {
+      throw new AdminDataError("That order number is already used by another testimonial.", 409, {
+        order: "Use a different order number.",
+      });
+    }
+  }
+
+  const now = new Date();
+  const record: TestimonialRecord = {
+    ...input,
+    order: input.order ?? existing.order,
+    id: existing.id,
+    createdAt: existing.createdAt ?? now,
+    updatedAt: now,
+  };
+
+  try {
+    await testimonials.replaceOne({ id }, record);
+  } catch (error) {
+    if (isDuplicateKeyError(error)) {
+      throw new AdminDataError("A testimonial with this id already exists.", 409);
+    }
+    throw error;
+  }
+
+  revalidate(CACHE_TAGS.testimonials);
+  return record;
+}
+
+export async function deleteTestimonial(id: string): Promise<{ id: string }> {
+  const db = await connect();
+  const testimonials = await getTestimonialsCollection(db);
+  const existing = await testimonials.findOne({ id });
+  if (!existing) {
+    throw new AdminDataError("That testimonial could not be found.", 404);
+  }
+
+  await testimonials.deleteOne({ id });
+  revalidate(CACHE_TAGS.testimonials);
+  return { id };
 }

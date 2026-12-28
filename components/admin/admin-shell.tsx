@@ -18,6 +18,7 @@ import {
   BlogsIcon,
   ProductsIcon,
   SettingsIcon,
+  TestimonialsIcon,
 } from "./icons";
 import { ConfirmDialog } from "./confirm-dialog";
 import { AdminToastHost } from "./admin-toast";
@@ -33,6 +34,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/products", label: "Products", icon: ProductsIcon },
   { href: "/admin/categories", label: "Categories", icon: CategoriesIcon },
   { href: "/admin/blogs", label: "Blogs", icon: BlogsIcon },
+  { href: "/admin/testimonials", label: "Testimonials", icon: TestimonialsIcon },
   { href: "/admin/enquiries", label: "Enquiries", icon: EnquiriesIcon },
   { href: "/admin/settings", label: "Settings", icon: SettingsIcon },
 ];
@@ -45,6 +47,7 @@ const ROUTE_META: { match: (pathname: string) => boolean; title: string; subtitl
   { match: (p) => p.startsWith("/admin/categories"), title: "Categories", subtitle: "Manage shelves and their products" },
   { match: (p) => p.startsWith("/admin/blogs/new"), title: "New story", subtitle: "Add a journal story" },
   { match: (p) => p.startsWith("/admin/blogs"), title: "Blogs", subtitle: "Manage journal stories and recipes" },
+  { match: (p) => p.startsWith("/admin/testimonials"), title: "Testimonials", subtitle: "Manage buyer quotes and photos" },
   { match: (p) => p.startsWith("/admin/enquiries"), title: "Enquiries", subtitle: "Review incoming enquiries" },
   { match: (p) => p.startsWith("/admin/settings"), title: "Settings", subtitle: "Site identity and contact details" },
 ];

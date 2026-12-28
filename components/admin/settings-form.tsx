@@ -24,6 +24,8 @@ export function SettingsForm({ settings }: { settings: AdminSettings }) {
       <Field label="Since (year)" error={err("since")}><input name="since" type="number" className="admin-input" defaultValue={settings.since} /></Field>
       <Field label="Phone display" error={err("phoneDisplay")}><input name="phoneDisplay" className="admin-input" defaultValue={settings.phoneDisplay} /></Field>
       <Field label="Phone href" error={err("phoneHref")}><input name="phoneHref" className="admin-input" defaultValue={settings.phoneHref} /></Field>
+      <Field label="Phone display (secondary)" error={err("phoneDisplaySecondary")} hint="Shown as a second phone in the header."><input name="phoneDisplaySecondary" className="admin-input" defaultValue={settings.phoneDisplaySecondary ?? ""} /></Field>
+      <Field label="Phone href (secondary)" error={err("phoneHrefSecondary")}><input name="phoneHrefSecondary" className="admin-input" defaultValue={settings.phoneHrefSecondary ?? ""} /></Field>
       <Field label="WhatsApp href" error={err("whatsappHref")}><input name="whatsappHref" className="admin-input" defaultValue={settings.whatsappHref} /></Field>
       <Field label="Contact email" error={err("email")}><input name="email" type="email" className="admin-input" defaultValue={settings.email} /></Field>
       <Field label="Enquiry email" error={err("enquiryEmail")}><input name="enquiryEmail" type="email" className="admin-input" defaultValue={settings.enquiryEmail} /></Field>

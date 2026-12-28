@@ -117,9 +117,8 @@ export function SiteFooter() {
                       setEmail(event.target.value);
                       if (status === "error") setStatus("idle");
                     }}
-                    className={`newsletter-input ${
-                      status === "error" ? "has-error" : ""
-                    }`}
+                    className={`newsletter-input ${status === "error" ? "has-error" : ""
+                      }`}
                     aria-invalid={status === "error"}
                     aria-describedby={
                       status === "error" ? "newsletter-error" : undefined
@@ -192,7 +191,7 @@ export function SiteFooter() {
           </div>
 
           <div className="footer-col footer-col-follow">
-            <h4>Visit &amp; say hello</h4>
+            <h4>Visit</h4>
             <ul className="footer-contact-list">
               <li>
                 <MapPinIcon aria-hidden="true" />
@@ -214,13 +213,21 @@ export function SiteFooter() {
                 <PhoneIcon aria-hidden="true" />
                 <a href={site.phoneHref}>{site.phoneDisplay}</a>
               </li>
+              {site.phoneDisplaySecondary ? (
+                <li>
+                  <PhoneIcon aria-hidden="true" />
+                  <a href={site.phoneHrefSecondary ?? site.phoneHref}>
+                    {site.phoneDisplaySecondary}
+                  </a>
+                </li>
+              ) : null}
               <li>
                 <MailIcon aria-hidden="true" />
                 <span className="footer-email-list">
-                  {emails.map((item, index) => (
+                  {emails.slice(0, 2).map((item, index, arr) => (
                     <span key={item}>
                       <a href={`mailto:${item}`}>{item}</a>
-                      {index < emails.length - 1 ? ", " : ""}
+                      {index < arr.length - 1 ? ", " : ""}
                     </span>
                   ))}
                 </span>

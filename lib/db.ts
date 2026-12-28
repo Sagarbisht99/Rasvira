@@ -12,7 +12,7 @@ import {
   type Product,
 } from "./catalog-data";
 import { articles as seedArticles, type Article } from "./journal-data";
-import { SITE, type SiteIdentity } from "./site-data";
+import { REVIEWS, SITE, type SiteIdentity } from "./site-data";
 
 export type CategoryRecord = Collection & {
   id: string;
@@ -32,6 +32,18 @@ export type ArticleRecord = Article & {
 };
 
 export type SettingsRecord = SiteIdentity & {
+  updatedAt?: Date;
+};
+
+export type TestimonialRecord = {
+  id: string;
+  quote: string;
+  name: string;
+  meta: string;
+  image: string;
+  imageAlt?: string;
+  order?: number;
+  createdAt?: Date;
   updatedAt?: Date;
 };
 
@@ -137,6 +149,12 @@ export async function getSettingsCollection(
   return db.collection<SettingsRecord & { _id: string }>("settings");
 }
 
+export async function getTestimonialsCollection(
+  db: Db,
+): Promise<MongoCollection<TestimonialRecord>> {
+  return db.collection<TestimonialRecord>("testimonials");
+}
+
 export async function getEnquiriesCollection(
   db: Db,
 ): Promise<MongoCollection<EnquiryRecord>> {
@@ -151,6 +169,7 @@ async function createIndexes(db: Db): Promise<void> {
   const categories = await getCategoriesCollection(db);
   const products = await getProductsCollection(db);
   const articles = await getArticlesCollection(db);
+  const testimonials = await getTestimonialsCollection(db);
   const enquiries = await getEnquiriesCollection(db);
 
   await Promise.all([
@@ -162,6 +181,7 @@ async function createIndexes(db: Db): Promise<void> {
     articles.createIndex({ id: 1 }, { unique: true }),
     articles.createIndex({ slug: 1 }, { unique: true }),
     articles.createIndex({ date: -1 }),
+    testimonials.createIndex({ id: 1 }, { unique: true }),
     enquiries.createIndex({ createdAt: -1 }),
     enquiries.createIndex({ reference: 1 }, { unique: true }),
     enquiries.createIndex({ status: 1 }),
@@ -258,6 +278,48 @@ async function seedDatabase(db: Db): Promise<void> {
   }
 }
 
+async function seedTestimonials(db: Db): Promise<void> {
+  const meta = db.collection<{ _id: string; seededAt: Date }>("meta");
+  const claim = await meta.updateOne(
+    { _id: "testimonials_seed_v1" },
+    { $setOnInsert: { seededAt: new Date() } },
+    { upsert: true },
+  );
+  if (!claim.upsertedCount) return;
+
+  try {
+    const testimonials = await getTestimonialsCollection(db);
+    if ((await testimonials.countDocuments({}, { limit: 1 })) > 0) return;
+    if (!REVIEWS.length) return;
+
+    const now = new Date();
+    await testimonials.bulkWrite(
+      REVIEWS.map((review, index) => ({
+        updateOne: {
+          filter: { id: `review-${index + 1}` },
+          update: {
+            $setOnInsert: {
+              id: `review-${index + 1}`,
+              quote: review.quote,
+              name: review.name,
+              meta: review.meta,
+              image: review.image,
+              imageAlt: review.imageAlt || `${review.name}, ${review.meta}`,
+              order: index + 1,
+              createdAt: now,
+              updatedAt: now,
+            },
+          },
+          upsert: true,
+        },
+      })),
+    );
+  } catch (error) {
+    await meta.deleteOne({ _id: "testimonials_seed_v1" });
+    throw error;
+  }
+}
+
 type GlobalWithSeed = typeof globalThis & {
   __rasviraSeed?: { uri: string; dbName: string; promise: Promise<void> };
 };
@@ -278,6 +340,7 @@ export async function ensureDatabaseReady(db: Db): Promise<void> {
   const promise = (async () => {
     await createIndexes(db);
     await seedDatabase(db);
+    await seedTestimonials(db);
   })();
 
   globalWithSeed.__rasviraSeed = { uri, dbName, promise };

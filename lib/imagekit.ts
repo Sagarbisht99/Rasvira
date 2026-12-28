@@ -21,6 +21,7 @@ export const ALLOWED_UPLOAD_FOLDERS = [
   "categories",
   "blogs",
   "site",
+  "testimonials",
 ] as const;
 
 export class UploadError extends Error {

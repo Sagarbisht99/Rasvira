@@ -3,6 +3,7 @@ import type {
   ArticleRecord,
   CategoryRecord,
   ProductRecord,
+  TestimonialRecord,
 } from "@/lib/db";
 
 export type AdminSource = "database" | "fallback";
@@ -15,6 +16,7 @@ export type Enriched<T> = T & {
 export type AdminCategory = CategoryRecord;
 export type AdminProduct = ProductRecord;
 export type AdminArticle = ArticleRecord;
+export type AdminTestimonial = TestimonialRecord;
 
 export type AdminSettings = SiteIdentity;
 

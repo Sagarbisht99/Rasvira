@@ -6,8 +6,8 @@ type LogoProps = {
   priority?: boolean;
 };
 
-const LOGO_WIDTH = 210;
-const LOGO_HEIGHT = 182;
+const LOGO_WIDTH = 1344;
+const LOGO_HEIGHT = 756;
 
 export function LogoMark({ className = "" }: { className?: string }) {
   return (
@@ -33,11 +33,7 @@ export function Logo({
       } ${className}`}
     >
       <Image
-        src={
-          tone === "light"
-            ? "/images/rasvira-logo-light.png"
-            : "/images/rasvira-logo.png"
-        }
+        src="/images/rasvira-user-logo.png"
         alt="Rasvira — The Taste of India"
         width={LOGO_WIDTH}
         height={LOGO_HEIGHT}

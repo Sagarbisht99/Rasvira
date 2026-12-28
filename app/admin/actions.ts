@@ -7,15 +7,18 @@ import {
   createArticle,
   createCategory,
   createProduct,
+  createTestimonial,
   deleteArticle,
   deleteCategory,
   deleteEnquiry,
   deleteProduct,
+  deleteTestimonial,
   updateArticle,
   updateCategory,
   updateEnquiryStatus,
   updateProduct,
   updateSettings,
+  updateTestimonial,
 } from "@/lib/admin-data";
 
 export type ActionState = {
@@ -125,6 +128,32 @@ export async function saveCategoryAction(
   }
 }
 
+export async function saveTestimonialAction(
+  _prev: ActionState,
+  form: FormData,
+): Promise<ActionState> {
+  const auth = await requireAdmin();
+  if (auth) return auth;
+  const id = text(form, "id");
+  try {
+    const payload = {
+      name: text(form, "name"),
+      meta: text(form, "meta"),
+      quote: text(form, "quote"),
+      image: text(form, "image"),
+      imageAlt: text(form, "imageAlt"),
+      order: text(form, "order") ? Number(text(form, "order")) : undefined,
+    };
+    if (id) await updateTestimonial(id, payload);
+    else await createTestimonial(payload);
+    revalidatePath("/admin/testimonials");
+    revalidatePath("/");
+    return { ok: true, message: id ? "Testimonial updated." : "Testimonial created." };
+  } catch (error) {
+    return toState(error);
+  }
+}
+
 export async function saveArticleAction(
   _prev: ActionState,
   form: FormData,
@@ -222,4 +251,16 @@ export async function updateEnquiryStatusAction(id: string, status: string): Pro
   if (auth) return auth;
   try { await updateEnquiryStatus(id, status); revalidatePath("/admin/enquiries"); revalidatePath("/admin"); return { ok: true }; }
   catch (error) { return toState(error); }
+}
+export async function deleteTestimonialAction(id: string): Promise<ActionState> {
+  const auth = await requireAdmin();
+  if (auth) return auth;
+  try {
+    await deleteTestimonial(id);
+    revalidatePath("/admin/testimonials");
+    revalidatePath("/");
+    return { ok: true };
+  } catch (error) {
+    return toState(error);
+  }
 }

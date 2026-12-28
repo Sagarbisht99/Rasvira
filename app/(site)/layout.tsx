@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BottomContactCta } from "@/components/bottom-contact-cta";
+import { CartProvider } from "@/components/cart-provider";
 import { EnquiryProvider } from "@/components/enquiry-provider";
 import { RevealObserver } from "@/components/reveal-observer";
 import { SiteFooter } from "@/components/site-footer";
@@ -42,21 +43,23 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <SiteProvider site={site} collections={collections} deal={deal}>
-      <EnquiryProvider>
-        <a href="#main-content" className="skip-link">
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main-content">{children}</main>
-        <SiteFooter />
-        <AnnouncementTicker />
-        <BottomContactCta />
-        <RevealObserver />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
-      </EnquiryProvider>
+      <CartProvider>
+        <EnquiryProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main-content">{children}</main>
+          <SiteFooter />
+          <AnnouncementTicker />
+          <BottomContactCta />
+          <RevealObserver />
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+          />
+        </EnquiryProvider>
+      </CartProvider>
     </SiteProvider>
   );
 }

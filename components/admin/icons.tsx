@@ -31,6 +31,7 @@ export const ProductsIcon = createIcon("M21 8l-9-5-9 5v8l9 5 9-5V8zM3 8l9 5 9-5M
 export const CategoriesIcon = createIcon("M3 5h18M3 12h18M3 19h18M9 5v14M15 5v14");
 export const BlogsIcon = createIcon("M4 5h16v14H4zM10 9h4M10 13h4M10 17h2");
 export const EnquiriesIcon = createIcon("M4 4h16v13H4zM4 17h10M14 17h6");
+export const TestimonialsIcon = createIcon("M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z");
 export const SettingsIcon = createIcon("M12 15a3 3 0 100-6 3 3 0 000 6zM12 3a9 9 0 0018 9M5 14h14");
 export const LogoutIcon = createIcon("M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9");
 export const ExternalIcon = createIcon("M14 3h7v7M21 3l-7 7M18 13v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h10");

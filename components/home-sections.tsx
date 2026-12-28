@@ -1,18 +1,18 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { HOME_PRODUCT_SLUGS } from "@/lib/catalog-data";
 import {
-  findProduct,
   getArticles,
   getCollections,
   getProducts,
+  getTestimonials,
   pickBestsellers,
   pickFeaturedArticles,
 } from "@/lib/content";
-import { COOK_TODAY, REVIEWS } from "@/lib/site-data";
+import { COOK_TODAY } from "@/lib/site-data";
 import { DinnerCarousel } from "./dinner-carousel";
-import { EnquiryButton } from "./enquiry-button";
+import { ProductCard } from "./product-card";
+import { Logo } from "./rasvira-logo";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -145,42 +145,8 @@ export async function CollectionsGrid() {
 
 export async function Bestsellers() {
   const products = await getProducts();
-  const shelfProducts = HOME_PRODUCT_SLUGS.map((slug) =>
-    findProduct(products, slug),
-  ).filter((product): product is NonNullable<typeof product> => Boolean(product));
-  const bestsellers = shelfProducts.length
-    ? shelfProducts
-    : pickBestsellers(products, 10);
+  const bestsellers = pickBestsellers(products, 12);
   if (bestsellers.length === 0) return null;
-
-  const renderShelfCard = (product: (typeof bestsellers)[number]) => (
-    <article key={product.id} className="shelf-card" data-reveal>
-      <Link
-        href={`/products/${product.slug}`}
-        className="shelf-media"
-        aria-label={`See ${product.name}`}
-      >
-        <Image
-          src={product.image}
-          alt={product.imageAlt}
-          fill
-          sizes="(max-width: 519px) 44vw, (max-width: 1119px) 22vw, 19vw"
-          className="object-cover"
-        />
-      </Link>
-      <div className="shelf-band">
-        <Link href={`/products/${product.slug}`} className="shelf-label">
-          {product.name}
-        </Link>
-        <ArrowRight className="shelf-arrow" aria-hidden="true" />
-      </div>
-      <EnquiryButton
-        productName={product.name}
-        label="Ask for price"
-        className="shelf-enquiry-btn"
-      />
-    </article>
-  );
 
   return (
     <section className="home-bests shelf-section" aria-labelledby="home-bests-heading">
@@ -189,10 +155,13 @@ export async function Bestsellers() {
           <h2 id="home-bests-heading" className="shelf-title">
             Best sellers.
           </h2>
+          <Logo priority />
         </div>
 
-        <div className="shelf-grid">
-          {bestsellers.map(renderShelfCard)}
+        <div className="prod-grid prod-grid-4">
+          {bestsellers.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} />
+          ))}
         </div>
         <div className="shelf-foot" data-reveal>
           <Link href="/collections/shop-all" className="btn btn-outline">
@@ -213,7 +182,10 @@ export function CookToday() {
 
 /* ----------------------------- Reviews marquee ---------------------------- */
 
-export function ReviewsMarquee() {
+export async function ReviewsMarquee() {
+  const reviews = await getTestimonials();
+  if (reviews.length === 0) return null;
+
   return (
     <section className="reviews-section" aria-labelledby="reviews-heading">
       <div className="container-r">
@@ -250,8 +222,11 @@ export function ReviewsMarquee() {
               key={copy}
               aria-hidden={copy === 1 ? true : undefined}
             >
-              {REVIEWS.map((review) => (
-                <article className="review-card" key={`${copy}-${review.name}`}>
+              {reviews.map((review, index) => (
+                <article
+                  className="review-card"
+                  key={`${copy}-${review.id ?? `${review.name}-${index}`}`}
+                >
                   <span className="review-quote-mark" aria-hidden="true">
                     &ldquo;
                   </span>

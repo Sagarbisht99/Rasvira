@@ -9,7 +9,7 @@ import {
   type Product,
 } from "@/lib/catalog-data";
 import { Accordion } from "./accordion";
-import { EnquiryButton } from "./enquiry-button";
+import { ProductDetailBuy } from "./cart-controls";
 import { ProductCard } from "./product-card";
 import {
   ArrowUpRight,
@@ -288,13 +288,7 @@ export function ProductDetail({
                 <span className="pdp-heat-label">{HEAT_LABELS[product.heat]}</span>
               </div>
 
-              <div className="pdp-buy">
-                <EnquiryButton
-                  productName={product.name}
-                  label="Ask for price"
-                  className="btn btn-primary btn-lg pdp-add"
-                />
-              </div>
+              <ProductDetailBuy product={product} />
 
               <div className="pdp-delivery">
                 <span className="pdp-delivery-icon" aria-hidden="true">

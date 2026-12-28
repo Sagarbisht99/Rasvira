@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./rasvira-logo";
+import { useCart } from "./cart-context";
 import { useEnquiry } from "./enquiry-context";
 import { useSite } from "./site-provider";
 import {
   ArrowUpRight,
+  BagIcon,
   ChevronDownIcon,
   CloseIcon,
   MailIcon,
@@ -65,6 +67,7 @@ function isActivePath(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const { openEnquiry } = useEnquiry();
+  const { itemCount, openDrawer } = useCart();
   const { site, collections, deal } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -142,6 +145,15 @@ export function SiteHeader() {
               <PhoneIcon aria-hidden="true" />
               <span>{site.phoneDisplay}</span>
             </a>
+            {site.phoneDisplaySecondary ? (
+              <a
+                href={site.phoneHrefSecondary ?? site.phoneHref}
+                className="top-contact-item"
+              >
+                <PhoneIcon aria-hidden="true" />
+                <span>{site.phoneDisplaySecondary}</span>
+              </a>
+            ) : null}
             <a
               href={`mailto:${site.email}`}
               className="top-contact-item top-contact-email"
@@ -281,6 +293,23 @@ export function SiteHeader() {
           <div className="header-actions">
             <button
               type="button"
+              className="bag-button"
+              onClick={openDrawer}
+              aria-label={
+                itemCount > 0
+                  ? `Open cart, ${itemCount} ${itemCount === 1 ? "item" : "items"}`
+                  : "Open cart"
+              }
+            >
+              <BagIcon className="bag-button-icon" aria-hidden="true" />
+              <span className="bag-button-label">Cart</span>
+              {itemCount > 0 ? (
+                <span className="bag-count">{itemCount > 99 ? "99+" : itemCount}</span>
+              ) : null}
+            </button>
+
+            <button
+              type="button"
               className="btn btn-primary btn-sm header-cta"
               onClick={() => openEnquiry()}
             >
@@ -373,6 +402,17 @@ export function SiteHeader() {
               >
                 Get bulk price
                 <ArrowUpRight className="btn-icon" />
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-lg w-full mobile-cart-btn"
+                onClick={() => {
+                  closeMenu();
+                  openDrawer();
+                }}
+              >
+                <BagIcon className="btn-icon" />
+                View cart{itemCount > 0 ? ` (${itemCount})` : ""}
               </button>
               <a href={site.phoneHref} className="mobile-phone">
                 <PhoneIcon />

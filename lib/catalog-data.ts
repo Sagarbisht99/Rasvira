@@ -40,7 +40,6 @@ export type Product = {
   deal?: boolean;
 };
 
-export const FREE_DELIVERY_THRESHOLD = 999;
 export const HOME_PRODUCT_SLUGS = [
   "dalchini-powder",
   "coriander-powder",
@@ -59,7 +58,6 @@ export const HERO_PRODUCT_IDS = [
   "paneer-shahi-korma-mix",
   "shahi-biryani-masala",
 ] as const;
-export const DELIVERY_FEE = 49;
 
 export function formatPrice(value: number) {
   return `₹${value.toLocaleString("en-IN")}`;

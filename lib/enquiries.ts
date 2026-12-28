@@ -15,7 +15,7 @@ import { SITE, type SiteIdentity } from "./site-data";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export type EnquirySource = "popup" | "contact";
+export type EnquirySource = "popup" | "contact" | "order";
 
 export type ValidatedEnquiry = {
   name: string;
@@ -54,12 +54,16 @@ function readText(value: unknown): string {
 }
 
 export function validateEnquiry(input: unknown): ValidatedEnquiry {
+  const rawSource =
+    typeof input === "object" && input !== null
+      ? (input as { source?: unknown }).source
+      : undefined;
   const source: EnquirySource =
-    typeof input === "object" &&
-    input !== null &&
-    (input as { source?: unknown }).source === "contact"
+    rawSource === "contact"
       ? "contact"
-      : "popup";
+      : rawSource === "order"
+        ? "order"
+        : "popup";
 
   const raw = (typeof input === "object" && input !== null ? input : {}) as Record<
     string,
