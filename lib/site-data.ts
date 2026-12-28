@@ -53,7 +53,7 @@ export const SMTP_ACCOUNT_EMAIL = "sagarbisht409@gmail.com";
 export const FOUNDERS: Founder[] = [
   {
     name: "Joyi Kitty Joseph",
-    role: "Founder & Managing Partner (Sales, Business Growth & Operations)",
+    role: "Founder & Partner (Sales, Business Growth & Operations)",
     email: "Jkj261177@gmail.com",
     phoneDisplay: "+91-9004302047",
     phoneHref: "tel:+919004302047",
