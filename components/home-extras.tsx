@@ -24,25 +24,25 @@ const WHY_REASONS: {
 }[] = [
   {
     title: "Same taste, every batch.",
-    text: "We use fixed recipes and taste test every batch. So your customers get the same taste every time they buy from you.",
+    text: "We use fixed recipes and test every batch, so your customers get the same taste every time.",
     tag: "Tested every batch",
     Icon: LeafIcon,
   },
   {
     title: "Ground fresh, every week.",
-    text: "We grind fresh in small lots every week and send fresh stock. No old stock lying in a godown for months.",
+    text: "We grind spices in small batches every week and send fresh stock, not old stock.",
     tag: "Fresh stock",
     Icon: FlameIcon,
   },
   {
     title: "Fair bulk prices.",
-    text: "Clear prices for the quantity you buy, with a GST invoice on every order. No hidden charges and no extra add-ons.",
-    tag: "GST invoice",
+    text: "You get clear prices for your order quantity with a GST bill and no hidden charges.",
+    tag: "GST bill",
     Icon: ShieldCheckIcon,
   },
   {
     title: "Made for bulk supply.",
-    text: "From small trial packs to regular monthly supply, we pack, label and send to your city on time. One supplier, no follow-up calls.",
+    text: "From small trial orders to monthly supply, we pack and deliver to your city on time.",
     tag: "Monthly supply",
     Icon: HeartIcon,
   },

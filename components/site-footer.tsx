@@ -68,14 +68,14 @@ export function SiteFooter() {
           <div className="footer-intro" data-reveal>
             <Logo tone="light" className="footer-logo" />
             <h2 className="footer-big">
-              Masala in bulk.
+              Fresh masalas.
               <br />
-              <em>Made to sell.</em>
+              <em>Bulk supply.</em>
             </h2>
             <p className="footer-intro-text">
-              We supply whole spices, fresh ground masalas, mixes and
-              seasonings in bulk to shops, restaurants, caterers and
-              distributors across India — from our Mumbai kitchen since 1998.
+              We supply whole spices, fresh ground masalas, and ready mixes in
+              bulk to shops, restaurants, caterers, and distributors across
+              India.
             </p>
           </div>
 
@@ -84,7 +84,7 @@ export function SiteFooter() {
               <SparkleIcon className="eyebrow-icon" />
               Bulk supply updates
             </p>
-            <h3>Bulk prices. Fresh stock. No spam.</h3>
+            <h3>Get our bulk price list.</h3>
             <p className="footer-news-text">
               Share your email and we&apos;ll send our latest bulk price list,
               new stock and pack sizes for your business. No spam, ever.
