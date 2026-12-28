@@ -481,7 +481,7 @@ export default async function AboutPage() {
 
 
       {/* --------------------------- Founders & partners -------------------- */}
-      <ContactDirectory site={site} showAdmin={false} />
+      <ContactDirectory site={site} showAdmin={false} showAllEmails={false} />
 
       {/* ------------------------------ FAQ + Visit ------------------------- */}
       <section className="about-faq" aria-labelledby="about-faq-heading">

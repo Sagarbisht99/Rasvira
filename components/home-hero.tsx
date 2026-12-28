@@ -158,8 +158,8 @@ export function HomeHero({ products }: { products: Product[] }) {
               <Image
                 src="/images/hero-product-range.png"
                 alt="The Rasvira range — jeera, haldi powder, poha, shahi biryani masala, paneer tikka mix and marinade packs"
-                width={1080}
-                height={608}
+                width={1670}
+                height={942}
                 priority
                 sizes="(max-width: 1023px) 94vw, 54vw"
                 className="home-hero-showcase-img"

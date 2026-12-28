@@ -49,21 +49,21 @@ export const SMTP_ACCOUNT_EMAIL = "sagarbisht409@gmail.com";
 export const FOUNDERS: Founder[] = [
   {
     name: "Joyi Kitty Joseph",
-    role: "Partner",
+    role: "Founder & Managing Partner",
     email: "Jkj261177@gmail.com",
     phoneDisplay: "+91-9004302047",
     phoneHref: "tel:+919004302047",
     initials: "JJ",
-    note: "Partner at Rasvira Foods.",
+    note: "Founder & Managing Partner at Rasvira Foods.",
   },
   {
     name: "Crasey Maria Creado",
-    role: "Partner",
+    role: "Co-founder",
     email: "Cramado68@gmail.com",
     phoneDisplay: "+91-9029301996",
     phoneHref: "tel:+919029301996",
     initials: "CC",
-    note: "Partner at Rasvira Foods.",
+    note: "Co-founder at Rasvira Foods.",
   },
 ];
 
