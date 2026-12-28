@@ -15901,7 +15901,7 @@
 }
 
 .header-logo .brand-logo-img {
-  height: 54px;
+  height: 46px;
 }
 
 .mobile-panel-top .brand-logo-img {
@@ -15919,13 +15919,13 @@
 
 @media (min-width: 640px) {
   .header-logo .brand-logo-img {
-    height: 64px;
+    height: 54px;
   }
 }
 
 @media (min-width: 1280px) {
   .header-logo .brand-logo-img {
-    height: 74px;
+    height: 62px;
   }
 }
 
