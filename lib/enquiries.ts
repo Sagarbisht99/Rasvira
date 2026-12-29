@@ -12,8 +12,12 @@ import {
 } from "./db";
 import { sendEnquiryEmails } from "./mail";
 import { SITE, type SiteIdentity } from "./site-data";
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+import {
+  formatIndianMobile,
+  getEmailError,
+  getIndianMobileError,
+  normalizeIndianMobile,
+} from "./validation";
 
 export type EnquirySource = "popup" | "contact" | "order";
 
@@ -78,7 +82,7 @@ export function validateEnquiry(input: unknown): ValidatedEnquiry {
   const topic = readText(raw.topic);
   const orderNumber = readText(raw.orderNumber);
   const message = readText(raw.message);
-  const phoneDigits = phone.replace(/\D/g, "");
+  const normalizedPhone = normalizeIndianMobile(phone);
 
   const fieldErrors: EnquiryFieldErrors = {};
 
@@ -88,13 +92,11 @@ export function validateEnquiry(input: unknown): ValidatedEnquiry {
     fieldErrors.name = "Please keep your name under 120 characters.";
   }
 
-  if (!EMAIL_PATTERN.test(email) || email.length > 200) {
-    fieldErrors.email = "Please enter a valid email address.";
-  }
+  const emailError = getEmailError(email);
+  if (emailError) fieldErrors.email = emailError;
 
-  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-    fieldErrors.phone = "Please enter a valid 10-digit phone number.";
-  }
+  const phoneError = getIndianMobileError(phone);
+  if (phoneError) fieldErrors.phone = phoneError;
 
   // spice/quantity/topic/orderNumber are optional (simplified form).
   if (spice.length > 160) {
@@ -123,7 +125,7 @@ export function validateEnquiry(input: unknown): ValidatedEnquiry {
   return {
     name,
     email,
-    phone,
+    phone: normalizedPhone ? formatIndianMobile(normalizedPhone) : phone,
     spice,
     quantity,
     topic,

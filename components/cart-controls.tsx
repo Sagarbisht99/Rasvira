@@ -111,7 +111,7 @@ export function ProductBuyControls({
 }
 
 export function ProductDetailBuy({ product }: { product: Product }) {
-  const { addItem, openOrder, addedProductId } = useCart();
+  const { addItem, goToCheckout, addedProductId } = useCart();
   const [quantity, setQuantity] = useState(1);
   const isAdded = addedProductId === product.id;
 
@@ -121,7 +121,7 @@ export function ProductDetailBuy({ product }: { product: Product }) {
 
   const handleOrderNow = () => {
     addItem(product, { quantity, silent: true });
-    openOrder();
+    goToCheckout();
   };
 
   return (

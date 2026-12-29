@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Logo } from "./rasvira-logo";
 import { useSite } from "./site-provider";
 import { getContactEmails } from "@/lib/site-data";
+import { getEmailError } from "@/lib/validation";
 import {
   ArrowRight,
   CheckIcon,
@@ -45,16 +46,17 @@ export function SiteFooter() {
   const emails = getContactEmails(site.email);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "error" | "success">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const trimmed = email.trim();
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed)) {
+    const emailError = getEmailError(email);
+    if (emailError) {
+      setErrorMessage(emailError);
       setStatus("error");
       return;
     }
-
+    setErrorMessage("");
     setStatus("success");
   };
 
@@ -115,7 +117,10 @@ export function SiteFooter() {
                     value={email}
                     onChange={(event) => {
                       setEmail(event.target.value);
-                      if (status === "error") setStatus("idle");
+                      if (status === "error") {
+                        setStatus("idle");
+                        setErrorMessage("");
+                      }
                     }}
                     className={`newsletter-input ${status === "error" ? "has-error" : ""
                       }`}
@@ -133,7 +138,7 @@ export function SiteFooter() {
 
               {status === "error" ? (
                 <p id="newsletter-error" className="newsletter-error">
-                  Please enter a valid email address.
+                  {errorMessage || "Please enter a valid email address."}
                 </p>
               ) : null}
             </div>

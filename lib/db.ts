@@ -50,6 +50,50 @@ export type TestimonialRecord = {
 export type EnquiryStatus = "new" | "contacted" | "closed";
 export type EmailStatus = "sent" | "failed" | "skipped";
 
+export type OrderStatus =
+  | "new"
+  | "confirmed"
+  | "packed"
+  | "shipped"
+  | "delivered"
+  | "cancelled";
+
+export type OrderItem = {
+  productId: string;
+  slug: string;
+  name: string;
+  weight: string;
+  image: string;
+  price: number | null;
+  quantity: number;
+  lineTotal: number | null;
+};
+
+export type OrderRecord = {
+  id: string;
+  orderNumber: string;
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  state: string;
+  pincode: string;
+  notes?: string;
+  items: OrderItem[];
+  itemCount: number;
+  subtotal: number;
+  total: number;
+  paymentMethod: "cod";
+  paymentStatus: "cod-pending";
+  status: OrderStatus;
+  enquiryReference?: string;
+  emailStatus: EmailStatus;
+  emailError?: string;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
 export type EnquiryRecord = {
   id: string;
   reference: string;
@@ -161,6 +205,12 @@ export async function getEnquiriesCollection(
   return db.collection<EnquiryRecord>("enquiries");
 }
 
+export async function getOrdersCollection(
+  db: Db,
+): Promise<MongoCollection<OrderRecord>> {
+  return db.collection<OrderRecord>("orders");
+}
+
 function publicArticleSeed(article: Article): ArticleRecord {
   return { ...article, id: article.slug };
 }
@@ -171,6 +221,7 @@ async function createIndexes(db: Db): Promise<void> {
   const articles = await getArticlesCollection(db);
   const testimonials = await getTestimonialsCollection(db);
   const enquiries = await getEnquiriesCollection(db);
+  const orders = await getOrdersCollection(db);
 
   await Promise.all([
     categories.createIndex({ id: 1 }, { unique: true }),
@@ -185,6 +236,10 @@ async function createIndexes(db: Db): Promise<void> {
     enquiries.createIndex({ createdAt: -1 }),
     enquiries.createIndex({ reference: 1 }, { unique: true }),
     enquiries.createIndex({ status: 1 }),
+    orders.createIndex({ id: 1 }, { unique: true }),
+    orders.createIndex({ orderNumber: 1 }, { unique: true }),
+    orders.createIndex({ createdAt: -1 }),
+    orders.createIndex({ status: 1 }),
   ]);
 }
 

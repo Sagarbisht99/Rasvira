@@ -16,7 +16,6 @@ export type CartContextValue = {
   subtotal: number;
   total: number;
   drawerOpen: boolean;
-  orderOpen: boolean;
   toastMessage: string | null;
   addedProductId: string | null;
   addItem: (product: Product, options?: AddItemOptions) => void;
@@ -25,8 +24,7 @@ export type CartContextValue = {
   clearCart: () => void;
   openDrawer: () => void;
   closeDrawer: () => void;
-  openOrder: () => void;
-  closeOrder: () => void;
+  goToCheckout: () => void;
 };
 
 export const CartContext = createContext<CartContextValue | null>(null);

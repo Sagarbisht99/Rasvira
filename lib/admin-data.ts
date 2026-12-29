@@ -19,11 +19,17 @@ import {
 } from "./journal-data";
 import { REVIEWS, SITE, type SiteIdentity } from "./site-data";
 import {
+  getEmailError,
+  getIndianMobileError,
+  normalizeIndianMobile,
+} from "./validation";
+import {
   ensureDatabaseReady,
   getArticlesCollection,
   getCategoriesCollection,
   getDb,
   getEnquiriesCollection,
+  getOrdersCollection,
   getProductsCollection,
   getSettingsCollection,
   getTestimonialsCollection,
@@ -32,6 +38,8 @@ import {
   type CategoryRecord,
   type EnquiryRecord,
   type EnquiryStatus,
+  type OrderRecord,
+  type OrderStatus,
   type ProductRecord,
   type SettingsRecord,
   type TestimonialRecord,
@@ -242,7 +250,6 @@ function isHttpUrl(value: string): boolean {
   }
 }
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MONTHS = [
   "Jan",
   "Feb",
@@ -1120,11 +1127,14 @@ function parseSettingsInput(raw: unknown): SiteIdentity {
   }
 
   const phoneDisplay = readText(body.phoneDisplay);
-  const phoneDigits = phoneDisplay.replace(/\D/g, "");
-  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-    fieldErrors.phoneDisplay = "Enter a phone number with 10–15 digits.";
+  const normalizedPrimaryPhone = normalizeIndianMobile(phoneDisplay);
+  const phoneDigits = normalizedPrimaryPhone ?? phoneDisplay.replace(/\D/g, "");
+  if (!normalizedPrimaryPhone) {
+    fieldErrors.phoneDisplay =
+      getIndianMobileError(phoneDisplay) ??
+      "Enter a valid 10-digit Indian mobile number.";
   }
-  const phoneHref = readText(body.phoneHref) || `tel:+${phoneDigits}`;
+  const phoneHref = readText(body.phoneHref) || `tel:+91${phoneDigits}`;
   if (!/^tel:\+?[0-9]{10,15}$/.test(phoneHref)) {
     fieldErrors.phoneHref = "Use a tel: link like tel:+918850269277.";
   }
@@ -1134,19 +1144,22 @@ function parseSettingsInput(raw: unknown): SiteIdentity {
     phoneDisplaySecondaryRaw && phoneDisplaySecondaryRaw.trim()
       ? phoneDisplaySecondaryRaw.trim()
       : undefined;
+  const normalizedSecondaryPhone = phoneDisplaySecondary
+    ? normalizeIndianMobile(phoneDisplaySecondary)
+    : null;
   if (phoneDisplaySecondary) {
-    const secondaryDigits = phoneDisplaySecondary.replace(/\D/g, "");
-    if (secondaryDigits.length < 10 || secondaryDigits.length > 15) {
+    if (!normalizedSecondaryPhone) {
       fieldErrors.phoneDisplaySecondary =
-        "Enter a phone number with 10–15 digits.";
+        getIndianMobileError(phoneDisplaySecondary) ??
+        "Enter a valid 10-digit Indian mobile number.";
     }
   }
   const phoneHrefSecondaryRaw = readText(body.phoneHrefSecondary);
   const phoneHrefSecondary =
     phoneHrefSecondaryRaw && phoneHrefSecondaryRaw.trim()
       ? phoneHrefSecondaryRaw.trim()
-      : phoneDisplaySecondary
-        ? `tel:+${phoneDisplaySecondary.replace(/\D/g, "")}`
+      : normalizedSecondaryPhone
+        ? `tel:+91${normalizedSecondaryPhone}`
         : undefined;
   if (phoneHrefSecondary && !/^tel:\+?[0-9]{10,15}$/.test(phoneHrefSecondary)) {
     fieldErrors.phoneHrefSecondary =
@@ -1155,7 +1168,7 @@ function parseSettingsInput(raw: unknown): SiteIdentity {
 
   const whatsappHref =
     readText(body.whatsappHref) ||
-    `https://wa.me/${phoneDigits}?text=${encodeURIComponent(
+    `https://wa.me/91${phoneDigits}?text=${encodeURIComponent(
       `Hello ${name || "Rasvira"}, I have a question`,
     )}`;
   if (!isHttpUrl(whatsappHref)) {
@@ -1163,13 +1176,13 @@ function parseSettingsInput(raw: unknown): SiteIdentity {
   }
 
   const email = readText(body.email).toLowerCase();
-  if (!EMAIL_PATTERN.test(email)) fieldErrors.email = "Enter a valid contact email.";
+  const emailError = getEmailError(email);
+  if (emailError) fieldErrors.email = emailError;
 
   const enquiryEmailRaw = readText(body.enquiryEmail).toLowerCase();
   const enquiryEmail = enquiryEmailRaw || email;
-  if (!EMAIL_PATTERN.test(enquiryEmail)) {
-    fieldErrors.enquiryEmail = "Enter a valid email for enquiry notifications.";
-  }
+  const enquiryEmailError = getEmailError(enquiryEmail);
+  if (enquiryEmailError) fieldErrors.enquiryEmail = enquiryEmailError;
 
   const addressLines = readStringList(body.addressLines).slice(0, 4);
   if (addressLines.length === 0) fieldErrors.addressLines = "Add at least one address line.";
@@ -1338,6 +1351,167 @@ export async function deleteEnquiry(id: string): Promise<{ id: string }> {
   const result = await enquiries.deleteOne({ id });
   if (!result.deletedCount) {
     throw new AdminDataError("That enquiry could not be found.", 404);
+  }
+  return { id };
+}
+
+/* --------------------------------- Orders -------------------------------- */
+
+export type AdminOrder = Omit<OrderRecord, "createdAt" | "updatedAt"> & {
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type OrderCounts = {
+  total: number;
+  new: number;
+  confirmed: number;
+  packed: number;
+  shipped: number;
+  delivered: number;
+  cancelled: number;
+};
+
+const ORDER_STATUSES: OrderStatus[] = [
+  "new",
+  "confirmed",
+  "packed",
+  "shipped",
+  "delivered",
+  "cancelled",
+];
+
+function serializeOrder(record: OrderRecord): AdminOrder {
+  const { createdAt, updatedAt, ...rest } = record;
+  return {
+    ...rest,
+    createdAt: toIso(createdAt),
+    updatedAt: toIso(updatedAt),
+  };
+}
+
+const EMPTY_ORDER_COUNTS: OrderCounts = {
+  total: 0,
+  new: 0,
+  confirmed: 0,
+  packed: 0,
+  shipped: 0,
+  delivered: 0,
+  cancelled: 0,
+};
+
+export async function listAdminOrders(options?: {
+  status?: string;
+}): Promise<WithSource<{ orders: AdminOrder[]; counts: OrderCounts }>> {
+  const statusFilter =
+    options?.status && (ORDER_STATUSES as string[]).includes(options.status)
+      ? (options.status as OrderStatus)
+      : undefined;
+
+  const result = await readOrFallback(
+    async (db) => {
+      const orders = await getOrdersCollection(db);
+      const filter = statusFilter ? { status: statusFilter } : {};
+      const [
+        docs,
+        total,
+        newCount,
+        confirmed,
+        packed,
+        shipped,
+        delivered,
+        cancelled,
+      ] = await Promise.all([
+        orders
+          .find(filter, { projection: { _id: 0 } })
+          .sort({ createdAt: -1 })
+          .limit(500)
+          .toArray(),
+        orders.countDocuments({}),
+        orders.countDocuments({ status: "new" }),
+        orders.countDocuments({ status: "confirmed" }),
+        orders.countDocuments({ status: "packed" }),
+        orders.countDocuments({ status: "shipped" }),
+        orders.countDocuments({ status: "delivered" }),
+        orders.countDocuments({ status: "cancelled" }),
+      ]);
+      return {
+        orders: (docs as unknown as OrderRecord[]).map(serializeOrder),
+        counts: {
+          total,
+          new: newCount,
+          confirmed,
+          packed,
+          shipped,
+          delivered,
+          cancelled,
+        },
+      };
+    },
+    () => ({ orders: [], counts: { ...EMPTY_ORDER_COUNTS } }),
+  );
+
+  return {
+    orders: result.data.orders,
+    counts: result.data.counts,
+    source: result.source,
+    warning: result.warning,
+  };
+}
+
+export async function getAdminOrder(
+  id: string,
+): Promise<WithSource<{ order: AdminOrder | null }>> {
+  const result = await readOrFallback(
+    async (db) => {
+      const orders = await getOrdersCollection(db);
+      const order = await orders.findOne(
+        { id },
+        { projection: { _id: 0 } },
+      );
+      return {
+        order: order ? serializeOrder(order as unknown as OrderRecord) : null,
+      };
+    },
+    () => ({ order: null }),
+  );
+  return {
+    order: result.data.order,
+    source: result.source,
+    warning: result.warning,
+  };
+}
+
+export async function updateOrderStatus(
+  id: string,
+  rawStatus: unknown,
+): Promise<AdminOrder> {
+  const status = readText(rawStatus) as OrderStatus;
+  if (!ORDER_STATUSES.includes(status)) {
+    throw new AdminDataError("Pick a valid order status.", 422, {
+      status: "Status must be new, confirmed, packed, shipped, delivered or cancelled.",
+    });
+  }
+
+  const db = await connect();
+  const orders = await getOrdersCollection(db);
+  const updated = await orders.findOneAndUpdate(
+    { id },
+    { $set: { status, updatedAt: new Date() } },
+    { returnDocument: "after", projection: { _id: 0 } },
+  );
+  if (!updated) {
+    throw new AdminDataError("That order could not be found.", 404);
+  }
+  return serializeOrder(updated as unknown as OrderRecord);
+}
+
+export async function deleteOrder(id: string): Promise<{ id: string }> {
+  const db = await connect();
+  const orders = await getOrdersCollection(db);
+  const result = await orders.deleteOne({ id });
+  if (!result.deletedCount) {
+    throw new AdminDataError("That order could not be found.", 404);
   }
   return { id };
 }

@@ -8,6 +8,7 @@ import {
   CategoriesIcon,
   EnquiriesIcon,
   ExternalIcon,
+  OrdersIcon,
   PlusIcon,
   ProductsIcon,
 } from "@/components/admin/icons";
@@ -138,6 +139,7 @@ export default async function DashboardPage() {
           <Link className="admin-btn" href="/admin/products"><PlusIcon size={14}/> New product</Link>
           <Link className="admin-btn" href="/admin/categories"><PlusIcon size={14}/> New category</Link>
           <Link className="admin-btn" href="/admin/blogs"><PlusIcon size={14}/> New blog</Link>
+          <Link className="admin-btn" href="/admin/orders"><OrdersIcon size={14}/> View orders</Link>
           <Link className="admin-btn" href="/admin/enquiries"><EnquiriesIcon size={14}/> View enquiries</Link>
         </div>
       </div>

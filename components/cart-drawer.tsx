@@ -24,7 +24,7 @@ export function CartDrawer() {
     closeDrawer,
     updateQuantity,
     removeItem,
-    openOrder,
+    goToCheckout,
   } = useCart();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -183,16 +183,16 @@ export function CartDrawer() {
               <button
                 type="button"
                 className="btn btn-primary btn-lg w-full"
-                onClick={openOrder}
+                onClick={goToCheckout}
               >
-                Place order
+                Proceed to checkout
                 <ArrowRight className="btn-icon arrow-icon" />
               </button>
               <p className="drawer-note drawer-note-center">
                 <ClockIcon aria-hidden="true" />
                 <span>
-                  Next you&apos;ll fill a short order form. Final bulk price and
-                  GST are confirmed by our team.
+                  Next you&apos;ll add delivery details and pay Cash on
+                  Delivery. Final bulk price and GST are confirmed by our team.
                 </span>
               </p>
             </footer>

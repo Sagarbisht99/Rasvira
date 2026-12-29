@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { getEmailError, getIndianMobileError } from "@/lib/validation";
 import { useEnquiry } from "./enquiry-context";
 import { useSite } from "./site-provider";
 import { ArrowRight, CheckIcon, CloseIcon, SparkleIcon, WhatsappIcon } from "./ui";
@@ -9,16 +10,15 @@ type EnquiryValues = { name: string; email: string; phone: string; message: stri
 type EnquiryErrors = Partial<Record<keyof EnquiryValues, string>>;
 
 const EMPTY_VALUES: EnquiryValues = { name: "", email: "", phone: "", message: "" };
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_PATTERN = /^[6-9]\d{9}$/;
+
 
 function validate(values: EnquiryValues): EnquiryErrors {
   const errors: EnquiryErrors = {};
   if (values.name.trim().length < 2) errors.name = "Please enter your name.";
-  if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = "Please enter a valid email address.";
-  const digits = values.phone.replace(/\D/g, "");
-  const phone = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
-  if (!PHONE_PATTERN.test(phone)) errors.phone = "Please enter a valid 10-digit mobile number.";
+  const emailError = getEmailError(values.email);
+  if (emailError) errors.email = emailError;
+  const phoneError = getIndianMobileError(values.phone);
+  if (phoneError) errors.phone = phoneError;
   if (values.message.trim().length < 5) errors.message = "Please write a short message (at least 5 characters).";
   return errors;
 }

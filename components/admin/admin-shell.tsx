@@ -14,6 +14,7 @@ import {
   DashboardIcon,
   EnquiriesIcon,
   ExternalIcon,
+  OrdersIcon,
   LogoutIcon,
   BlogsIcon,
   ProductsIcon,
@@ -35,6 +36,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/categories", label: "Categories", icon: CategoriesIcon },
   { href: "/admin/blogs", label: "Blogs", icon: BlogsIcon },
   { href: "/admin/testimonials", label: "Testimonials", icon: TestimonialsIcon },
+  { href: "/admin/orders", label: "Orders", icon: OrdersIcon },
   { href: "/admin/enquiries", label: "Enquiries", icon: EnquiriesIcon },
   { href: "/admin/settings", label: "Settings", icon: SettingsIcon },
 ];
@@ -48,6 +50,7 @@ const ROUTE_META: { match: (pathname: string) => boolean; title: string; subtitl
   { match: (p) => p.startsWith("/admin/blogs/new"), title: "New story", subtitle: "Add a journal story" },
   { match: (p) => p.startsWith("/admin/blogs"), title: "Blogs", subtitle: "Manage journal stories and recipes" },
   { match: (p) => p.startsWith("/admin/testimonials"), title: "Testimonials", subtitle: "Manage buyer quotes and photos" },
+  { match: (p) => p.startsWith("/admin/orders"), title: "Orders", subtitle: "Review and fulfil cash-on-delivery orders" },
   { match: (p) => p.startsWith("/admin/enquiries"), title: "Enquiries", subtitle: "Review incoming enquiries" },
   { match: (p) => p.startsWith("/admin/settings"), title: "Settings", subtitle: "Site identity and contact details" },
 ];

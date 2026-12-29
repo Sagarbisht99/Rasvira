@@ -2,6 +2,7 @@ import type { SiteIdentity } from "@/lib/site-data";
 import type {
   ArticleRecord,
   CategoryRecord,
+  OrderRecord,
   ProductRecord,
   TestimonialRecord,
 } from "@/lib/db";
@@ -64,3 +65,26 @@ export type AdminEnquiriesResult = Enriched<{
   enquiries: AdminEnquiry[];
   counts: EnquiryCounts;
 }>;
+
+export type AdminOrderStatus =
+  | "new"
+  | "confirmed"
+  | "packed"
+  | "shipped"
+  | "delivered"
+  | "cancelled";
+
+export type AdminOrder = Omit<OrderRecord, "createdAt" | "updatedAt"> & {
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type OrderCounts = {
+  total: number;
+  new: number;
+  confirmed: number;
+  packed: number;
+  shipped: number;
+  delivered: number;
+  cancelled: number;
+};

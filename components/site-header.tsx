@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./rasvira-logo";
@@ -67,12 +68,13 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { openEnquiry } = useEnquiry();
   const { itemCount, openDrawer } = useCart();
-  const { site, collections, deal } = useSite();
+  const { site, collections } = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const shopRef = useRef<HTMLDivElement>(null);
+  const shopCloseTimer = useRef<number | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -83,6 +85,26 @@ export function SiteHeader() {
 
   /* Close the mobile nav after any link tap. */
   const closeMenu = () => setMenuOpen(false);
+
+  const clearShopCloseTimer = () => {
+    if (shopCloseTimer.current !== null) {
+      window.clearTimeout(shopCloseTimer.current);
+      shopCloseTimer.current = null;
+    }
+  };
+  const openShop = () => {
+    clearShopCloseTimer();
+    setShopOpen(true);
+  };
+  const closeShopSoon = () => {
+    clearShopCloseTimer();
+    shopCloseTimer.current = window.setTimeout(() => {
+      shopCloseTimer.current = null;
+      setShopOpen(false);
+    }, 220);
+  };
+
+  useEffect(() => clearShopCloseTimer, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -210,8 +232,8 @@ export function SiteHeader() {
             <div
               ref={shopRef}
               className={`nav-shop ${shopOpen ? "is-open" : ""}`}
-              onMouseEnter={() => setShopOpen(true)}
-              onMouseLeave={() => setShopOpen(false)}
+              onMouseEnter={openShop}
+              onMouseLeave={closeShopSoon}
             >
               <Link
                 href="/collections/shop-all"
@@ -226,50 +248,40 @@ export function SiteHeader() {
               </Link>
 
               <div id="shop-menu" className="nav-shop-panel">
-                <div className="nav-shop-card">
-                  <div className="nav-shop-list">
+                <div className="nav-shop-mega">
+                  <div className="nav-shop-mega-head">
                     <p className="nav-shop-kicker">Shop by category</p>
+                    <Link
+                      href="/collections/shop-all"
+                      className="nav-shop-mega-all"
+                      onClick={() => setShopOpen(false)}
+                    >
+                      View all products
+                      <ArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </div>
+                  <div className="nav-shop-grid">
                     {collections.map((collection) => (
                       <Link
                         key={collection.slug}
                         href={`/collections/${collection.slug}`}
-                        className="nav-shop-link"
+                        className="nav-shop-cat"
                         onClick={() => setShopOpen(false)}
                       >
-                        <span className="nav-shop-num">{collection.index}</span>
-                        <span className="nav-shop-copy">
-                          <strong>{collection.title}</strong>
-                          <small>{collection.tagline}</small>
+                        <span className="nav-shop-cat-media">
+                          <Image
+                            src={collection.image}
+                            alt=""
+                            fill
+                            sizes="(min-width: 1280px) 14vw, 20vw"
+                            className="object-cover"
+                          />
                         </span>
-                        <ArrowUpRight className="nav-shop-arrow" aria-hidden="true" />
+                        <span className="nav-shop-cat-name">
+                          {collection.title}
+                        </span>
                       </Link>
                     ))}
-                  </div>
-
-                  <div className="nav-shop-aside">
-                    <p className="nav-shop-kicker">Fast sellers this week</p>
-                    {deal ? (
-                      <Link
-                        href={`/products/${deal.slug}`}
-                        className="nav-shop-feature"
-                        onClick={() => setShopOpen(false)}
-                      >
-                        <span className="nav-shop-feature-tag">Ready for bulk supply</span>
-                        <strong>{deal.name}</strong>
-                        <small>{deal.short}</small>
-                        <span className="nav-shop-feature-price">
-                          Bulk prices on request
-                        </span>
-                      </Link>
-                    ) : null}
-                    <Link
-                      href="/collections/shop-all"
-                      className="nav-shop-all"
-                      onClick={() => setShopOpen(false)}
-                    >
-                      See all products
-                      <ArrowUpRight aria-hidden="true" />
-                    </Link>
                   </div>
                 </div>
               </div>

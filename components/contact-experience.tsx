@@ -26,6 +26,7 @@ import {
   CONTACT_DESKS,
   CONTACT_FAQS,
 } from "@/lib/site-data";
+import { getEmailError, getIndianMobileError } from "@/lib/validation";
 
 type FormValues = {
   name: string;
@@ -43,21 +44,18 @@ const EMPTY_FORM: FormValues = {
   message: "",
 };
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_PATTERN = /^[6-9]\d{9}$/;
-
 function validate(values: FormValues): FormErrors {
   const errors: FormErrors = {};
   if (values.name.trim().length < 2) {
     errors.name = "Please enter your name.";
   }
-  if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = "Please enter a valid email address.";
+  const emailError = getEmailError(values.email);
+  if (emailError) {
+    errors.email = emailError;
   }
-  const digits = values.phone.replace(/\D/g, "");
-  const phone = digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
-  if (!PHONE_PATTERN.test(phone)) {
-    errors.phone = "Please enter a valid 10-digit mobile number.";
+  const phoneError = getIndianMobileError(values.phone);
+  if (phoneError) {
+    errors.phone = phoneError;
   }
   if (values.message.trim().length < 5) {
     errors.message = "Please write a short message (at least 5 characters).";

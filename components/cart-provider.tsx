@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/catalog-data";
 import {
   cartSubtotal,
@@ -21,7 +22,6 @@ import {
   type AddItemOptions,
   type CartContextValue,
 } from "./cart-context";
-import { OrderModal } from "./order-modal";
 import { CheckIcon } from "./ui";
 
 const STORAGE_KEY = "rasvira-cart-v1";
@@ -108,6 +108,7 @@ function getServerSnapshot() {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
   const cartRaw = useSyncExternalStore(
     subscribeCart,
     readCartRaw,
@@ -116,7 +117,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const items = useMemo(() => parseCart(cartRaw), [cartRaw]);
 
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [orderOpen, setOrderOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
 
@@ -179,7 +179,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
       if (options?.openDrawer) {
         setToastMessage(null);
-        setOrderOpen(false);
         setDrawerOpen(true);
         return;
       }
@@ -232,20 +231,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const openDrawer = useCallback(() => {
     setToastMessage(null);
-    setOrderOpen(false);
     setDrawerOpen(true);
   }, []);
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
 
-  const openOrder = useCallback(() => {
+  const goToCheckout = useCallback(() => {
     if (parseCart(readCartRaw()).length === 0) return;
     setToastMessage(null);
     setDrawerOpen(false);
-    setOrderOpen(true);
-  }, []);
-
-  const closeOrder = useCallback(() => setOrderOpen(false), []);
+    router.push("/checkout");
+  }, [router]);
 
   const itemCount = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
@@ -261,7 +257,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       total,
       drawerOpen,
-      orderOpen,
       toastMessage,
       addedProductId,
       addItem,
@@ -270,8 +265,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       clearCart,
       openDrawer,
       closeDrawer,
-      openOrder,
-      closeOrder,
+      goToCheckout,
     }),
     [
       items,
@@ -279,7 +273,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
       subtotal,
       total,
       drawerOpen,
-      orderOpen,
       toastMessage,
       addedProductId,
       addItem,
@@ -288,8 +281,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       clearCart,
       openDrawer,
       closeDrawer,
-      openOrder,
-      closeOrder,
+      goToCheckout,
     ],
   );
 
@@ -297,7 +289,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     <CartContext.Provider value={value}>
       {children}
       <CartDrawer />
-      <OrderModal />
 
       {toastMessage ? (
         <div className="toast" role="status" aria-live="polite">

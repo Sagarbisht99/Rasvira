@@ -11,11 +11,13 @@ import {
   deleteArticle,
   deleteCategory,
   deleteEnquiry,
+  deleteOrder,
   deleteProduct,
   deleteTestimonial,
   updateArticle,
   updateCategory,
   updateEnquiryStatus,
+  updateOrderStatus,
   updateProduct,
   updateSettings,
   updateTestimonial,
@@ -251,6 +253,31 @@ export async function updateEnquiryStatusAction(id: string, status: string): Pro
   if (auth) return auth;
   try { await updateEnquiryStatus(id, status); revalidatePath("/admin/enquiries"); revalidatePath("/admin"); return { ok: true }; }
   catch (error) { return toState(error); }
+}
+export async function deleteOrderAction(id: string): Promise<ActionState> {
+  const auth = await requireAdmin();
+  if (auth) return auth;
+  try {
+    await deleteOrder(id);
+    revalidatePath("/admin/orders");
+    revalidatePath("/admin");
+    return { ok: true };
+  } catch (error) {
+    return toState(error);
+  }
+}
+export async function updateOrderStatusAction(id: string, status: string): Promise<ActionState> {
+  const auth = await requireAdmin();
+  if (auth) return auth;
+  try {
+    await updateOrderStatus(id, status);
+    revalidatePath("/admin/orders");
+    revalidatePath("/admin/orders/" + id);
+    revalidatePath("/admin");
+    return { ok: true };
+  } catch (error) {
+    return toState(error);
+  }
 }
 export async function deleteTestimonialAction(id: string): Promise<ActionState> {
   const auth = await requireAdmin();
