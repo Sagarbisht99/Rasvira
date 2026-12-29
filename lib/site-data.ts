@@ -18,7 +18,7 @@ export type SiteIdentity = {
 export const SITE: SiteIdentity = {
   name: "Rasvira",
   tagline: "Real Taste of Indian Food",
-  since: 1998,
+  since: 2021,
   phoneDisplay: "+91-8850269277",
   phoneHref: "tel:+918850269277",
   phoneDisplaySecondary: "099307 30195",
@@ -151,40 +151,40 @@ export const REVIEWS: Review[] = [
 /* ------------------------------- About page ------------------------------- */
 
 export const ABOUT_STATS = [
-  { value: "25+", label: "years in the kitchen", note: "Serving Mumbai since 1998" },
+  { value: "5", label: "years in the kitchen", note: "Serving Mumbai since 2021" },
   { value: "40+", label: "spices, mixes and daily items", note: "Ground and packed in small batches" },
-  { value: "12k+", label: "happy households", note: "Across 140+ Indian cities" },
-  { value: "300+", label: "celebrations catered", note: "Weddings, poojas and big family meals" },
+  { value: "100%", label: "small-batch grinding", note: "Roasted, ground and tasted in Mumbai" },
+  { value: "Pan-India", label: "bulk delivery", note: "GST invoice on every order" },
 ];
 
 export const JOURNEY = [
   {
-    year: "1998",
+    year: "2021",
     title: "A small kitchen opens.",
-    text: "Nani Rasvira starts her first stone chakki on Heritage Lane, Mumbai. The day's menu is one handwritten page, and the first plate leaves the kitchen at eight in the morning.",
+    text: "Nani Rasvira starts her first stone chakki on Heritage Lane, Mumbai. The first batches of garam masala and chai masala are hand-packed for neighbours and local shops.",
   },
   {
-    year: "2003",
-    title: "The dining room fills up.",
-    text: "Word of mouth brings long lines for her thalis. The family takes over the shop next door, adds tables and starts serving the full menu from early morning to late night.",
+    year: "2022",
+    title: "The first regular buyers.",
+    text: "Word of mouth brings nearby kirana shops and home kitchens back for refills. The family starts taking small bulk orders and packing fixed-weight pouches.",
   },
   {
-    year: "2012",
-    title: "The spice counter.",
-    text: "Guests keep asking to take her masalas home. We start hand-packing small batches of garam masala and chai masala at the front counter.",
-  },
-  {
-    year: "2018",
+    year: "2023",
     title: "A proper grinding room.",
     text: "A separate cool chakki room and a small tasting table join the kitchen. Every batch is now ground, rested and checked in one place.",
   },
   {
-    year: "2022",
-    title: "Five-minute gravies.",
-    text: "Our chefs turn our popular dishes — butter chicken, shahi korma, dal makhani — into ready-to-cook mixes for busy weekdays.",
+    year: "2024",
+    title: "Ready-to-cook mixes.",
+    text: "Our chefs turn popular dishes — butter chicken, shahi korma, dal makhani — into easy weekday gravies and marinades.",
   },
   {
-    year: "2024",
+    year: "2025",
+    title: "Wholesale supply grows.",
+    text: "Shops, restaurants and caterers across Mumbai start placing monthly orders, and we add batch codes and best-before dates to every pack.",
+  },
+  {
+    year: "2026",
     title: "The shelf goes online.",
     text: "Rasvira packs start going from Mumbai to kitchens all over India, with the same small-batch care in every box.",
   },

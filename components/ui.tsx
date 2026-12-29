@@ -555,7 +555,7 @@ export function RotatingSeal({ className }: { className?: string }) {
             textLength="266"
             lengthAdjust="spacing"
           >
-            100% NATURAL • SLOW ROASTED • SINCE 1998 •
+            100% NATURAL • SLOW ROASTED • SINCE 2021 •
           </textPath>
         </text>
       </svg>

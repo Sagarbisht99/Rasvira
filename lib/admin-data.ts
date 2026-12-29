@@ -1116,7 +1116,7 @@ function parseSettingsInput(raw: unknown): SiteIdentity {
 
   const since = readNumber(body.since);
   if (since === undefined || !Number.isInteger(since) || since < 1900 || since > 2100) {
-    fieldErrors.since = "Enter the founding year, e.g. 1998.";
+    fieldErrors.since = "Enter the founding year, e.g. 2021.";
   }
 
   const phoneDisplay = readText(body.phoneDisplay);

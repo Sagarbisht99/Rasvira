@@ -130,7 +130,7 @@ export default async function ArticlePage({ params }: ArticleRouteProps) {
               </span>
               <span>
                 <strong>By the Rasvira Kitchen</strong>
-                <small>Grinding, roasting &amp; tasting in Mumbai since 1998</small>
+                <small>Grinding, roasting &amp; tasting in Mumbai since 2021</small>
               </span>
             </div>
           </header>

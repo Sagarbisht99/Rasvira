@@ -34,7 +34,7 @@ import {
 export const metadata: Metadata = {
   title: "About Us — Wholesale Masala Supplier in Mumbai",
   description:
-    "Rasvira has been a wholesale masala supplier in Mumbai since 1998. We sell stone-ground spices, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
+    "Rasvira has been a wholesale masala supplier in Mumbai since 2021. We sell stone-ground spices, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
   keywords: [
     "about Rasvira",
     "Rasvira masale Mumbai",
@@ -49,17 +49,17 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About Rasvira — Wholesale Masala Supplier in Mumbai",
     description:
-      "Since 1998, Rasvira has sold stone-ground masalas, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
+      "Since 2021, Rasvira has sold stone-ground masalas, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
     url: "/about",
     siteName: "Rasvira",
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: "/images/about-hero.jpg",
-        width: 1279,
-        height: 853,
-        alt: "Rasvira spice packs",
+        url: "/images/about-hero-rasvira.jpg",
+        width: 1080,
+        height: 720,
+        alt: "Rasvira Premium Classic Series masala packs",
       },
     ],
   },
@@ -67,8 +67,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "About Rasvira — Wholesale Masala Supplier in Mumbai",
     description:
-      "Masalas, whole spices and our own blends in bulk from our Mumbai kitchen since 1998.",
-    images: ["/images/about-hero.jpg"],
+      "Masalas, whole spices and our own blends in bulk from our Mumbai kitchen since 2021.",
+    images: ["/images/about-hero-rasvira.jpg"],
   },
   robots: {
     index: true,
@@ -116,7 +116,7 @@ export default async function AboutPage() {
         url: `${SITE_URL}/about`,
         name: "About Rasvira — Wholesale Masala Supplier in Mumbai",
         description:
-          "Rasvira has been a wholesale masala supplier in Mumbai since 1998. We sell stone-ground spices, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
+          "Rasvira has been a wholesale masala supplier in Mumbai since 2021. We sell stone-ground spices, whole spices and our own blends in bulk to shops, restaurants, caterers and distributors across India.",
         isPartOf: {
           "@type": "WebSite",
           "@id": `${SITE_URL}/#website`,
@@ -134,10 +134,10 @@ export default async function AboutPage() {
         },
         primaryImageOfPage: {
           "@type": "ImageObject",
-          url: `${SITE_URL}/images/about-hero.jpg`,
-          width: 1279,
-          height: 853,
-          caption: "Rasvira spice packs",
+          url: `${SITE_URL}/images/about-hero-rasvira.jpg`,
+          width: 1080,
+          height: 720,
+          caption: "Rasvira Premium Classic Series masala packs",
         },
         breadcrumb: { "@id": `${SITE_URL}/about#breadcrumb` },
       },
@@ -180,18 +180,18 @@ export default async function AboutPage() {
           <div className="about-hero-copy" data-reveal>
             <p className="eyebrow">
               <SparkleIcon className="eyebrow-icon" />
-              Our story · Since 1998
+              Our story · Since 2021
             </p>
             <h1 id="about-heading" className="about-hero-title">
-              Ground slowly. <em>Since 1998.</em>
+              Ground slowly. <em>Since 2021.</em>
             </h1>
             <p className="about-hero-lede">
-              Rasvira started in 1998 with one stone chakki, a handwritten list
+              Rasvira started in 2021 with one stone chakki, a handwritten list
               of thirteen spices and one simple belief: everyday Indian food
               should get the same care as a Sunday feast.
             </p>
             <p className="about-hero-text">
-              Twenty-five years later, we are still in the same Mumbai kitchen.
+              Five years later, we are still in the same Mumbai kitchen.
               We still roast in small kadhais and taste every batch before we
               pack it.
             </p>
@@ -208,17 +208,17 @@ export default async function AboutPage() {
             </div>
 
             <ul className="about-hero-chips" aria-label="Rasvira at a glance">
-              <li>25+ years in Mumbai</li>
+              <li>Since 2021 in Mumbai</li>
               <li>Ground on stone in small lots</li>
-              <li>12,000+ kitchens served</li>
+              <li>Bulk supply across India</li>
             </ul>
           </div>
 
           <div className="about-hero-art" data-reveal>
             <div className="about-hero-frame">
               <Image
-                src="/images/about-hero.jpg"
-                alt="Rasvira spice packs — sambhar powder, garam masala, chicken masala, mutton masala and ragi flour"
+                src="/images/about-hero-rasvira.jpg"
+                alt="Rasvira Premium Classic Series masala packs — cumin, turmeric, poha, biryani masala and paneer tikka marinade"
                 fill
                 priority
                 sizes="(max-width: 899px) 92vw, 44vw"
@@ -235,7 +235,7 @@ export default async function AboutPage() {
                 Good masala takes time. You can smell the difference long before
                 you taste it.
               </p>
-              <small>Nani Rasvira · Founder</small>
+              <small>Joyi Kitty Joseph · Founder</small>
             </div>
             <div className="about-hero-seal" aria-hidden="true">
               <RotatingSeal />
@@ -282,7 +282,7 @@ export default async function AboutPage() {
             </p>
             <p className="about-meaning-text">
               Put together, Rasvira means the one who brings that taste to the
-              table. Nani gave herself this job in 1998, and all of us have done
+              table. Nani gave herself this job in 2021, and all of us have done
               it since.
             </p>
             <Link href="/collections/shop-all" className="section-link">
@@ -325,7 +325,7 @@ export default async function AboutPage() {
                 Our journey so far
               </p>
               <h2 id="journey-heading" className="section-title">
-                Twenty-five years, <em>one step at a time.</em>
+                Since 2021, <em>one step at a time.</em>
               </h2>
             </div>
             <div className="sec-aside">
