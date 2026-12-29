@@ -15,7 +15,6 @@ import {
   MailIcon,
   MapPinIcon,
   MenuIcon,
-  PhoneIcon,
   SparkleIcon,
 } from "./ui";
 
@@ -142,7 +141,9 @@ export function SiteHeader() {
         <div className="container-r top-contact-inner">
           <div className="top-contact-group">
             <a href={site.phoneHref} className="top-contact-item">
-              <PhoneIcon aria-hidden="true" />
+              <span className="top-contact-emoji" aria-hidden="true">
+                📞
+              </span>
               <span>{site.phoneDisplay}</span>
             </a>
             {site.phoneDisplaySecondary ? (
@@ -150,7 +151,9 @@ export function SiteHeader() {
                 href={site.phoneHrefSecondary ?? site.phoneHref}
                 className="top-contact-item"
               >
-                <PhoneIcon aria-hidden="true" />
+                <span className="top-contact-emoji" aria-hidden="true">
+                  📞
+                </span>
                 <span>{site.phoneDisplaySecondary}</span>
               </a>
             ) : null}
@@ -210,19 +213,17 @@ export function SiteHeader() {
               onMouseEnter={() => setShopOpen(true)}
               onMouseLeave={() => setShopOpen(false)}
             >
-              <button
-                type="button"
+              <Link
+                href="/collections/shop-all"
                 className={`nav-link nav-shop-trigger ${
                   shopActive ? "is-active" : ""
                 }`}
-                aria-expanded={shopOpen}
-                aria-controls="shop-menu"
-                aria-haspopup="true"
-                onClick={() => setShopOpen((open) => !open)}
+                aria-current={shopActive ? "page" : undefined}
+                onClick={() => setShopOpen(false)}
               >
-                Products
+                Shops
                 <ChevronDownIcon className="nav-shop-chevron" aria-hidden="true" />
-              </button>
+              </Link>
 
               <div id="shop-menu" className="nav-shop-panel">
                 <div className="nav-shop-card">
@@ -356,7 +357,7 @@ export function SiteHeader() {
             <nav className="mobile-nav" aria-label="Mobile navigation">
               {[
                 HOME_LINK,
-                { id: "shop", label: "All Products", href: "/collections/shop-all" },
+                { id: "shop", label: "All Shops", href: "/collections/shop-all" },
                 ...NAV_LINKS,
               ].map((link, index) => (
                 <Link
@@ -415,9 +416,18 @@ export function SiteHeader() {
                 View cart{itemCount > 0 ? ` (${itemCount})` : ""}
               </button>
               <a href={site.phoneHref} className="mobile-phone">
-                <PhoneIcon />
+                <span aria-hidden="true">📞</span>
                 {site.phoneDisplay}
               </a>
+              {site.phoneDisplaySecondary ? (
+                <a
+                  href={site.phoneHrefSecondary ?? site.phoneHref}
+                  className="mobile-phone"
+                >
+                  <span aria-hidden="true">📞</span>
+                  {site.phoneDisplaySecondary}
+                </a>
+              ) : null}
               <p className="mobile-panel-note">
                 Bulk team · {site.careHours}
               </p>

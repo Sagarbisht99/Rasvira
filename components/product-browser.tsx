@@ -28,6 +28,46 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
 
 const PAGE_SIZE = 12;
 
+type PriceRange = "all" | "under-100" | "100-199" | "200-299" | "300-plus";
+
+const PRICE_RANGES: { value: PriceRange; label: string }[] = [
+  { value: "all", label: "All prices" },
+  { value: "under-100", label: "Under ₹100" },
+  { value: "100-199", label: "₹100 – ₹199" },
+  { value: "200-299", label: "₹200 – ₹299" },
+  { value: "300-plus", label: "₹300+" },
+];
+
+function inPriceRange(price: number | undefined, range: PriceRange) {
+  if (range === "all") return true;
+  if (price === undefined) return false;
+  switch (range) {
+    case "under-100":
+      return price < 100;
+    case "100-199":
+      return price >= 100 && price < 200;
+    case "200-299":
+      return price >= 200 && price < 300;
+    case "300-plus":
+      return price >= 300;
+    default:
+      return true;
+  }
+}
+
+function productHaystack(product: Product) {
+  return [
+    product.name,
+    product.short,
+    product.meta ?? "",
+    product.tag ?? "",
+    product.notes.join(" "),
+    product.meta ?? "",
+  ]
+    .join(" ")
+    .toLowerCase();
+}
+
 type ProductBrowserProps = {
   products: Product[];
   collections: Collection[];
@@ -45,6 +85,7 @@ export function ProductBrowser({
   const [collectionFilter, setCollectionFilter] = useState<
     CollectionSlug | "all"
   >("all");
+  const [priceRange, setPriceRange] = useState<PriceRange>("all");
   const [page, setPage] = useState(1);
   const searchRef = useRef<HTMLInputElement>(null);
   const catalogueRef = useRef<HTMLDivElement>(null);
@@ -61,6 +102,10 @@ export function ProductBrowser({
     setCollectionFilter(value);
     setPage(1);
   };
+  const handlePriceRange = (value: PriceRange) => {
+    setPriceRange(value);
+    setPage(1);
+  };
 
   const collectionLabel = useMemo(() => {
     if (collectionFilter === "all") return null;
@@ -75,6 +120,32 @@ export function ProductBrowser({
     [isShopAll, products, activeCollection],
   );
 
+  const priceCounts = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    const counts: Record<PriceRange, number> = {
+      all: 0,
+      "under-100": 0,
+      "100-199": 0,
+      "200-299": 0,
+      "300-plus": 0,
+    };
+    baseProducts.forEach((product) => {
+      if (
+        collectionFilter !== "all" &&
+        product.collection !== collectionFilter
+      ) {
+        return;
+      }
+      if (needle && !productHaystack(product).includes(needle)) return;
+      PRICE_RANGES.forEach((range) => {
+        if (inPriceRange(product.price, range.value)) {
+          counts[range.value] += 1;
+        }
+      });
+    });
+    return counts;
+  }, [baseProducts, collectionFilter, query]);
+
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
 
@@ -82,18 +153,11 @@ export function ProductBrowser({
       if (collectionFilter !== "all" && product.collection !== collectionFilter) {
         return false;
       }
+      if (!inPriceRange(product.price, priceRange)) {
+        return false;
+      }
       if (!needle) return true;
-      const haystack = [
-        product.name,
-        product.short,
-        product.meta ?? "",
-        product.tag ?? "",
-        product.notes.join(" "),
-        product.meta ?? "",
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(needle);
+      return productHaystack(product).includes(needle);
     });
 
     const sorted = [...result];
@@ -114,7 +178,7 @@ export function ProductBrowser({
         break;
     }
     return sorted;
-  }, [baseProducts, query, sort, collectionFilter]);
+  }, [baseProducts, query, sort, collectionFilter, priceRange]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -123,12 +187,14 @@ export function ProductBrowser({
   const hasActiveFilters =
     query.trim().length > 0 ||
     sort !== "featured" ||
+    priceRange !== "all" ||
     (isShopAll && collectionFilter !== "all");
 
   const resetAll = () => {
     setQuery("");
     setSort("featured");
     setCollectionFilter("all");
+    setPriceRange("all");
     setPage(1);
   };
 
@@ -146,62 +212,6 @@ export function ProductBrowser({
   return (
     <div ref={catalogueRef} className="browser" id="catalogue">
       <div className="browser-bar">
-        {isShopAll ? (
-          <div className="chips" role="group" aria-label="Filter by category">
-            <button
-              type="button"
-              className={`chip ${collectionFilter === "all" ? "is-active" : ""}`}
-              aria-pressed={collectionFilter === "all"}
-              onClick={() => handleCollectionFilter("all")}
-            >
-              Everything
-              <span className="chip-count">{products.length}</span>
-            </button>
-            {collections.map((collection) => {
-              const count = products.filter(
-                (product) => product.collection === collection.slug,
-              ).length;
-              const isActive = collectionFilter === collection.slug;
-              return (
-                <button
-                  key={collection.slug}
-                  type="button"
-                  className={`chip ${isActive ? "is-active" : ""}`}
-                  aria-pressed={isActive}
-                  onClick={() => handleCollectionFilter(collection.slug)}
-                >
-                  {collection.shortTitle}
-                  <span className="chip-count">{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="chips" role="group" aria-label="Browse other categories">
-            <Link href="/collections/shop-all" className="chip">
-              Everything
-              <span className="chip-count">{products.length}</span>
-            </Link>
-            {collections.map((collection) => {
-              const isActive = collection.slug === activeCollection;
-              const count = products.filter(
-                (product) => product.collection === collection.slug,
-              ).length;
-              return (
-                <Link
-                  key={collection.slug}
-                  href={`/collections/${collection.slug}`}
-                  className={`chip ${isActive ? "is-active" : ""}`}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {collection.shortTitle}
-                  <span className="chip-count">{count}</span>
-                </Link>
-              );
-            })}
-          </div>
-        )}
-
         <div className="browser-tools">
           <label className="search-field">
             <span className="sr-only">Search products</span>
@@ -248,6 +258,108 @@ export function ProductBrowser({
         </div>
       </div>
 
+      <div className="browser-layout">
+        <aside className="browser-sidebar" aria-label="Filter products">
+          <div className="filter-card">
+            <p className="filter-card-title">
+              {isShopAll ? "Categories" : "Browse categories"}
+            </p>
+            {isShopAll ? (
+              <div
+                className="filter-list"
+                role="group"
+                aria-label="Filter by category"
+              >
+                <button
+                  type="button"
+                  className={`filter-option ${
+                    collectionFilter === "all" ? "is-active" : ""
+                  }`}
+                  aria-pressed={collectionFilter === "all"}
+                  onClick={() => handleCollectionFilter("all")}
+                >
+                  <span>Everything</span>
+                  <span className="filter-count">{products.length}</span>
+                </button>
+                {collections.map((collection) => {
+                  const count = products.filter(
+                    (product) => product.collection === collection.slug,
+                  ).length;
+                  const isActive = collectionFilter === collection.slug;
+                  return (
+                    <button
+                      key={collection.slug}
+                      type="button"
+                      className={`filter-option ${isActive ? "is-active" : ""}`}
+                      aria-pressed={isActive}
+                      onClick={() => handleCollectionFilter(collection.slug)}
+                    >
+                      <span>{collection.title}</span>
+                      <span className="filter-count">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div
+                className="filter-list"
+                role="group"
+                aria-label="Browse other categories"
+              >
+                <Link href="/collections/shop-all" className="filter-option">
+                  <span>Everything</span>
+                  <span className="filter-count">{products.length}</span>
+                </Link>
+                {collections.map((collection) => {
+                  const isActive = collection.slug === activeCollection;
+                  const count = products.filter(
+                    (product) => product.collection === collection.slug,
+                  ).length;
+                  return (
+                    <Link
+                      key={collection.slug}
+                      href={`/collections/${collection.slug}`}
+                      className={`filter-option ${isActive ? "is-active" : ""}`}
+                      aria-current={isActive ? "page" : undefined}
+                    >
+                      <span>{collection.title}</span>
+                      <span className="filter-count">{count}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <div className="filter-card">
+            <p className="filter-card-title">Price</p>
+            <div
+              className="filter-list"
+              role="group"
+              aria-label="Filter by price"
+            >
+              {PRICE_RANGES.map((range) => {
+                const isActive = priceRange === range.value;
+                return (
+                  <button
+                    key={range.value}
+                    type="button"
+                    className={`filter-option ${isActive ? "is-active" : ""}`}
+                    aria-pressed={isActive}
+                    onClick={() => handlePriceRange(range.value)}
+                  >
+                    <span>{range.label}</span>
+                    <span className="filter-count">
+                      {priceCounts[range.value]}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </aside>
+
+        <div className="browser-main">
       <div className="browser-meta" aria-live="polite">
         <p>
           {filtered.length === 0 ? (
@@ -285,7 +397,7 @@ export function ProductBrowser({
 
       {visible.length > 0 ? (
         <>
-          <div className="prod-grid prod-grid-4">
+          <div className="prod-grid prod-grid-3">
             {visible.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index % 8} />
             ))}
@@ -328,6 +440,8 @@ export function ProductBrowser({
           </div>
         </div>
       )}
+        </div>
+      </div>
     </div>
   );
 }

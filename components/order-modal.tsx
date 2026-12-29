@@ -217,6 +217,22 @@ function OrderDialog({ closeOrder }: { closeOrder: () => void }) {
     }
   };
 
+  const orderWhatsappHref = (() => {
+    try {
+      const url = new URL(site.whatsappHref);
+      const lines = [values.message.trim()];
+      if (values.name.trim()) lines.push(`Name: ${values.name.trim()}`);
+      if (values.phone.trim()) lines.push(`Phone: ${values.phone.trim()}`);
+      if (values.address.trim()) {
+        lines.push(`Address: ${values.address.trim()}`);
+      }
+      url.searchParams.set("text", lines.filter(Boolean).join("\n"));
+      return url.toString();
+    } catch {
+      return site.whatsappHref;
+    }
+  })();
+
   return (
     <div className="enquiry-layer order-layer">
       <div className="enquiry-backdrop" onClick={closeOrder} aria-hidden="true" />
@@ -424,7 +440,7 @@ function OrderDialog({ closeOrder }: { closeOrder: () => void }) {
                   <textarea
                     id="order-message"
                     name="message"
-                    rows={5}
+                    rows={3}
                     placeholder="We will fill in the masala prices, quantities and total..."
                     value={values.message}
                     onChange={(event) => setField("message", event.target.value)}
@@ -453,7 +469,7 @@ function OrderDialog({ closeOrder }: { closeOrder: () => void }) {
                 </p>
                 <div className="enquiry-form-actions">
                   <a
-                    href={site.whatsappHref}
+                    href={orderWhatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn-outline btn-lg"
