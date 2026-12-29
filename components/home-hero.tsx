@@ -156,10 +156,10 @@ export function HomeHero({ products }: { products: Product[] }) {
           <div className="home-hero-arch-wrap">
             <div className="home-hero-showcase">
               <Image
-                src="/images/hero-product-range.png"
-                alt="The Rasvira wholesale range — masalas, whole spices and bulk packs"
-                width={1080}
-                height={609}
+                src="/images/hero-product-lineup.png"
+                alt="The Rasvira wholesale range — cumin, turmeric, chilli, biryani masala and paneer tikka marinade packs"
+                width={1344}
+                height={757}
                 priority
                 sizes="(max-width: 1023px) 94vw, 54vw"
                 className="home-hero-showcase-img"
