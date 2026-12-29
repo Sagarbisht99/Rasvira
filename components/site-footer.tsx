@@ -251,6 +251,8 @@ export function SiteFooter() {
         <div className="footer-bottom">
           <p>
             © 2026 Rasvira Foods. Bulk spice supplier, Mumbai.
+            <br />
+            <span className="footer-gst">GSTIN: 27AAXFC3300L1Z7</span>
           </p>
           <p className="footer-bottom-right">
             <span className="footer-bottom-dot" aria-hidden="true" />
