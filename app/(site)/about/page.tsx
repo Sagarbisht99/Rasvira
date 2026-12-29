@@ -217,7 +217,7 @@ export default async function AboutPage() {
           <div className="about-hero-art" data-reveal>
             <div className="about-hero-frame">
               <Image
-                src="/images/about-hero-rasvira.jpg"
+                src="/images/hero-about-image.png"
                 alt="Rasvira Premium Classic Series masala packs — cumin, turmeric, poha, biryani masala and paneer tikka marinade"
                 fill
                 priority
