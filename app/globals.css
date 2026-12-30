@@ -14651,8 +14651,8 @@
 
   @media (min-width: 1120px) {
     .shelf-grid {
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
     }
   }
 }
@@ -15363,27 +15363,31 @@
   transform: scale(1.06);
 }
 
+.shelf-card-category .shelf-label {
+  font-size: clamp(0.86rem, 1.1vw, 1rem);
+}
+
 .shelf-band-category {
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 7px;
-  min-height: 86px;
-  padding: 9px 11px 11px;
+  gap: 8px;
+  min-height: 94px;
+  padding: 11px 14px 13px;
 }
 
 .shelf-view-cat {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 8px;
+  padding: 6px 10px;
   border: 1px solid rgba(20, 61, 46, 0.26);
   border-radius: 999px;
   background: rgba(255, 251, 244, 0.58);
   color: var(--forest-deep);
   font-family: var(--font-mono);
-  font-size: 0.51rem;
+  font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.07em;
   line-height: 1;
@@ -15393,7 +15397,7 @@
 }
 
 .shelf-view-cat svg {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
 }
 
 .shelf-card:hover .shelf-view-cat {

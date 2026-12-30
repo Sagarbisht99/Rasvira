@@ -118,7 +118,7 @@ export async function CollectionsGrid() {
                     src={collection.image}
                     alt={collection.imageAlt}
                     fill
-                    sizes="(max-width: 519px) 46vw, (max-width: 819px) 30vw, (max-width: 1119px) 23vw, 14vw"
+                    sizes="(max-width: 519px) 46vw, (max-width: 819px) 30vw, (min-width: 1280px) 290px, 23vw"
                     className="shelf-cat-img"
                   />
                 </span>
