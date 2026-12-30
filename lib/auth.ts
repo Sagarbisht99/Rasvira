@@ -6,7 +6,7 @@ import { io } from "next/cache";
 import { NextResponse } from "next/server";
 
 export const ADMIN_COOKIE_NAME = "rasvira_admin_session";
-export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 days
+export const ADMIN_SESSION_MAX_AGE = 60 * 60 * 2; // 2 hours
 
 export type AdminSession = {
   username: string;
@@ -139,6 +139,7 @@ export async function setAdminSessionCookie(token: string): Promise<void> {
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: ADMIN_SESSION_MAX_AGE,
+    expires: new Date(Date.now() + ADMIN_SESSION_MAX_AGE * 1000),
   });
 }
 

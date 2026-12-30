@@ -64,9 +64,11 @@ function routeMeta(pathname: string) {
 
 export function AdminShell({
   username,
+  expiresAt,
   children,
 }: {
   username: string;
+  expiresAt: number;
   children: ReactNode;
 }) {
   const pathname = usePathname() ?? "/";
@@ -86,6 +88,36 @@ export function AdminShell({
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function expireSession() {
+      if (cancelled) return;
+      try {
+        await fetch("/api/admin/auth/logout", { method: "POST" });
+      } catch {
+        // The server already rejects expired tokens; redirect regardless.
+      }
+      if (cancelled) return;
+      router.replace("/admin/login");
+      router.refresh();
+    }
+
+    const remaining = expiresAt - Date.now();
+    if (remaining <= 0) {
+      void expireSession();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const timer = window.setTimeout(expireSession, remaining);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [expiresAt, router]);
 
   const { title, subtitle } = routeMeta(pathname);
   const isActive = (href: string) => {

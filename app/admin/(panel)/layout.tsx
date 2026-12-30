@@ -27,5 +27,9 @@ async function AdminPanel({ children }: { children: ReactNode }) {
   if (!session) {
     redirect("/admin/login");
   }
-  return <AdminShell username={session.username}>{children}</AdminShell>;
+  return (
+    <AdminShell username={session.username} expiresAt={session.expiresAt}>
+      {children}
+    </AdminShell>
+  );
 }
