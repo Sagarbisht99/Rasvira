@@ -18,6 +18,47 @@ const SAVED_KEY = "rasvira-journal-saved-v1";
 const SAVED_EVENT = "rasvira:journal-saved";
 const PAGE_SIZE = 6;
 
+function normalizeSearchText(value: string) {
+  return value
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+function articleSearchText(article: Article) {
+  const sectionText = article.sections.flatMap((section) => [
+    section.heading ?? "",
+    ...section.paragraphs,
+    ...(section.list ?? []),
+    section.tip ?? "",
+  ]);
+  const recipe = article.recipe;
+  const recipeText = recipe
+    ? [
+        recipe.title,
+        recipe.meta,
+        ...recipe.ingredients,
+        ...recipe.steps,
+        recipe.note ?? "",
+      ]
+    : [];
+  return normalizeSearchText(
+    [
+      article.title,
+      article.excerpt,
+      article.category,
+      article.lesson ?? "",
+      article.tags.join(" "),
+      article.contentHtml ?? "",
+      ...sectionText,
+      ...recipeText,
+    ].join(" "),
+  );
+}
+
 /* A tiny module-level fallback keeps "saved" working when storage is blocked. */
 const memorySaved = { raw: "[]" };
 
@@ -85,20 +126,13 @@ export function JournalArchive({ articles, categories }: JournalArchiveProps) {
   };
 
   const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
+    const terms = normalizeSearchText(query).split(" ").filter(Boolean);
     return articles.filter((article) => {
       if (category !== "all" && article.category !== category) return false;
       if (savedOnly && !saved.includes(article.slug)) return false;
-      if (!needle) return true;
-      const haystack = [
-        article.title,
-        article.excerpt,
-        article.category,
-        article.tags.join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(needle);
+      if (terms.length === 0) return true;
+      const haystack = articleSearchText(article);
+      return terms.every((term) => haystack.includes(term));
     });
   }, [articles, category, query, savedOnly, saved]);
 
