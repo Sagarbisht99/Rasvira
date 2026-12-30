@@ -138,23 +138,40 @@ export async function getSiteIdentity(): Promise<SiteIdentity> {
   }
 }
 
+function filterUsedCollections(
+  collections: Collection[],
+  usedSlugs: Set<string>,
+): Collection[] {
+  return sortCollections(
+    collections.filter((collection) => usedSlugs.has(collection.slug)),
+  );
+}
+
 export async function getCollections(): Promise<Collection[]> {
   "use cache";
   cacheTag(CACHE_TAGS.collections);
+  cacheTag(CACHE_TAGS.products);
   cacheLife("days");
 
   try {
     const db = await getDb();
     await ensureDatabaseReady(db);
     const categories = await getCategoriesCollection(db);
-    const records = await categories
-      .find({}, { projection: { _id: 0 } })
-      .toArray();
-    return sortCollections(
+    const products = await getProductsCollection(db);
+    const [records, productRecords] = await Promise.all([
+      categories.find({}, { projection: { _id: 0 } }).toArray(),
+      products.find({}, { projection: { collection: 1 } }).toArray(),
+    ]);
+    const usedSlugs = new Set(
+      productRecords.map((record) => String(record.collection)),
+    );
+    return filterUsedCollections(
       records.map((record) => toCollection(record as unknown as CategoryRecord)),
+      usedSlugs,
     );
   } catch {
-    return sortCollections(seedCollections);
+    const usedSlugs = new Set(seedProducts.map((product) => product.collection));
+    return filterUsedCollections(seedCollections, usedSlugs);
   }
 }
 

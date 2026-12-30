@@ -81,7 +81,7 @@ export const articles: Article[] = [
         tip: "A pinch of turmeric in a pot of rice turns the grains light gold and adds a mild, natural taste that goes very well with rajma or chole.",
       },
     ],
-    relatedProducts: ["turmeric-powder", "garam-masala", "golden-haldi-blend"],
+    relatedProducts: ["turmeric-powder", "garam-masala", "dry-ginger-powder"],
   },
   {
     slug: "kashmiri-chilli-powder-guide",
@@ -124,7 +124,7 @@ export const articles: Article[] = [
     relatedProducts: [
       "kashmiri-chilli-powder",
       "kashmiri-red-chilli-whole",
-      "tandoori-marinade-mix",
+      "garam-masala",
     ],
   },
   {
@@ -164,7 +164,7 @@ export const articles: Article[] = [
         tip: "Soak a small ball of tamarind in half a cup of hot water for 15 minutes and squeeze it well. That liquid is your sour base — no shop-bought paste needed.",
       },
     ],
-    relatedProducts: ["sambar-masala", "turmeric-powder", "dry-ginger-powder"],
+    relatedProducts: ["coriander-powder", "turmeric-powder", "dry-ginger-powder"],
   },
   {
     slug: "kitchen-king-masala-guide",
@@ -202,7 +202,7 @@ export const articles: Article[] = [
         tip: "If a dish tastes flat, cook a pinch of Kitchen King in ghee and stir it in at the end — it smooths out the taste without hiding what is already there.",
       },
     ],
-    relatedProducts: ["kitchen-king-masala", "garam-masala", "paneer-shahi-korma-mix"],
+    relatedProducts: ["garam-masala", "coriander-powder", "jeera-powder"],
   },
   {
     slug: "royal-butter-chicken-at-home",
@@ -255,10 +255,10 @@ export const articles: Article[] = [
       note: "Short on time? Our 5-Minute Royal Butter Chicken Mix gives you the same slow-cooked gravy base in five minutes.",
     },
     relatedProducts: [
-      "royal-butter-chicken-mix",
       "garam-masala",
       "kashmiri-chilli-powder",
-      "kitchen-king-masala",
+      "jeera-powder",
+      "turmeric-powder",
     ],
   },
   {
@@ -312,10 +312,10 @@ export const articles: Article[] = [
       note: "Our Shahi Biryani Masala already has saffron and rose petals, so a little goes a long way.",
     },
     relatedProducts: [
-      "shahi-biryani-masala",
-      "aged-basmati-rice",
-      "desi-ghee",
-      "kashmiri-saffron",
+      "garam-masala",
+      "kashmiri-chilli-powder",
+      "jeera-powder",
+      "green-cardamom",
     ],
   },
   {
@@ -355,7 +355,7 @@ export const articles: Article[] = [
         tip: "Write the date you opened each jar on its lid. A strip of masking tape is all you need.",
       },
     ],
-    relatedProducts: ["garam-masala", "roasted-cumin-powder", "whole-cumin"],
+    relatedProducts: ["garam-masala", "jeera-powder", "whole-cumin"],
   },
   {
     slug: "cumin-seeds-vs-powder",
@@ -392,7 +392,7 @@ export const articles: Article[] = [
         tip: "Roast whole cumin in a dry pan until it smells nutty, then grind it fresh with a mortar and pestle. Two minutes, and better than any ready-made powder.",
       },
     ],
-    relatedProducts: ["whole-cumin", "roasted-cumin-powder", "chaat-masala"],
+    relatedProducts: ["whole-cumin", "jeera-powder", "coriander-powder"],
   },
   {
     slug: "samosa-chaat-for-a-crowd",
@@ -435,7 +435,7 @@ export const articles: Article[] = [
       ],
       note: "Make it a full meal: add a cup of cooked chana, some diced boiled potato and a few crisp sev pieces.",
     },
-    relatedProducts: ["chaat-masala", "roasted-cumin-powder", "seasoning-trio"],
+    relatedProducts: ["jeera-powder", "coriander-powder", "hing-powder"],
   },
   {
     slug: "masala-chai-ritual",
@@ -479,10 +479,9 @@ export const articles: Article[] = [
       note: "For a lighter evening cup, skip the sugar and use a few strands of saffron instead.",
     },
     relatedProducts: [
-      "chai-masala",
       "green-cardamom",
       "dry-ginger-powder",
-      "kashmiri-saffron",
+      "dalchini-powder",
     ],
   },
 ];

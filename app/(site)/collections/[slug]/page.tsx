@@ -7,6 +7,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ProductBrowser } from "@/components/product-browser";
 import {
   collections as seedCollections,
+  products as seedProducts,
   SHOP_ALL,
 } from "@/lib/catalog-data";
 import {
@@ -28,9 +29,12 @@ type CollectionRouteProps = {
 };
 
 export function generateStaticParams() {
+  const usedSlugs = new Set(seedProducts.map((product) => product.collection));
   return [
     { slug: SHOP_ALL.slug },
-    ...seedCollections.map((collection) => ({ slug: collection.slug })),
+    ...seedCollections
+      .filter((collection) => usedSlugs.has(collection.slug))
+      .map((collection) => ({ slug: collection.slug })),
   ];
 }
 

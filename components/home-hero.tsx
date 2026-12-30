@@ -58,8 +58,8 @@ const SLIDES: Slide[] = [
     titleEm: "Every time.",
     lede: "We grind fresh spices every week with the same recipe, so your food always tastes great.",
     primary: { label: "Talk to our bulk team", href: "/contact#write" },
-    secondary: { label: "See ready-to-cook", href: "/collections/ready-to-cook" },
-    productId: "paneer-shahi-korma-mix",
+    secondary: { label: "See ground spices", href: "/collections/stone-ground" },
+    productId: "jeera-powder",
     badge: "Fixed recipe · Tested every batch",
   },
   {
@@ -70,7 +70,7 @@ const SLIDES: Slide[] = [
     lede: "Stock the spices your customers buy every day. We offer clear rates, a proper GST bill, and regular delivery.",
     primary: { label: "Become a distributor", href: "/contact#write" },
     secondary: { label: "See our masala mixes", href: "/collections/signature-blends" },
-    productId: "shahi-biryani-masala",
+    productId: "turmeric-powder",
     badge: "GST bill · Supply across India",
   },
 ];
